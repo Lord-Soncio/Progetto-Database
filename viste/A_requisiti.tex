@@ -15,35 +15,35 @@ dell'\concetto{articolo} stesso e da un secondo identificatore numerico, univoco
 stesso prodotto. Presenta inoltre la data di produzione e di scadenza.
 
 \paragraph{Unità di carico.}
-La merce è spostata e sistemata su \evid{G}{\concetto{unità di carico}, le quali si dividono in pallet
+La merce è spostata e sistemata su \evid{G}{\concetto{unità di carico} (UDC), le quali si dividono in pallet
 e contenitori}, questi ultimi presenti solo nelle aree di picking. Ogni unità ha un codice univoco e un
 peso misurato al ricevimento. Un pallet ha sempre anche le sue dimensioni di ingombro (lunghezza,
 larghezza e altezza). Per ogni \concetto{articolo} contenuto in un'unità si registrano lotto e numero
 di elementi.
 
 \paragraph{Ubicazioni.}
-Un'\concetto{ubicazione} è una posizione che può ospitare una \concetto{unità di carico}, con un
+Un'\concetto{ubicazione} è una posizione che può ospitare un'\concetto{unità di carico}, con un
 codice univoco e uno stato (libera, occupata o bloccata). \evid{G}{Le \concetto{ubicazioni} si
 dividono in celle e baie}. Il magazzino è diviso in corridoi, ognuno servito da un traslo-elevatore, e
 \evid{PO}{ogni corridoio è composto da celle}: una cella è individuata nel corridoio da lato, colonna,
-livello e profondità, ha altezza e portata massime e ospita al più una \concetto{unità di carico}. Le
+livello e profondità, ha altezza e portata massime e ospita al più un'\concetto{unità di carico}. Le
 baie sono i punti di scambio con l'esterno del magazzino e hanno un tipo, che ne specifica il compito
 rispetto al magazzino (come ingresso, uscita, picking o carico).
 
 \paragraph{Missioni.}
-Ogni spostamento di una unità da un'\concetto{ubicazione} di origine a una di destinazione è una
+Ogni spostamento di un'unità da un'\concetto{ubicazione} di origine a una di destinazione è una
 \concetto{missione}, creata dal WMS con codice, priorità, stato (in coda, in esecuzione, completata o
 annullata) e istanti di creazione, inizio e fine. \evid{G}{Le \concetto{missioni} si distinguono in
 \concetto{missioni} di ingresso, di uscita e di trasferimento}: le prime portano una \concetto{UDC} da
 una baia a una cella e registrano l'esito del controllo di sagoma e peso, per assicurarsi la
 correttezza del prodotto; le seconde la portano da una cella a una baia per evadere un
 \concetto{ordine}; le terze la spostano tra due celle o tra due baie e ne registrano il motivo. Una
-\concetto{missione} impiega di solito più \concetto{macchine} in sequenza e per ognuna si registrano la
-posizione nella sequenza e gli istanti di inizio e fine del tratto.
+\concetto{missione} impiega di solito più \concetto{macchine} in sequenza e per ogni \concetto{macchina} impiegata si registrano il
+numero d'ordine nella sequenza e gli istanti di inizio e fine del suo tratto.
 
 \paragraph{Macchine.}
 Le \concetto{missioni} sono eseguite dalle \concetto{macchine} dell'impianto, \evid{G}{che si dividono in traslo-elevatori, trasportatori e veicoli laser
-comandati}. Di ogni \concetto{macchina} si consultano codice, descrizione e
+comandati}. Di ogni \concetto{macchina} si consultano matricola, descrizione e
 stato (in lavoro, in attesa, in errore, in manutenzione).
 
 \paragraph{Ordini.}

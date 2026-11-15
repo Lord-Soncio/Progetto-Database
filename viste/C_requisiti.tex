@@ -25,11 +25,11 @@ Oltre alle misure, le \concetto{macchine} comunicano degli \concetto{eventi}: li
 bordo (PLC) attraverso SYSTORE, ognuno con il proprio istante. \evid{G}{Gli \concetto{eventi} si dividono in cambi di stato, allarmi e fine missione}. Un
 cambio di stato registra lo stato lasciato e quello nuovo (in lavoro, in attesa, in errore, in
 manutenzione). Un allarme ha un codice e una gravità, che va dal semplice avviso fino al blocco della
-\concetto{macchina}. Un \concetto{evento} di fine missione indica la missione che la
-\concetto{macchina} ha appena concluso.
+\concetto{macchina}. Un \concetto{evento} di fine missione indica la missione di cui la
+\concetto{macchina} ha appena concluso il proprio tratto.
 
 \paragraph{Indicatori.}
-Gli \concetto{indicatori} di prestazione (KPI) sono definiti una volta sola. Ciascuno con
+Gli \concetto{indicatori} di prestazione (KPI) sono definiti una volta sola, ciascuno con
 codice, nome, formula di calcolo e unità di misura. Si usano la disponibilità, il throughput (UDC
 movimentate all'ora), il tempo medio di ciclo e l'energia consumata per missione. Alla fine di ogni
 turno, individuato da data e fascia oraria, il sistema calcola il valore reale di ogni
