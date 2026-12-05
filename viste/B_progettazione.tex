@@ -1,0 +1,372 @@
+%---------------------------------------------------------
+\subsection{Vista B -- Evoluzione dello schema scheletro}
+\label{sec:evo-B}
+Lo schema scheletro della vista B (figura~\ref{fig:sch-B}) è stato raffinato con i passaggi seguenti;
+tra parentesi è indicato il paragrafo dei requisiti da cui deriva ciascuno. Lo schema E-R finale che ne
+risulta è riportato in figura~\ref{fig:er-B}.
+\begin{enumerate}
+  \item L'entità \emph{Macchina} viene specializzata in \emph{Traslo-elevatore}, \emph{Trasportatore} e
+  \emph{LGV} (gerarchia totale ed esclusiva), ciascuno con i propri attributi: la corsa lungo gli assi X e Y
+  del traslo-elevatore, larghezza e lunghezza del trasportatore, area di lavoro e numero di assi dell'LGV
+  (\emph{Macchine}).
+  \item L'entità \emph{Componente}, parte della macchina (relazione \emph{Composizione}), è identificata
+  dalla macchina e dal codice di posizione. La vita utile è un attributo facoltativo, perché non è prevista
+  per tutti i componenti (\emph{Componenti}).
+  \item Viene aggiunta l'entità \emph{Attività del piano}, una voce del piano di manutenzione
+  preventiva della macchina (relazione \emph{Piano}), identificata dalla macchina e dal numero nell'elenco.
+  La periodicità è accompagnata dalla sua unità di misura (ore di funzionamento o giorni). L'attività riceve
+  inoltre l'attributo \emph{Ore all'ultima esecuzione}, non presente nei requisiti: confrontato con le ore
+  di funzionamento della macchina, indica quando scade l'esecuzione successiva delle attività con
+  periodicità in ore (\emph{Componenti}).
+  \item L'entità \emph{Guasto} è identificata dalla macchina che lo segnala (relazione \emph{Segnalazione})
+  e dall'istante. Riceve l'attributo \emph{Stato} (aperto o risolto), perché un guasto può essere risolto
+  anche senza l'intervento di un tecnico (\emph{Guasti}).
+  \item La relazione \emph{Manutenzione} tra Tecnico e Macchina viene reificata nell'entità
+  \emph{Intervento}, identificata dal numero. I tecnici vi partecipano, ciascuno con le proprie ore lavorate
+  (relazione \emph{Partecipazione}), e l'intervento riguarda una o più macchine (relazione
+  \emph{Manutenzione}). L'intervento esiste da quando il tecnico lo apre, quindi l'ora di fine e l'esito,
+  registrati alla chiusura, sono facoltativi (\emph{Guasti}, \emph{Tecnici}).
+  \item L'entità \emph{Intervento} viene specializzata in \emph{Intervento preventivo} e \emph{Intervento
+  correttivo} (gerarchia totale ed esclusiva). La relazione \emph{Risoluzione} passa dal tecnico
+  all'intervento correttivo, che registra la causa individuata e la durata del fermo, facoltative anch'esse
+  fino alla chiusura; un guasto può richiedere più interventi correttivi, perché il lavoro può essere
+  completato in una visita successiva. L'intervento preventivo è collegato alle attività del piano che
+  svolge (relazione \emph{Attuazione}). Ogni intervento è inoltre collegato ai componenti che sostituisce
+  (relazione \emph{Sostituzione}): quelli vicini al fine vita per il preventivo, quelli guasti per il
+  correttivo. Tutti questi collegamenti sono facoltativi per l'intervento: un correttivo può risolvere un
+  problema senza allarme, e un preventivo può limitarsi a svolgere attività del piano oppure a sostituire
+  componenti; le macchine dell'intervento restano comunque note tramite \emph{Manutenzione}
+  (\emph{Guasti}).
+  \item Viene aggiunta l'entità \emph{Ricambio}, distinta da Componente: il componente è il pezzo montato in
+  una posizione della macchina, mentre il ricambio è un articolo del deposito, con una quantità disponibile e
+  una scorta minima. La relazione \emph{Compatibilità} indica i componenti che ogni ricambio può
+  sostituire, con le modifiche da apportare. La relazione \emph{Utilizzo} tra Tecnico e Componente diventa
+  la relazione tra Intervento e Ricambio, con la quantità prelevata (\emph{Guasti}).
+  \item Viene aggiunta l'entità \emph{Riordino}, la richiesta con cui il tecnico chiede alla sede di
+  rifornire il deposito dello stabilimento quando un ricambio scende sotto la scorta minima. Il riordino è
+  identificato dal numero e ha data, quantità richiesta e data di consegna, facoltativa finché i pezzi non
+  arrivano; è collegato al tecnico che lo chiede (relazione \emph{Emissione}) e al ricambio da rifornire
+  (relazione \emph{Rifornimento}). È un'entità e non una relazione tra Tecnico e Ricambio, perché lo stesso
+  tecnico può chiedere più volte il riordino dello stesso ricambio (\emph{Guasti}).
+  \item Viene aggiunta l'entità \emph{Richiesta di assistenza}, identificata dal numero e specializzata in
+  \emph{Richiesta del committente}, con il referente e le macchine interessate (relazione
+  \emph{Riferimento}), \emph{Richiesta dell'analista}, con cui l'analista segnala al tecnico le
+  macchine che rendono meno del previsto, almeno una (relazione \emph{Rilevazione}), e \emph{Richiesta
+  automatica}, generata da SYSTORE per le attività del piano in
+  scadenza (relazione \emph{Scadenza}) o per i componenti vicini al fine vita (relazione \emph{Usura})
+  (gerarchia totale ed esclusiva). Ogni programmazione o rinvio dell'intervento richiesto è un'istanza
+  dell'entità \emph{Programmazione} (relazione \emph{Pianificazione}), identificata dalla richiesta e da un
+  numero progressivo, con la data della decisione e la data prevista. La relazione \emph{Evasione} collega
+  ogni programmazione agli interventi svolti in quella data: una data rinviata non ne ha e una visita può
+  comprenderne più d'uno, per esempio uno preventivo e uno correttivo; un intervento può evadere più
+  richieste, oppure nessuna se il lavoro è deciso sul posto (introduzione della vista).
+\end{enumerate}
+
+\begin{figure}[p]
+\centering
+\definecolor{erEnt}{HTML}{E8E4F5}\definecolor{erEntBordo}{HTML}{6F5FA8}%
+\definecolor{erRel}{HTML}{E3EFDC}\definecolor{erRelBordo}{HTML}{6E9457}%
+\definecolor{erCard}{HTML}{8E2C48}%
+\rotatebox{90}{%
+\resizebox{!}{\textwidth}{%
+\begin{tikzpicture}[
+  ent/.style={draw=erEntBordo, fill=erEnt, semithick, rectangle, minimum width=2.3cm, minimum height=0.75cm, font=\small},
+  rel/.style={draw=erRelBordo, fill=erRel, semithick, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize},
+  dot/.style={circle, draw, inner sep=1.3pt, fill=white},
+  iddot/.style={circle, draw, inner sep=1.3pt, fill=black},
+  card/.style={font=\scriptsize, text=erCard, inner sep=1.5pt, auto, pos=0.8},
+  lab/.style={font=\scriptsize, inner sep=1pt},
+]
+% attributi con linee parallele agli assi, sopra (N), sotto (S), a destra (E) o a sinistra (W)
+% #1 nodo, #2 spostamento lungo il lato, #3 lunghezza, #4 etichetta, #5 stile del pallino
+\newcommand{\attrN}[5]{\draw ($(#1.north)+(#2,0)$) -- ++(0,#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrS}[5]{\draw ($(#1.south)+(#2,0)$) -- ++(0,-#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrE}[5]{\draw ($(#1.east)+(0,#2)$) -- ++(#3,0) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrW}[5]{\draw ($(#1.west)+(0,#2)$) -- ++(-#3,0) node[#5, label={[lab]left:#4}] {};}
+
+% ---------------- entita'
+\node[ent, minimum width=5.8cm] (mac) at (11.0,16.85) {Macchina};
+\node[ent, minimum width=2.7cm] (tel) at (5.45,18.25) {Traslo-elevatore};
+\node[ent, minimum width=2.7cm] (tsp) at (5.45,16.85) {Trasportatore};
+\node[ent, minimum width=2.7cm] (lgv) at (5.45,15.45) {LGV};
+\node[ent] (gua) at (2.75,11.1)  {Guasto};
+\node[ent, minimum width=3.4cm] (atm) at (24.6,17.05) {Attività del piano};
+\node[ent] (com) at (22.0,11.0)  {Componente};
+\node[ent, align=center] (rqa) at (12.1,12.6) {Richiesta di\\assistenza};
+\node[ent, align=center] (rqc) at (16.6,14.2) {Richiesta del\\committente};
+\node[ent, align=center] (rqs) at (16.6,11.0)  {Richiesta\\automatica};
+\node[ent, align=center] (rqn) at (16.6,12.6) {Richiesta\\dell'analista};
+\node[ent] (prg) at (12.2,8.75)  {Programmazione};
+\node[ent, minimum width=6.2cm] (int) at (12.4,5.85) {Intervento};
+\node[ent, align=center] (cor) at (5.9,7.9) {Intervento\\correttivo};
+\node[ent, align=center] (pre) at (5.9,3.5) {Intervento\\preventivo};
+\node[ent, minimum width=2.8cm] (ric) at (22.0,5.85) {Ricambio};
+\node[ent] (tec) at (10.4,2.75)  {Tecnico};
+\node[ent] (rio) at (22.0,2.75)  {Riordino};
+
+% ---------------- relazioni
+\node[rel] (seg) at (6.6,11.1)   {Segnalazione};
+\node[rel] (pia) at (16.2,17.05) {Piano};
+\node[rel] (cmp) at (21.1,16.25) {Composizione};
+\node[rel] (man) at (9.6,9.9)    {Manutenzione};
+\node[rel] (rfr) at (14.7,15.0)  {Riferimento};
+\node[rel] (ril) at (19.6,15.55) {Rilevazione};
+\node[rel] (usu) at (19.3,11.0)  {Usura};
+\node[rel] (sca) at (19.3,9.8)   {Scadenza};
+\node[rel] (cpt) at (22.0,7.3)   {Compatibilità};
+\node[rel] (sos) at (19.6,8.5)   {Sostituzione};
+\node[rel] (atu) at (25.9,8.9)   {Attuazione};
+\node[rel] (eva) at (12.2,7.3)   {Evasione};
+\node[rel] (pnf) at (12.1,10.65) {Pianificazione};
+\node[rel] (uti) at (18.8,5.65)  {Utilizzo};
+\node[rel] (par) at (10.4,4.3)   {Partecipazione};
+\node[rel] (ris) at (2.75,9.85)  {Risoluzione};
+\node[rel] (emi) at (16.2,2.75)  {Emissione};
+\node[rel] (rfn) at (20.95,4.3)  {Rifornimento};
+
+% ---------------- collegamenti
+% Ogni collegamento va dall'entita' al rombo; la cardinalita' sta vicino al rombo, alla
+% sinistra della direzione di lettura (opzione auto di TikZ). Solo segmenti orizzontali e verticali.
+\draw (gua) -- node[card] {(1,1)} (seg);
+\draw ($(mac.south)+(-2.7,0)$) |- node[card, pos=0.9] {(0,N)} (seg);
+\draw (atm) -- node[card, pos=0.93] {(1,1)} (pia);
+\draw ($(mac.east)+(0,0.2)$) -- node[card] {(1,N)} (pia);
+\draw ($(com.north)+(-0.9,0)$) -- node[card] {(1,1)} (cmp);
+\draw ($(mac.south)+(2.6,0)$) |- node[card, pos=0.9] {(1,N)} (cmp);
+\draw ($(int.north)+(-2.8,0)$) -- node[card] {(1,N)} (man);
+\draw ($(mac.south)+(-1.4,0)$) -- node[card] {(0,N)} (man);
+\draw (rqc.north) |- node[card, pos=0.9] {(0,N)} (rfr);
+\draw ($(mac.south)+(1.7,0)$) |- node[card, pos=0.9] {(0,N)} (rfr);
+\draw (rqn.east) -| node[card, pos=0.9] {(1,N)} (ril);
+\draw ($(mac.south)+(2.1,0)$) |- node[card, pos=0.9] {(0,N)} (ril);
+\draw (com) -- node[card] {(0,N)} (usu);
+\draw (rqs) -- node[card] {(0,N)} (usu);
+\draw (rqs.south) |- node[card, pos=0.9] {(0,N)} (sca);
+\draw ($(atm.south)+(0.5,0)$) |- node[card, pos=0.97] {(0,N)} (sca);
+\draw (com) -- node[card] {(0,N)} (cpt);
+\draw (ric) -- node[card] {(1,N)} (cpt);
+\draw ($(com.south)+(-0.9,0)$) |- node[card, pos=0.4] {(0,N)} (sos);
+\draw ($(int.east)+(0,0.25)$) -| (16.8,8.5) -- node[card, pos=0.6] {(0,N)} (sos);
+\draw ($(atm.south)+(1.3,0)$) -- node[card, pos=0.9] {(0,N)} (atu);
+\draw (pre.south) |- (25.9,0.4) -- node[card, pos=0.95] {(0,N)} (atu);
+\draw ($(int.north)+(-0.2,0)$) -- node[card] {(0,N)} (eva);
+\draw (prg.south) -- node[card] {(0,N)} (eva);
+\draw ($(prg.north)+(-0.1,0)$) -- node[card] {(1,1)} (pnf);
+\draw (rqa) -- node[card] {(0,N)} (pnf);
+\draw ($(int.east)+(0,-0.2)$) -- node[card] {(0,N)} (uti);
+\draw ($(ric.west)+(0,-0.2)$) -- node[card] {(0,N)} (uti);
+\draw (tec) -- node[card] {(0,N)} (par);
+\draw ($(int.south)+(-2.0,0)$) -- node[card] {(1,N)} (par);
+\draw (cor.west) -| node[card, pos=0.9] {(0,N)} (ris);
+\draw (gua) -- node[card] {(0,N)} (ris);
+\draw (rio) -- node[card] {(1,1)} (emi);
+\draw (tec) -- node[card] {(0,N)} (emi);
+\draw ($(rio.north)+(-1.05,0)$) -- node[card] {(1,1)} (rfn);
+\draw ($(ric.south)+(-1.05,0)$) -- node[card] {(0,N)} (rfn);
+
+% ---------------- gerarchie
+\draw (tel.east) -| (7.4,16.85);
+\draw (lgv.east) -| (7.4,16.85);
+\draw[-latex] (tsp.east) -- (mac.west);
+\node[lab, anchor=south west] at (7.45,16.9) {(t,e)};
+\draw (cor.east) -| (8.2,5.85);
+\draw (pre.east) -| (8.2,5.85);
+\draw[-latex] (8.2,5.85) -- (int.west);
+\node[lab, anchor=south west] at (8.25,5.9) {(t,e)};
+\draw (rqc.west) -| (15.0,12.6);
+\draw (rqs.west) -| (15.0,12.6);
+\draw (rqn.west) -- (15.0,12.6);
+\draw[-latex] (15.0,12.6) -- (rqa.east);
+\node[lab, anchor=north east] at (14.95,12.55) {(t,e)};
+
+% identificatori composti: linea squadrata (angoli smussati) che taglia gli attributi e i
+% collegamenti (1,1) che ne fanno parte; il pallino pieno chiude la linea dal lato del collegamento
+\begin{scope}[rounded corners=4pt]
+\draw ($(gua.north)+(0.3,0.3)$) -- ($(gua.north east)+(0.35,0.3)$)
+  -- ($(gua.south east)+(0.35,-0.15)$) node[iddot] {};
+\draw ($(atm.north)+(-1.05,0.3)$) -- ($(atm.north west)+(-0.35,0.3)$)
+  -- ($(atm.south west)+(-0.35,-0.15)$) node[iddot] {};
+\end{scope}
+\draw ($(com.north)+(-0.43,0.15)$) -- ($(com.north)+(-1.15,0.15)$) node[iddot] {};
+\draw ($(prg.north)+(0.37,0.15)$) -- ($(prg.north)+(-0.35,0.15)$) node[iddot] {};
+
+% ---------------- attributi (linee parallele agli assi; a scaletta dove sono tanti)
+\attrN{mac}{-0.5}{2.1}{Anno di installazione}{dot}
+\attrN{mac}{-0.15}{1.8}{Posizione nell'impianto}{dot}
+\attrN{mac}{0.2}{1.5}{Portata nominale}{dot}
+\attrN{mac}{0.55}{1.2}{Velocità nominale}{dot}
+\attrN{mac}{0.9}{0.9}{Ore di funzionamento}{dot}
+\attrN{mac}{1.25}{0.6}{Cicli}{dot}
+\attrN{mac}{1.6}{0.3}{Matricola}{iddot}
+\attrW{tel}{0.15}{0.6}{Corsa asse X}{dot}
+\attrW{tel}{-0.15}{0.3}{Corsa asse Y}{dot}
+\attrW{tsp}{0.15}{0.6}{Larghezza}{dot}
+\attrW{tsp}{-0.15}{0.3}{Lunghezza}{dot}
+\attrW{lgv}{0.15}{0.6}{Area di lavoro}{dot}
+\attrW{lgv}{-0.15}{0.3}{Numero di assi}{dot}
+\attrN{gua}{-0.9}{1.8}{Codice di errore}{dot}
+\attrN{gua}{-0.55}{1.5}{Descrizione}{dot}
+\attrN{gua}{-0.2}{1.2}{Gravità}{dot}
+\attrN{gua}{0.15}{0.9}{Stato}{dot}
+\attrN{gua}{0.5}{0.6}{Istante}{dot}
+\attrN{com}{-0.55}{1.5}{Codice di posizione}{dot}
+\attrN{com}{-0.25}{1.2}{Ore di funzionamento}{dot}
+\attrN{com}{0.05}{0.9}{Data di montaggio}{dot}
+\attrN{com}{0.35}{0.6}{Vita utile (0,1)}{dot}
+\attrN{com}{0.65}{0.3}{Descrizione}{dot}
+\attrN{atm}{-1.2}{1.5}{Numero}{dot}
+\attrN{atm}{-0.85}{1.2}{Ore all'ultima esecuzione}{dot}
+\attrN{atm}{-0.5}{0.9}{Unità di misura}{dot}
+\attrN{atm}{-0.15}{0.6}{Periodicità}{dot}
+\attrN{atm}{0.2}{0.3}{Descrizione}{dot}
+\attrN{rqa}{-0.7}{0.9}{Descrizione}{dot}
+\attrN{rqa}{-0.35}{0.6}{Istante di ricezione}{dot}
+\attrN{rqa}{0.0}{0.3}{Numero}{iddot}
+\attrN{rqc}{0.45}{0.3}{Referente}{dot}
+\attrN{prg}{0.25}{0.9}{Numero}{dot}
+\attrN{prg}{0.6}{0.6}{Data della decisione}{dot}
+\attrN{prg}{0.95}{0.3}{Data prevista}{dot}
+\attrN{int}{0.95}{1.8}{Esito (0,1)}{dot}
+\attrN{int}{1.3}{1.5}{Descrizione del lavoro}{dot}
+\attrN{int}{1.65}{1.2}{Ora di fine (0,1)}{dot}
+\attrN{int}{2.0}{0.9}{Ora di inizio}{dot}
+\attrN{int}{2.35}{0.6}{Data}{dot}
+\attrN{int}{2.7}{0.3}{Numero}{iddot}
+\attrN{cor}{-0.3}{0.75}{Durata del fermo (0,1)}{dot}
+\attrN{cor}{0.05}{0.45}{Causa (0,1)}{dot}
+\attrS{ric}{0.45}{1.2}{Quantità disponibile}{dot}
+\attrS{ric}{0.7}{0.9}{Scorta minima}{dot}
+\attrS{ric}{0.95}{0.6}{Descrizione}{dot}
+\attrS{ric}{1.2}{0.3}{Codice}{iddot}
+\attrS{rio}{-0.5}{1.2}{Data di consegna (0,1)}{dot}
+\attrS{rio}{-0.15}{0.9}{Quantità richiesta}{dot}
+\attrS{rio}{0.2}{0.6}{Data}{dot}
+\attrS{rio}{0.55}{0.3}{Numero}{iddot}
+\attrS{tec}{-0.8}{1.5}{Specializzazione}{dot}
+\attrS{tec}{-0.45}{1.2}{Telefono}{dot}
+\attrS{tec}{-0.1}{0.9}{Cognome}{dot}
+\attrS{tec}{0.25}{0.6}{Nome}{dot}
+\attrS{tec}{0.6}{0.3}{Matricola}{iddot}
+\draw (par.east) -- ++(0.4,0) node[dot, label={[lab]right:Ore lavorate}] {};
+\draw (uti.south) -- ++(0,-0.5) node[dot, label={[lab]right:Quantità}] {};
+\draw (cpt.west) -- ++(-0.4,0) node[dot, label={[lab]left:Modifiche}] {};
+
+% ---------------- incroci inevitabili (lo schema non e' planare): Scadenza scavalca
+% Sostituzione e Compatibilita'; disegnati per ultimi, sopra le altre linee
+\foreach \hx in {21.1,22.0} {
+  \fill[white] (\hx,9.8) circle (0.15);
+  \draw (\hx,9.65) -- (\hx,9.95);
+  \draw (\hx-0.15,9.8) arc (180:0:0.15);
+}
+\end{tikzpicture}}}
+\caption{Schema E-R finale della vista B.}
+\label{fig:er-B}
+\end{figure}
+
+%---------------------------------------------------------
+\subsection{Vista B -- Vincoli non esprimibili}
+\label{sec:vin-B}
+\begin{enumerate}
+  \item \textbf{Domini e valori ammessi:}
+  \begin{itemize}
+    \item lo stato del guasto vale \emph{aperto} o \emph{risolto};
+    \item l'esito dell'intervento vale \emph{completato} o \emph{da completare};
+    \item la specializzazione del tecnico vale \emph{meccanica}, \emph{elettrica} o \emph{software};
+    \item l'unità di misura della periodicità vale \emph{ore} o \emph{giorni};
+    \item \emph{(da confermare)} la gravità del guasto è un valore da 1 a 10;
+    \item periodicità, vita utile, portata e velocità nominali, corse, larghezza, lunghezza, area di lavoro,
+    numero di assi, ore lavorate e quantità (prelevata e richiesta) sono maggiori di 0;
+    \item contatori della macchina, ore di funzionamento del componente, durata del fermo, quantità
+    disponibile e scorta minima sono maggiori o uguali a 0;
+    \item l'anno di installazione non è successivo all'anno corrente.
+  \end{itemize}
+  \item \textbf{Coerenza con le macchine dell'intervento} (relazione Manutenzione):
+  \begin{itemize}
+    \item un intervento correttivo risolve solo guasti delle sue macchine;
+    \item un intervento preventivo svolge solo attività del piano delle sue macchine;
+    \item un intervento (preventivo o correttivo) sostituisce solo componenti delle sue macchine;
+    \item un intervento preventivo svolge almeno un'attività del piano (Attuazione) o sostituisce almeno un
+    componente (Sostituzione).
+  \end{itemize}
+  \item \textbf{Date e orari dell'intervento:}
+  \begin{itemize}
+    \item la data di un intervento correttivo non precede l'istante dei guasti che risolve;
+    \item l'ora di inizio precede l'ora di fine;
+    \item le ore lavorate da ogni tecnico non superano la durata dell'intervento.
+  \end{itemize}
+  \item \textbf{Chiusura dell'intervento:} ora di fine ed esito sono entrambi nulli (intervento aperto) o
+  entrambi valorizzati (intervento chiuso); causa e durata del fermo di un intervento correttivo si
+  registrano solo a intervento chiuso.
+  \item \textbf{Ore all'ultima esecuzione:}
+  \begin{itemize}
+    \item quando un intervento preventivo svolge l'attività (Attuazione), assumono il valore delle ore di
+    funzionamento della macchina in quel momento (regola di aggiornamento);
+    \item per un'attività mai eseguita vale un valore di partenza, per esempio le ore della macchina
+    all'attivazione del piano;
+    \item non superano le ore di funzionamento della macchina.
+  \end{itemize}
+  \item \textbf{Componenti:}
+  \begin{itemize}
+    \item le ore di funzionamento del componente non superano quelle della macchina;
+    \item quando un intervento sostituisce il componente (Sostituzione), la data di montaggio
+    diventa la data dell'intervento e le ore di funzionamento tornano a 0 (regola di aggiornamento);
+    \item i contatori della macchina e le ore dei componenti sono aggiornati dal sistema con i dati del PLC,
+    non dal tecnico;
+    \item \emph{(da valutare)} un componente sostituito da un intervento preventivo, se ha una vita utile, era
+    vicino al fine vita;
+    \item \emph{(da verificare)} la data di montaggio non precede l'anno di installazione della macchina: i
+    componenti originali potrebbero essere montati prima dell'installazione.
+  \end{itemize}
+  \item \textbf{Ricambi utilizzati:}
+  \begin{itemize}
+    \item la quantità prelevata non supera la quantità disponibile, che a ogni prelievo diminuisce della
+    quantità prelevata (regola di aggiornamento);
+    \item il ricambio può sostituire (Compatibilità) almeno un componente di una macchina dell'intervento;
+    \item \emph{(da valutare)} per ogni componente sostituito (Sostituzione) l'intervento preleva almeno un
+    ricambio che può sostituirlo (Utilizzo, Compatibilità), salvo pezzi non presenti nel deposito.
+  \end{itemize}
+  \item \textbf{Riordini:}
+  \begin{itemize}
+    \item il tecnico chiede il riordino solo per un ricambio sotto scorta;
+    \item la data di consegna non precede la data del riordino;
+    \item all'arrivo dei pezzi la quantità disponibile del ricambio cresce della quantità richiesta
+    (regola di aggiornamento).
+  \end{itemize}
+  \item \textbf{Richieste di assistenza:}
+  \begin{itemize}
+    \item ogni richiesta automatica è collegata ad almeno un'attività del piano (Scadenza) o a un componente
+    (Usura);
+    \item una richiesta automatica nasce solo per attività in scadenza o per componenti vicini al fine vita
+    (regole di derivazione del punto~\ref{vin-B-der});
+    \item \emph{(da valutare)} gli interventi che evadono una richiesta del committente riguardano le
+    macchine indicate, se ce ne sono; quelli che evadono una richiesta automatica sono preventivi e svolgono
+    le attività in scadenza o sostituiscono i componenti che l'hanno generata.
+  \end{itemize}
+  \item \textbf{Programmazioni ed evasione:}
+  \begin{itemize}
+    \item la data della decisione non precede l'istante di ricezione della richiesta;
+    \item la data prevista non precede la data della decisione;
+    \item la data di un intervento collegato (Evasione) non precede la data della decisione;
+    \item i numeri delle programmazioni di una richiesta crescono con la data della decisione;
+    \item ogni intervento che evade una richiesta passa da una sua programmazione, anche fissata il giorno
+    stesso per le urgenze (convenzione).
+  \end{itemize}
+  \item \label{vin-B-der}\textbf{Regole di derivazione:}
+  \begin{itemize}
+    \item un'attività è in scadenza se le ore della macchina meno le ore all'ultima esecuzione raggiungono la
+    periodicità (in ore), oppure se i giorni trascorsi dall'ultimo intervento preventivo che l'ha svolta
+    raggiungono la periodicità (in giorni);
+    \item un componente è vicino al fine vita se le sue ore di funzionamento superano una soglia della vita
+    utile \emph{(soglia da fissare, per esempio il 90\%)};
+    \item un ricambio è sotto scorta se la quantità disponibile è minore della scorta minima, ed è da
+    riordinare se è sotto scorta e non ha un riordino in attesa (senza data di consegna);
+    \item un intervento è aperto se non ha l'ora di fine;
+    \item una macchina è ferma se ha almeno un guasto aperto;
+    \item una richiesta è evasa se una sua programmazione ha un intervento chiuso con esito
+    \emph{completato};
+    \item una programmazione senza interventi seguita da un'altra è un rinvio;
+    \item il ritardo di un intervento è la differenza tra la sua data e la data prevista della programmazione.
+  \end{itemize}
+  \item \emph{(Da decidere)} Alla chiusura di un intervento correttivo con esito \emph{completato}, i guasti
+  che risolve passano allo stato \emph{risolto}.
+\end{enumerate}

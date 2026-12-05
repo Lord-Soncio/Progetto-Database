@@ -9,8 +9,17 @@ agisce in loco presso le \concetto{macchine} del committente apre un intervento,
 nominativi di chi ha svolto il lavoro ed eventualmente ricambi utilizzati. Al termine di ogni visita
 chiude l'intervento, anche nel caso in cui il lavoro non sia terminato e debba tornare successivamente
 a completarlo.
-Inoltre SYSTORE avvisa System Logistics di interventi preventivi in scadenza da programmare, oppure
-se alcuni \concetto{componenti} di facile usura sono vicini al fine vita utile.
+Inoltre SYSTORE invia in automatico a System Logistics richieste per gli interventi preventivi in scadenza
+da programmare, oppure se alcuni \concetto{componenti} di facile usura sono vicini al fine vita utile.
+Anche l'analista di System Logistics che segue da remoto il rendimento dell'impianto invia richieste, per
+segnalare le \concetto{macchine} che rendono meno del previsto: il \concetto{tecnico} le controlla e registra un
+\concetto{guasto} solo se lo trova. Di ogni richiesta si registrano numero, istante di ricezione e descrizione;
+di quelle del committente anche il referente e, se indicate, le \concetto{macchine} interessate; di quelle
+dell'analista le \concetto{macchine} segnalate, almeno una; di quelle automatiche le attività in scadenza o i
+\concetto{componenti} che le hanno generate. Ogni volta che l'intervento richiesto viene programmato o
+rinviato si registrano la data della decisione e la data prevista, e poi gli interventi con cui la richiesta
+viene evasa in quella data. Una richiesta può richiedere più visite, ciascuna programmata, e un intervento
+può evadere più richieste.
 Ogni \concetto{tecnico} può inoltre consultare lo storico dei \concetto{guasti} e degli interventi effettuati su ogni
 \concetto{macchina} o controllare i ricambi sotto scorta.
 
@@ -18,13 +27,15 @@ Ogni \concetto{tecnico} può inoltre consultare lo storico dei \concetto{guasti}
 Ogni \concetto{macchina} è progettata su misura per l'impianto: di ognuna si registrano matricola, anno di
 installazione, posizione nell'impianto all'interno dello stabile del committente, portata e velocità
 nominali e contatori di utilizzo (ore di funzionamento e cicli). \evid{G}{Le \concetto{macchine} si
-dividono in traslo-elevatori, trasportatori e LGV}.
+dividono in traslo-elevatori, trasportatori e LGV}. Dei traslo-elevatori si registrano anche la corsa
+lungo l'asse X (orizzontale) e quella lungo l'asse Y (verticale), dei trasportatori larghezza e lunghezza,
+degli LGV l'area di lavoro e il numero di assi.
 
 \paragraph{Componenti.}
 Per ogni \concetto{macchina} è definito il piano di manutenzione preventiva, ovvero un elenco di attività, ognuna con
 descrizione e periodicità (in ore di funzionamento o in giorni). \evid{PO}{Ogni \concetto{macchina} è composta da
 \concetto{componenti}} sostituibili (es.\ motore, gruppo forche, cinghie o cuscinetti). Ogni \concetto{componente} è
-individuato nella \concetto{macchina} da un codice di posizione e ha data di montaggio, ore di funzionamento e,
+individuato nella \concetto{macchina} da un codice di posizione e ha descrizione, data di montaggio, ore di funzionamento e,
 solo se prevista, una vita utile. Quando le ore si avvicinano alla vita utile il sistema ne propone la
 sostituzione.
 
@@ -33,11 +44,12 @@ Quando una \concetto{macchina} si ferma per un errore, il controllore di bordo (
 \concetto{guasto}, con istante, codice di errore, descrizione e gravità. Un \concetto{guasto} resta aperto finché non è
 risolto, ma non è detto serva un \concetto{tecnico} per risolverlo.
 Ogni intervento riguarda una \concetto{macchina} o un gruppo di \concetto{macchine} ed ha numero, data, orari di inizio e
-fine, descrizione del lavoro ed esito. \evid{G}{Gli interventi si distinguono in preventivi e correttivi}: i primi svolgono le attività del piano giunte a scadenza, mentre i secondi risolvono uno o più \concetto{guasti} e registrano la causa individuata e la durata del fermo.
-Di ogni ricambio conservato nel deposito si registrano codice, descrizione, quantità disponibile,
+fine, descrizione del lavoro, esito e \concetto{componenti} sostituiti. \evid{G}{Gli interventi si distinguono in preventivi e correttivi}: i primi svolgono le attività del piano giunte a scadenza, che si registrano, o sostituiscono i \concetto{componenti} vicini al fine vita, mentre i secondi risolvono uno o più \concetto{guasti}, oppure problemi segnalati dal committente senza un allarme, anche sostituendo \concetto{componenti} guasti, e registrano la causa individuata e la durata del fermo.
+Di ogni ricambio conservato nel deposito dello stabilimento si registrano codice, descrizione, quantità disponibile,
 scorta minima e \concetto{componenti} che può sostituire (uno stesso ricambio, con poche modifiche, può
-sostituire \concetto{componenti} diversi). Per ogni intervento si registrano i ricambi prelevati e le quantità; sotto la
-scorta minima il \concetto{tecnico} chiede il riordino alla sede.
+sostituire \concetto{componenti} diversi, e per ciascuno si annotano le modifiche da apportare). Per ogni intervento si registrano i ricambi prelevati e le quantità; sotto la
+scorta minima il \concetto{tecnico} chiede il riordino alla sede: di ogni riordino si registrano numero, data,
+quantità richiesta e, all'arrivo dei pezzi, la data di consegna.
 
 \paragraph{Tecnici.}
 Di ogni \concetto{tecnico} si registrano matricola, nome, cognome, telefono e specializzazione (meccanica,

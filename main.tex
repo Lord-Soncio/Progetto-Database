@@ -24,6 +24,7 @@
 %%% Pacchetti aggiunti per il progetto
 \usepackage{tabularx}   % glossari a larghezza fissa
 \usetikzlibrary{shapes.geometric} % rombi degli schemi scheletro
+\usetikzlibrary{calc} % punti intermedi negli schemi E-R (fase 3)
 \definecolor{tudelftdarkblue}{RGB}{0,0,0}
 \definecolor{tudelftcyan}{RGB}{209,65,36}
 \definecolor{tudelftblue}{RGB}{99, 102, 106}
@@ -100,6 +101,15 @@ vista; le frasi evidenziate indicano \evid{IO}{relazioni instance-of}, \evid{PO}
 \input{viste/A_analisi}
 \input{viste/B_analisi}
 \input{viste/C_analisi}
+
+%=========================================================
+\section{Progettazione e integrazione delle viste}
+\label{sec:progettazione}
+
+\input{viste/A_progettazione}
+\input{viste/B_progettazione}
+\input{viste/C_progettazione}
+\input{viste/integrazione}
 
 % Bibliografia: stampa solo le voci di ref.bib citate nel testo (serve bibtex per compilare).
 \newpage
