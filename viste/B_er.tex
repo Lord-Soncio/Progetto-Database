@@ -1,0 +1,203 @@
+%---------------------------------------------------------
+% Schema E-R finale della vista tecnico assistenza (figura a tutta pagina, ruotata).
+% Il testo dell'evoluzione e' in B_progettazione.tex.
+%---------------------------------------------------------
+\begin{figure}[p]
+\centering
+\definecolor{erEnt}{HTML}{E8E4F5}\definecolor{erEntBordo}{HTML}{6F5FA8}%
+\definecolor{erRel}{HTML}{E3EFDC}\definecolor{erRelBordo}{HTML}{6E9457}%
+\definecolor{erCard}{HTML}{8E2C48}%
+\rotatebox{90}{%
+\resizebox{!}{\textwidth}{%
+\begin{tikzpicture}[
+  ent/.style={draw=erEntBordo, fill=erEnt, semithick, rectangle, minimum width=2.3cm, minimum height=0.75cm, font=\small},
+  rel/.style={draw=erRelBordo, fill=erRel, semithick, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize},
+  dot/.style={circle, draw, inner sep=1.3pt, fill=white},
+  iddot/.style={circle, draw, inner sep=1.3pt, fill=black},
+  card/.style={font=\scriptsize, text=erCard, inner sep=1.5pt, auto, pos=0.8},
+  lab/.style={font=\scriptsize, inner sep=1pt},
+]
+% attributi con linee parallele agli assi, sopra (N), sotto (S), a destra (E) o a sinistra (W)
+% #1 nodo, #2 spostamento lungo il lato, #3 lunghezza, #4 etichetta, #5 stile del pallino
+\newcommand{\attrN}[5]{\draw ($(#1.north)+(#2,0)$) -- ++(0,#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrS}[5]{\draw ($(#1.south)+(#2,0)$) -- ++(0,-#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrE}[5]{\draw ($(#1.east)+(0,#2)$) -- ++(#3,0) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrW}[5]{\draw ($(#1.west)+(0,#2)$) -- ++(-#3,0) node[#5, label={[lab]left:#4}] {};}
+
+% ---------------- entita'
+\node[ent, minimum width=5.8cm] (mac) at (11.0,16.85) {Macchina};
+\node[ent, minimum width=2.7cm] (tel) at (5.45,18.25) {Traslo-elevatore};
+\node[ent, minimum width=2.7cm] (tsp) at (5.45,16.85) {Trasportatore};
+\node[ent, minimum width=2.7cm] (lgv) at (5.45,15.45) {LGV};
+\node[ent] (gua) at (2.75,11.1)  {Guasto};
+\node[ent, minimum width=3.4cm] (atm) at (24.6,17.05) {Attività del piano};
+\node[ent] (com) at (22.0,11.0)  {Componente};
+\node[ent, align=center] (rqa) at (12.1,12.6) {Richiesta di\\assistenza};
+\node[ent, align=center] (rqc) at (16.6,12.6) {Richiesta del\\committente};
+\node[ent, align=center] (rqs) at (16.6,11.0)  {Richiesta\\automatica};
+\node[ent, align=center] (rqn) at (16.6,14.2) {Richiesta per\\guasto};
+\node[ent] (prg) at (12.2,8.75)  {Programmazione};
+\node[ent, minimum width=6.2cm] (int) at (12.4,5.85) {Intervento};
+\node[ent, align=center] (cor) at (5.9,7.9) {Intervento\\correttivo};
+\node[ent, align=center] (pre) at (5.9,3.5) {Intervento\\preventivo};
+\node[ent, minimum width=2.8cm] (ric) at (22.0,5.85) {Ricambio};
+\node[ent] (tec) at (10.4,2.75)  {Tecnico};
+\node[ent] (rio) at (22.0,2.75)  {Riordino};
+
+% ---------------- relazioni
+\node[rel] (seg) at (6.6,11.1)   {Segnalazione};
+\node[rel] (pia) at (16.2,17.05) {Piano};
+\node[rel] (cmp) at (21.1,16.25) {Composizione};
+\node[rel] (man) at (9.6,9.55)   {Manutenzione};
+\node[rel] (rfr) at (19.6,15.55) {Riferimento};
+\node[rel] (ntf) at (11.9,15.0)  {Notifica};
+\node[rel] (usu) at (19.3,11.0)  {Usura};
+\node[rel] (sca) at (19.3,9.8)   {Scadenza};
+\node[rel] (cpt) at (22.0,7.3)   {Compatibilità};
+\node[rel] (sos) at (19.6,8.5)   {Sostituzione};
+\node[rel] (atu) at (25.9,8.9)   {Attuazione};
+\node[rel] (eva) at (12.2,7.3)   {Evasione};
+\node[rel] (pnf) at (12.1,10.65) {Pianificazione};
+\node[rel] (uti) at (18.8,5.65)  {Utilizzo};
+\node[rel] (par) at (10.4,4.3)   {Partecipazione};
+\node[rel] (ris) at (2.75,9.85)  {Risoluzione};
+\node[rel] (emi) at (16.2,2.75)  {Emissione};
+\node[rel] (rfn) at (20.95,4.3)  {Rifornimento};
+
+% ---------------- collegamenti
+% Ogni collegamento va dall'entita' al rombo; la cardinalita' sta vicino al rombo, alla
+% sinistra della direzione di lettura (opzione auto di TikZ). Solo segmenti orizzontali e verticali.
+\draw (gua) -- node[card] {(1,1)} (seg);
+\draw ($(mac.south)+(-2.7,0)$) |- node[card, pos=0.9] {(0,N)} (seg);
+\draw (atm) -- node[card, pos=0.93] {(1,1)} (pia);
+\draw ($(mac.east)+(0,0.2)$) -- node[card] {(1,N)} (pia);
+\draw ($(com.north)+(-0.9,0)$) -- node[card] {(1,1)} (cmp);
+\draw ($(mac.south)+(2.6,0)$) |- node[card, pos=0.9] {(1,N)} (cmp);
+\draw ($(int.north)+(-2.8,0)$) -- node[card] {(1,N)} (man);
+\draw ($(mac.south)+(-1.4,0)$) -- node[card] {(0,N)} (man);
+\draw (rqc.east) -| node[card, pos=0.9] {(0,N)} (rfr);
+\draw ($(mac.south)+(2.1,0)$) |- node[card, pos=0.9] {(0,N)} (rfr);
+\draw (rqn.north) |- node[card, pos=0.9] {(1,1)} (ntf);
+\draw ($(gua.south)+(0.85,0)$) -- (3.6,10.1) -- (8.95,10.1) -- (8.95,15.0) -- node[card] {(1,1)} (ntf);
+\draw (com) -- node[card] {(0,N)} (usu);
+\draw (rqs) -- node[card] {(0,N)} (usu);
+\draw (rqs.south) |- node[card, pos=0.9] {(0,N)} (sca);
+\draw ($(atm.south)+(0.5,0)$) |- node[card, pos=0.97] {(0,N)} (sca);
+\draw (com) -- node[card] {(0,N)} (cpt);
+\draw (ric) -- node[card] {(1,N)} (cpt);
+\draw ($(com.south)+(-0.9,0)$) |- node[card, pos=0.4] {(0,N)} (sos);
+\draw ($(int.east)+(0,0.25)$) -| (16.8,8.5) -- node[card, pos=0.6] {(0,N)} (sos);
+\draw ($(atm.south)+(1.3,0)$) -- node[card, pos=0.9] {(0,N)} (atu);
+\draw (pre.south) |- (25.9,0.4) -- node[card, pos=0.95] {(0,N)} (atu);
+\draw ($(int.north)+(-0.2,0)$) -- node[card] {(0,N)} (eva);
+\draw (prg.south) -- node[card] {(0,N)} (eva);
+\draw ($(prg.north)+(-0.1,0)$) -- node[card] {(1,1)} (pnf);
+\draw (rqa) -- node[card] {(0,N)} (pnf);
+\draw ($(int.east)+(0,-0.2)$) -- node[card] {(0,N)} (uti);
+\draw ($(ric.west)+(0,-0.2)$) -- node[card] {(0,N)} (uti);
+\draw (tec) -- node[card] {(0,N)} (par);
+\draw ($(int.south)+(-2.0,0)$) -- node[card] {(1,N)} (par);
+\draw (cor.west) -| node[card, pos=0.9] {(0,N)} (ris);
+\draw (gua) -- node[card] {(0,N)} (ris);
+\draw (rio) -- node[card] {(1,1)} (emi);
+\draw (tec) -- node[card] {(0,N)} (emi);
+\draw ($(rio.north)+(-1.05,0)$) -- node[card] {(1,1)} (rfn);
+\draw ($(ric.south)+(-1.05,0)$) -- node[card] {(0,N)} (rfn);
+
+% ---------------- gerarchie
+\draw (tel.east) -| (7.4,16.85);
+\draw (lgv.east) -| (7.4,16.85);
+\draw[-latex] (tsp.east) -- (mac.west);
+\node[lab, anchor=south west] at (7.45,16.9) {(t,e)};
+\draw (cor.east) -| (8.2,5.85);
+\draw (pre.east) -| (8.2,5.85);
+\draw[-latex] (8.2,5.85) -- (int.west);
+\node[lab, anchor=south west] at (8.25,5.9) {(t,e)};
+\draw (rqn.west) -| (15.0,12.6);
+\draw (rqs.west) -| (15.0,12.6);
+\draw (rqc.west) -- (15.0,12.6);
+\draw[-latex] (15.0,12.6) -- (rqa.east);
+\node[lab, anchor=north east] at (14.95,12.55) {(t,e)};
+
+% identificatori composti: linea squadrata (angoli smussati) che taglia gli attributi e i
+% collegamenti (1,1) che ne fanno parte; il pallino pieno chiude la linea dal lato del collegamento
+\begin{scope}[rounded corners=4pt]
+\draw ($(gua.north)+(0.3,0.3)$) -- ($(gua.north east)+(0.35,0.3)$)
+  -- ($(gua.south east)+(0.35,-0.15)$) node[iddot] {};
+\draw ($(atm.north)+(-1.05,0.3)$) -- ($(atm.north west)+(-0.35,0.3)$)
+  -- ($(atm.south west)+(-0.35,-0.15)$) node[iddot] {};
+\end{scope}
+\draw ($(com.north)+(-0.43,0.15)$) -- ($(com.north)+(-1.15,0.15)$) node[iddot] {};
+\draw ($(prg.north)+(0.37,0.15)$) -- ($(prg.north)+(-0.35,0.15)$) node[iddot] {};
+
+% ---------------- attributi (linee parallele agli assi; a scaletta dove sono tanti)
+\attrN{mac}{-0.5}{2.1}{Anno di installazione}{dot}
+\attrN{mac}{-0.15}{1.8}{Posizione nell'impianto}{dot}
+\attrN{mac}{0.2}{1.5}{Portata nominale}{dot}
+\attrN{mac}{0.55}{1.2}{Velocità nominale}{dot}
+\attrN{mac}{0.9}{0.9}{Ore di funzionamento}{dot}
+\attrN{mac}{1.25}{0.6}{Cicli}{dot}
+\attrN{mac}{1.6}{0.3}{Matricola}{iddot}
+\attrW{tel}{0.15}{0.6}{Corsa asse X}{dot}
+\attrW{tel}{-0.15}{0.3}{Corsa asse Y}{dot}
+\attrW{tsp}{0.15}{0.6}{Larghezza}{dot}
+\attrW{tsp}{-0.15}{0.3}{Lunghezza}{dot}
+\attrW{lgv}{0.15}{0.6}{Area di lavoro}{dot}
+\attrW{lgv}{-0.15}{0.3}{Numero di stazioni}{dot}
+\attrN{gua}{-0.9}{1.8}{Codice di errore}{dot}
+\attrN{gua}{-0.55}{1.5}{Descrizione}{dot}
+\attrN{gua}{-0.2}{1.2}{Gravità}{dot}
+\attrN{gua}{0.15}{0.9}{Stato}{dot}
+\attrN{gua}{0.5}{0.6}{Istante}{dot}
+\attrN{com}{-0.55}{1.5}{Codice}{dot}
+\attrN{com}{-0.25}{1.2}{Ore di funzionamento}{dot}
+\attrN{com}{0.05}{0.9}{Data di montaggio}{dot}
+\attrN{com}{0.35}{0.6}{Vita utile (0,1)}{dot}
+\attrN{com}{0.65}{0.3}{Descrizione}{dot}
+\attrN{atm}{-1.2}{1.5}{Numero}{dot}
+\attrN{atm}{-0.85}{1.2}{Ore all'ultima esecuzione}{dot}
+\attrN{atm}{-0.5}{0.9}{Unità di misura}{dot}
+\attrN{atm}{-0.15}{0.6}{Periodicità}{dot}
+\attrN{atm}{0.2}{0.3}{Descrizione}{dot}
+\attrN{rqa}{-0.7}{0.9}{Descrizione}{dot}
+\attrN{rqa}{-0.35}{0.6}{Istante di ricezione}{dot}
+\attrN{rqa}{0.0}{0.3}{Numero}{iddot}
+\attrN{prg}{0.25}{0.9}{Numero}{dot}
+\attrN{prg}{0.6}{0.6}{Data della decisione}{dot}
+\attrN{prg}{0.95}{0.3}{Data prevista}{dot}
+\attrN{int}{0.95}{1.8}{Esito}{dot}
+\attrN{int}{1.3}{1.5}{Descrizione del lavoro}{dot}
+\attrN{int}{1.65}{1.2}{Ora di fine}{dot}
+\attrN{int}{2.0}{0.9}{Ora di inizio}{dot}
+\attrN{int}{2.35}{0.6}{Data}{dot}
+\attrN{int}{2.7}{0.3}{Numero}{iddot}
+\attrN{cor}{-0.3}{0.75}{Durata del fermo (0,1)}{dot}
+\attrN{cor}{0.05}{0.45}{Causa (0,1)}{dot}
+\attrS{ric}{0.45}{1.2}{Quantità disponibile}{dot}
+\attrS{ric}{0.7}{0.9}{Scorta minima}{dot}
+\attrS{ric}{0.95}{0.6}{Descrizione}{dot}
+\attrS{ric}{1.2}{0.3}{Codice}{iddot}
+\attrS{rio}{-0.5}{1.2}{Data di consegna (0,1)}{dot}
+\attrS{rio}{-0.15}{0.9}{Quantità richiesta}{dot}
+\attrS{rio}{0.2}{0.6}{Data}{dot}
+\attrS{rio}{0.55}{0.3}{Numero}{iddot}
+\attrS{tec}{-0.8}{1.5}{Specializzazione}{dot}
+\attrS{tec}{-0.45}{1.2}{Telefono}{dot}
+\attrS{tec}{-0.1}{0.9}{Cognome}{dot}
+\attrS{tec}{0.25}{0.6}{Nome}{dot}
+\attrS{tec}{0.6}{0.3}{Matricola}{iddot}
+\draw (par.east) -- ++(0.4,0) node[dot, label={[lab]right:Ore lavorate}] {};
+\draw (uti.south) -- ++(0,-0.5) node[dot, label={[lab]right:Quantità}] {};
+\draw (cpt.west) -- ++(-0.4,0) node[dot, label={[lab]left:Modifiche}] {};
+
+% ---------------- incroci inevitabili (lo schema non e' planare): Scadenza scavalca
+% Sostituzione e Compatibilita', Notifica scavalca Manutenzione; disegnati per ultimi, sopra le altre linee
+\foreach \hx/\hy in {21.1/9.8, 22.0/9.8, 9.6/15.0} {
+  \fill[white] (\hx,\hy) circle (0.15);
+  \draw (\hx,\hy-0.15) -- (\hx,\hy+0.15);
+  \draw (\hx-0.15,\hy) arc (180:0:0.15);
+}
+\end{tikzpicture}}}
+\caption{Schema E-R finale della vista tecnico assistenza.}
+\label{fig:er-B}
+\end{figure}

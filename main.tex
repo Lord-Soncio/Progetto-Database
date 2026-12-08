@@ -23,6 +23,10 @@
 \usepackage{listings}
 %%% Pacchetti aggiunti per il progetto
 \usepackage{tabularx}   % glossari a larghezza fissa
+\usepackage{xltabular}  % dizionario dei dati su piu' pagine
+\usepackage{enumitem}   % elenco dei vincoli compatto
+\usepackage{placeins}   % \FloatBarrier: le figure E-R prima del dizionario
+\usepackage{colortbl}   % \arrayrulecolor: righe grigie del dizionario
 \usetikzlibrary{shapes.geometric} % rombi degli schemi scheletro
 \usetikzlibrary{calc} % punti intermedi negli schemi E-R (fase 3)
 \definecolor{tudelftdarkblue}{RGB}{0,0,0}
@@ -76,7 +80,7 @@ Una volta avviato il sistema, l’azienda fornisce assistenza sotto forma di hel
 
 Il progetto riguarderà la base di dati che SYSTORE comprende relativa ad un singolo impianto in uno stabilimento del committente, in questo caso un produttore di bevande. 
 Il database fornirà supporto all’intera area logistica, comprendendo una totale copertura dello stoccaggio del magazzino e dell’invio della merce.
-Saranno quindi considerate tre classi di utenti distinti: il responsabile delle operazioni di magazzino (vista A), il tecnico dell’assistenza fornita da System Logistics (vista B) e infine l’analista delle prestazioni e del gemello digitale (vista C).
+Saranno quindi considerate tre classi di utenti distinti, ciascuna con la propria vista: il responsabile delle operazioni di magazzino, il tecnico dell’assistenza fornita da System Logistics e infine l’analista delle prestazioni e del gemello digitale.
 
 
 
@@ -105,14 +109,23 @@ vista; le frasi evidenziate indicano \evid{IO}{relazioni instance-of}, \evid{PO}
 %=========================================================
 \section{Progettazione e integrazione delle viste}
 \label{sec:progettazione}
+Per ogni vista sono elencati i passaggi dallo schema scheletro allo schema E-R finale; le gerarchie sono
+totali ed esclusive, salvo dove indicato. Seguono l'integrazione, i quattro schemi E-R, il dizionario dei
+dati e i vincoli dello schema integrato.
 
 \input{viste/A_progettazione}
 \input{viste/B_progettazione}
 \input{viste/C_progettazione}
 \input{viste/integrazione}
+\input{viste/A_er}
+\input{viste/B_er}
+\input{viste/C_er}
+\input{viste/integrazione_er}
+\FloatBarrier
+\input{viste/dizionario}
+\input{viste/vincoli}
 
 % Bibliografia: stampa solo le voci di ref.bib citate nel testo (serve bibtex per compilare).
-\newpage
 \addcontentsline{toc}{section}{\refname}
 \bibliographystyle{apalike}
 \bibliography{ref}

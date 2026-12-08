@@ -1,0 +1,69 @@
+%---------------------------------------------------------
+% Vincoli non esprimibili dello schema integrato, in un unico elenco: prima quelli nati nella vista
+% responsabile magazzino, poi tecnico assistenza, analista prestazioni e infine quelli dell'integrazione.
+% Le regole di derivazione dei dati calcolati sono in note_sviluppo_progetto.md (fase 4).
+%---------------------------------------------------------
+\subsection{Vincoli non esprimibili}
+\label{sec:vincoli}
+I vincoli seguenti non sono esprimibili nello schema E-R integrato e valgono anche negli schemi delle
+singole viste.
+\begin{enumerate}[itemsep=0.3ex, topsep=0.5ex]
+  \item Lo stato del lotto vale \emph{bloccato} o \emph{sbloccato}; quello dell'ubicazione \emph{libera},
+  \emph{occupata} o \emph{bloccata}; quello della missione \emph{in coda}, \emph{in esecuzione},
+  \emph{completata} o \emph{annullata}; quello dell'ordine \emph{ricevuto}, \emph{rilasciato}, \emph{in
+  preparazione} o \emph{evaso}; quello della macchina, come lo stato precedente e lo stato
+  nuovo di un cambio di stato, \emph{in lavoro}, \emph{in attesa}, \emph{in errore} o \emph{in manutenzione}.
+  \item In un trasferimento tra baie, o tra celle, l'origine è diversa dalla destinazione.
+  \item Una missione che sposta un contenitore è un trasferimento tra due baie di picking.
+  \item Un pallet collocato in una cella non ne supera l'altezza massima né la portata massima.
+  \item Una missione in coda non ha l'istante di inizio; una completata ha l'istante di fine.
+  \item I tratti di una missione sono numerati 1, 2, \dots\ senza salti; ognuno inizia non prima della fine
+  del precedente e cade tra l'inizio e la fine della missione.
+  \item Le missioni di uscita che completano un ordine portano UDC con lotti degli articoli richiesti
+  dall'ordine.
+  \item Una UDC il cui lotto è bloccato non è selezionata da una missione di uscita.
+  \item Lo stato del guasto vale \emph{aperto} o \emph{risolto}; l'esito dell'intervento \emph{completato} o
+  \emph{da completare}; la specializzazione del tecnico \emph{meccanica}, \emph{elettrica} o
+  \emph{software}; l'unità di misura della periodicità \emph{ore} o \emph{giorni}.
+  \item Un intervento risolve guasti, svolge attività del piano e sostituisce componenti solo delle
+  macchine su cui si svolge (Manutenzione).
+  \item La data di un intervento correttivo non precede l'istante dei guasti che risolve; le ore lavorate
+  da ogni tecnico non superano la durata dell'intervento.
+  \item Un intervento correttivo con esito \emph{completato} ha causa e durata del fermo, e i guasti che
+  risolve passano allo stato \emph{risolto}.
+  \item Le ore all'ultima esecuzione di un'attività del piano e le ore di funzionamento di un componente
+  non superano quelle della macchina. Quando un intervento preventivo svolge l'attività, le ore all'ultima
+  esecuzione prendono il valore delle ore della macchina; quando un intervento sostituisce il componente, la
+  data di montaggio diventa la data dell'intervento e le ore del componente tornano a 0.
+  \item Un ricambio prelevato da un intervento è compatibile con almeno uno dei componenti che l'intervento
+  sostituisce (Compatibilità).
+  \item Un intervento preventivo svolge almeno un'attività del piano o sostituisce almeno un componente.
+  \item Una richiesta automatica è collegata ad almeno un'attività del piano in scadenza (Scadenza) o a un
+  componente vicino al fine vita (Usura).
+  \item Gli interventi che evadono una richiesta automatica sono preventivi; quelli che evadono una
+  richiesta per guasto sono correttivi e risolvono quel guasto; quelli che evadono una richiesta del
+  committente riguardano almeno una delle macchine indicate, se ce ne sono.
+  \item L'istante di ricezione di una richiesta per guasto non precede l'istante del suo guasto (Notifica);
+  la data della decisione di una programmazione non precede l'istante di ricezione della richiesta, e la
+  data degli interventi che la evadono non precede la data della decisione.
+  \item La fascia oraria del turno vale \emph{mattino} (6--14), \emph{pomeriggio} (14--22) o \emph{notte}
+  (22--6); il turno di notte ha la data del giorno in cui inizia. Il livello di integrazione della versione
+  vale \emph{modello digitale}, \emph{ombra digitale} o \emph{gemello digitale}.
+  \item Il valore reale è calcolato dopo la fine del turno, con i dati della macchina nel turno: la
+  disponibilità dai cambi di stato, throughput e tempo medio di ciclo dai tratti conclusi, l'energia per
+  missione dalle misure dei sensori di energia della macchina.
+  \item Ogni versione del gemello ha esattamente una replica virtuale per ogni macchina presente alla data
+  di calibrazione; il numero di versione cresce con la data di calibrazione.
+  \item Una simulazione ha valori previsti solo per le macchine con una replica nella versione impiegata e
+  non precede la data di calibrazione di quella versione.
+  \item L'errore medio di una versione è la media degli scarti tra i valori previsti dalle simulazioni
+  degli scenari di riferimento eseguite su quella versione e i valori reali dei turni riprodotti.
+  \item Una condizione coinvolge una macchina solo se è di tipo \emph{fermo} o \emph{parametro
+  modificato}.
+  \item La gravità di un allarme vale \emph{avviso}, \emph{anomalia} o \emph{blocco}; quella di un guasto è
+  un intero da 1 a 10.
+  \item Lo stato della macchina coincide con lo stato nuovo del suo ultimo cambio di stato.
+  \item Il fine tratto che conclude un tratto è comunicato dalla macchina che lo esegue; un tratto ha
+  l'istante di fine solo se è concluso, e l'istante coincide con quello del fine tratto.
+  \item Ogni guasto nasce da un allarme della stessa macchina (Origine) e non lo precede.
+\end{enumerate}

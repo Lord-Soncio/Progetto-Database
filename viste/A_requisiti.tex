@@ -1,5 +1,5 @@
 %---------------------------------------------------------
-\subsection{Vista A -- Responsabile delle operazioni di magazzino}
+\subsection{Responsabile delle operazioni di magazzino}
 \label{sec:req-A}
 Il responsabile delle operazioni di magazzino gestisce i flussi fisici della merce, ed è un dipendente
 del committente che lavora con il Warehouse Management System (WMS) del software
@@ -18,8 +18,8 @@ stesso prodotto. Presenta inoltre la data di produzione e di scadenza.
 La merce è spostata e sistemata su \evid{G}{\concetto{unità di carico} (UDC), le quali si dividono in pallet
 e contenitori}, questi ultimi presenti solo nelle aree di picking. Ogni unità ha un codice univoco e un
 peso misurato al ricevimento. Un pallet ha sempre anche le sue dimensioni di ingombro (lunghezza,
-larghezza e altezza). Per ogni \concetto{articolo} contenuto in un'unità si registrano lotto e numero
-di elementi.
+larghezza e altezza). Un'unità può essere vuota, altrimenti contiene elementi di un solo lotto: si
+registrano il lotto e il numero di elementi.
 
 \paragraph{Ubicazioni.}
 Un'\concetto{ubicazione} è una posizione che può ospitare un'\concetto{unità di carico}, con un

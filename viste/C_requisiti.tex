@@ -1,16 +1,16 @@
 %---------------------------------------------------------
-\subsection{Vista C -- Analista delle prestazioni e del gemello digitale}
+\subsection{Analista delle prestazioni e del gemello digitale}
 \label{sec:req-C}
 L'analista lavora come gestore di progetto relativo ad un singolo committente di System Logistics e segue da remoto il rendimento
 dell'impianto dopo l'avviamento. Deve capire se le \concetto{macchine} lavorano come
 dovrebbero e, per farlo, mette a confronto i dati raccolti sul campo con le previsioni del
 \concetto{gemello digitale} (la copia virtuale dell'impianto su cui si fanno le
 simulazioni). Consulta le misure dei \concetto{sensori} e gli \concetto{eventi} di
-ogni \concetto{macchina}, controlla gli \concetto{indicatori} calcolati a fine turno e ricalibra il
-\concetto{gemello digitale} quando le sue previsioni si allontanano dalla realtà. Prepara inoltre gli
-\concetto{scenari} da simulare, confronta valori reali e previsti e, con una richiesta di assistenza,
-segnala al tecnico le \concetto{macchine} che rendono meno del previsto. Le sue simulazioni servono anche al committente,
-che prima di un periodo di picco vuole sapere se l'impianto reggerà.
+ogni \concetto{macchina}, controlla gli \concetto{indicatori} calcolati a fine turno, confronta valori
+reali e previsti e prepara gli \concetto{scenari} da simulare. Quando una \concetto{macchina} si allontana
+troppo dalle previsioni, decide se ricalibrare il \concetto{gemello digitale} o segnalare la discrepanza al
+committente, che, se lo ritiene necessario, chiede lui un intervento all'assistenza. Le sue simulazioni
+servono anche al committente, che prima di un periodo di picco vuole sapere se l'impianto reggerà.
 
 \paragraph{Sensori e misure.}
 Gran parte dei dati di campo arriva dai \concetto{sensori}. Di ognuno si registrano un codice, la
@@ -37,8 +37,8 @@ turno, individuato da data e fascia oraria, il sistema calcola il valore reale d
 throughput e tempo di ciclo dalle missioni concluse, l'energia dalle misure dei \concetto{sensori}. Il
 termine di paragone è il valore previsto dal \concetto{gemello digitale}: ogni \concetto{indicatore} ha
 una soglia che dice di quanto il valore reale può allontanarsene prima che la \concetto{macchina} venga
-segnalata. Se per esempio la soglia della disponibilità è di tre punti e la previsione è del 96\%, un
-valore reale del 92\% fa scattare la segnalazione. Alcuni \concetto{indicatori}, come la disponibilità,
+evidenziata nei controlli dell'analista. Se per esempio la soglia della disponibilità è di tre punti e la
+previsione è del 96\%, un valore reale del 92\% mette in evidenza la \concetto{macchina}. Alcuni \concetto{indicatori}, come la disponibilità,
 hanno anche un valore obiettivo fissato nel contratto di assistenza.
 
 \paragraph{Gemello digitale.}

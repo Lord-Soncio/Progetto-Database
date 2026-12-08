@@ -1,0 +1,155 @@
+%---------------------------------------------------------
+% Dizionario dei dati dello schema integrato (entita' e relazioni), in tabelle che si spezzano tra le pagine.
+%---------------------------------------------------------
+\subsection{Dizionario dei dati}
+\label{sec:dizionario}
+Il dizionario descrive lo schema integrato, che contiene tutte le entità e le relazioni delle tre viste.
+Per le sottoentità, tra parentesi è indicata l'entità da cui ereditano l'identificatore.
+
+% riga sottile fra le voci del dizionario
+\newcommand*{\rigadiz}{\arrayrulecolor{black!40}\specialrule{0.3pt}{-0.5pt}{1.5pt}\arrayrulecolor{black}}
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} Y >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\caption{Dizionario dei dati: entità.}\label{tab:diz-ent}\\
+\toprule
+\textbf{Entità} & \textbf{Descrizione} & \textbf{Attributi} & \textbf{Identificatore} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Entità} & \textbf{Descrizione} & \textbf{Attributi} & \textbf{Identificatore} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Articolo & Prodotto del committente & Codice, Descrizione, Formato di vendita, Elementi per pallet, Durata di conservazione & Codice \\ \rigadiz
+Lotto & Lotto di produzione di un articolo & Numero, Data di produzione, Data di scadenza, Stato & Articolo, Numero \\ \rigadiz
+UDC & Unità di carico che porta la merce & Codice, Peso & Codice \\ \rigadiz
+Pallet & UDC che può stare in una cella & Dimensioni (Lunghezza, Larghezza, Altezza) & Codice (UDC) \\ \rigadiz
+Contenitore & UDC delle aree di picking & -- & Codice (UDC) \\ \rigadiz
+Ubicazione & Posto che può ospitare una UDC & Codice, Stato & Codice \\ \rigadiz
+Cella & Ubicazione di un corridoio del magazzino & Lato, Colonna, Livello, Profondità, Altezza massima, Portata massima & Codice (Ubicazione); Corridoio, Lato, Colonna, Livello, Profondità \\ \rigadiz
+Baia & Punto di scambio con l'esterno del magazzino & -- & Codice (Ubicazione) \\ \rigadiz
+Baia di ingresso & Baia da cui le UDC entrano in magazzino & -- & Codice (Ubicazione) \\ \rigadiz
+Baia di uscita & Baia in cui arrivano le UDC in uscita & -- & Codice (Ubicazione) \\ \rigadiz
+Baia di picking & Baia in cui stanno i contenitori & -- & Codice (Ubicazione) \\ \rigadiz
+Baia di carico & Baia in cui si carica un ordine & -- & Codice (Ubicazione) \\ \rigadiz
+Corridoio & Parte del magazzino servita da un traslo-elevatore & Numero & Numero \\ \rigadiz
+Missione & Spostamento di una UDC tra due ubicazioni & Codice, Priorità, Stato, Istante di creazione, Istante di inizio (0,1), Istante di fine (0,1) & Codice \\ \rigadiz
+Missione di ingresso & Da una baia di ingresso a una cella & Esito del controllo & Codice (Missione) \\ \rigadiz
+Missione di uscita & Da una cella a una baia di uscita, per un ordine & Esito del controllo & Codice (Missione) \\ \rigadiz
+Missione di trasferimento & Tra due celle o tra due baie & Motivo & Codice (Missione) \\ \rigadiz
+Trasferimento tra baie & Trasferimento da una baia a un'altra & -- & Codice (Missione) \\ \rigadiz
+Trasferimento tra celle & Trasferimento da una cella a un'altra & -- & Codice (Missione) \\ \rigadiz
+Tratto & Parte di una missione svolta da una macchina & Numero d'ordine, Istante di inizio, Istante di fine (0,1) & Missione, Numero d'ordine \\ \rigadiz
+Ordine & Ordine di spedizione del committente & Numero, Cliente destinatario, Data di spedizione prevista, Stato & Numero \\ \rigadiz
+Macchina & Macchina dell'impianto, progettata su misura & Matricola, Descrizione, Stato, Anno di installazione, Posizione nell'impianto, Portata nominale, Velocità nominale, Ore di funzionamento, Cicli & Matricola \\ \rigadiz
+Traslo-elevatore & Macchina che serve un corridoio & Corsa asse X, Corsa asse Y & Matricola (Macchina) \\ \rigadiz
+Trasportatore & Trasportatore a rulli o a catene & Larghezza, Lunghezza & Matricola (Macchina) \\ \rigadiz
+LGV & Veicolo a guida laser & Area di lavoro, Numero di stazioni & Matricola (Macchina) \\ \rigadiz
+Componente & Pezzo sostituibile montato in una macchina & Codice, Descrizione, Data di montaggio, Ore di funzionamento, Vita utile (0,1) & Macchina, Codice \\ \rigadiz
+Attività del piano & Voce del piano di manutenzione preventiva & Numero, Descrizione, Periodicità, Unità di misura, Ore all'ultima esecuzione & Macchina, Numero \\ \rigadiz
+Guasto & Problema di una macchina nato da un allarme, da risolvere & Istante, Descrizione, Gravità, Stato & Macchina, Istante \\ \rigadiz
+Intervento & Lavoro dei tecnici sulle macchine in una visita & Numero, Data, Ora di inizio, Ora di fine, Descrizione del lavoro, Esito & Numero \\ \rigadiz
+Intervento preventivo & Intervento del piano di manutenzione & -- & Numero (Intervento) \\ \rigadiz
+Intervento correttivo & Intervento che risolve guasti o problemi & Causa (0,1), Durata del fermo (0,1) & Numero (Intervento) \\ \rigadiz
+Tecnico & Tecnico dell'assistenza di System Logistics & Matricola, Nome, Cognome, Telefono, Specializzazione & Matricola \\ \rigadiz
+Ricambio & Pezzo del deposito dello stabilimento & Codice, Descrizione, Quantità disponibile, Scorta minima & Codice \\ \rigadiz
+Riordino & Richiesta di rifornimento di un ricambio & Numero, Data, Quantità richiesta, Data di consegna (0,1) & Numero \\ \rigadiz
+Richiesta di assistenza & Richiesta di intervento ricevuta dal tecnico & Numero, Istante di ricezione, Descrizione & Numero \\ \rigadiz
+Richiesta del committente & Richiesta inviata dal committente & -- & Numero (Richiesta di assistenza) \\ \rigadiz
+Richiesta automatica & Richiesta generata da SYSTORE per la manutenzione preventiva & -- & Numero (Richiesta di assistenza) \\ \rigadiz
+Richiesta per guasto & Richiesta generata da SYSTORE per un guasto & -- & Numero (Richiesta di assistenza) \\ \rigadiz
+Programmazione & Data fissata, o rinviata, per evadere una richiesta & Numero, Data della decisione, Data prevista & Richiesta di assistenza, Numero \\ \rigadiz
+Sensore & Punto di misura di una grandezza & Codice, Grandezza, Unità di misura, Intervallo di campionamento & Codice \\ \rigadiz
+Sensore di macchina & Sensore montato su una macchina & Nome & Codice (Sensore); Macchina, Nome \\ \rigadiz
+Sensore ambientale & Sensore che controlla una zona dell'impianto & Zona, Valore minimo, Valore massimo & Codice (Sensore) \\ \rigadiz
+Misura & Lettura di un sensore & Istante, Valore & Sensore, Istante \\ \rigadiz
+Evento & Fatto comunicato da una macchina & Istante & Macchina, Istante \\ \rigadiz
+Cambio di stato & Passaggio della macchina a un nuovo stato & Stato precedente, Stato nuovo & Macchina, Istante (Evento) \\ \rigadiz
+Allarme & Segnalazione di un problema dal PLC & Codice allarme, Gravità & Macchina, Istante (Evento) \\ \rigadiz
+Fine tratto & Conclusione del tratto eseguito dalla macchina & -- & Macchina, Istante (Evento) \\ \rigadiz
+Indicatore & Indicatore di prestazione (KPI) & Codice, Nome, Formula, Unità di misura, Soglia, Valore obiettivo (0,1) & Codice \\ \rigadiz
+Turno & Periodo di lavoro dell'impianto & Data, Fascia oraria & Data, Fascia oraria \\ \rigadiz
+Valore reale & Valore di un indicatore per una macchina in un turno & Valore & Macchina, Indicatore, Turno \\ \rigadiz
+Versione del gemello & Gemello digitale come risulta da una calibrazione & Numero, Data di calibrazione, Errore medio, Livello di integrazione & Numero \\ \rigadiz
+Replica virtuale & Copia virtuale di una macchina, con i suoi parametri & Numero, Velocità, Accelerazione, Tempo di presa, Tempo di deposito & Macchina, Numero \\ \rigadiz
+Scenario & Condizioni in cui far lavorare il gemello & Codice, Nome, Descrizione & Codice \\ \rigadiz
+Scenario di riferimento & Condizioni reali di un turno & -- & Codice (Scenario) \\ \rigadiz
+Scenario ipotetico & Scenario di riferimento con condizioni modificate & -- & Codice (Scenario) \\ \rigadiz
+Condizione & Modifica ipotizzata rispetto allo scenario di riferimento & Numero, Tipo, Descrizione, Valore & Scenario ipotetico, Numero \\ \rigadiz
+Simulazione & Esecuzione di uno scenario su una versione del gemello & Numero, Data, Durata & Scenario, Versione del gemello, Numero \\ \rigadiz
+Valore previsto & Valore di un indicatore per una macchina previsto da una simulazione & Valore & Simulazione, Macchina, Indicatore \\
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} Y >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\caption{Dizionario dei dati: relazioni.}\label{tab:diz-rel}\\
+\toprule
+\textbf{Relazione} & \textbf{Descrizione} & \textbf{Entità coinvolte} & \textbf{Attributi} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Relazione} & \textbf{Descrizione} & \textbf{Entità coinvolte} & \textbf{Attributi} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Produzione & Articolo di cui il lotto è istanza (instance-of) & Lotto (1,1), Articolo (0,N) & -- \\ \rigadiz
+Contenuto & Lotto della merce portata da una UDC & UDC (0,1), Lotto (0,N) & Numero di elementi \\ \rigadiz
+Richiesta & Articoli richiesti da un ordine & Ordine (1,N), Articolo (0,N) & Numero di elementi \\ \rigadiz
+Selezione & UDC spostata da una missione & Missione (1,1), UDC (0,N) & -- \\ \rigadiz
+Collocazione & Cella che ospita un pallet & Pallet (0,1), Cella (0,1) & -- \\ \rigadiz
+Presenza & Baia di picking in cui si trova un contenitore & Contenitore (1,1), Baia di picking (0,N) & -- \\ \rigadiz
+Appartenenza & Corridoio di cui fa parte una cella (part-of) & Cella (1,1), Corridoio (1,N) & -- \\ \rigadiz
+Servizio & Traslo-elevatore che serve un corridoio & Traslo-elevatore (1,1), Corridoio (1,1) & -- \\ \rigadiz
+Ricevimento & Baia da cui parte una missione di ingresso & Missione di ingresso (1,1), Baia di ingresso (0,N) & -- \\ \rigadiz
+Stoccaggio & Cella in cui arriva una missione di ingresso & Missione di ingresso (1,1), Cella (0,N) & -- \\ \rigadiz
+Estrazione & Cella da cui parte una missione di uscita & Missione di uscita (1,1), Cella (0,N) & -- \\ \rigadiz
+Consegna & Baia in cui arriva una missione di uscita & Missione di uscita (1,1), Baia di uscita (0,N) & -- \\ \rigadiz
+Origine baia & Baia da cui parte un trasferimento tra baie & Trasferimento tra baie (1,1), Baia (0,N) & -- \\ \rigadiz
+Destinazione baia & Baia in cui arriva un trasferimento tra baie & Trasferimento tra baie (1,1), Baia (0,N) & -- \\ \rigadiz
+Origine cella & Cella da cui parte un trasferimento tra celle & Trasferimento tra celle (1,1), Cella (0,N) & -- \\ \rigadiz
+Destinazione cella & Cella in cui arriva un trasferimento tra celle & Trasferimento tra celle (1,1), Cella (0,N) & -- \\ \rigadiz
+Completamento & Ordine evaso da una missione di uscita & Missione di uscita (1,1), Ordine (0,N) & -- \\ \rigadiz
+Caricamento & Baia di carico di un ordine & Ordine (1,1), Baia di carico (0,N) & -- \\ \rigadiz
+Svolgimento & Missione di cui fa parte un tratto & Tratto (1,1), Missione (1,N) & -- \\ \rigadiz
+Esecuzione & Macchina che esegue un tratto & Tratto (1,1), Macchina (0,N) & -- \\ \rigadiz
+Composizione & Macchina di cui fa parte un componente (part-of) & Componente (1,1), Macchina (1,N) & -- \\ \rigadiz
+Piano & Macchina a cui si riferisce un'attività del piano & Attività del piano (1,1), Macchina (1,N) & -- \\ \rigadiz
+Segnalazione & Macchina che ha il guasto & Guasto (1,1), Macchina (0,N) & -- \\ \rigadiz
+Manutenzione & Macchine su cui si svolge un intervento & Intervento (1,N), Macchina (0,N) & -- \\ \rigadiz
+Partecipazione & Tecnici che svolgono un intervento & Intervento (1,N), Tecnico (0,N) & Ore lavorate \\ \rigadiz
+Risoluzione & Guasti risolti da un intervento correttivo & Intervento correttivo (0,N), Guasto (0,N) & -- \\ \rigadiz
+Attuazione & Attività del piano svolte da un intervento preventivo & Intervento preventivo (0,N), Attività del piano (0,N) & -- \\ \rigadiz
+Sostituzione & Componenti sostituiti da un intervento & Intervento (0,N), Componente (0,N) & -- \\ \rigadiz
+Compatibilità & Componenti che un ricambio può sostituire & Ricambio (1,N), Componente (0,N) & Modifiche \\ \rigadiz
+Utilizzo & Ricambi prelevati per un intervento & Intervento (0,N), Ricambio (0,N) & Quantità \\ \rigadiz
+Emissione & Tecnico che chiede un riordino & Riordino (1,1), Tecnico (0,N) & -- \\ \rigadiz
+Rifornimento & Ricambio da rifornire con un riordino & Riordino (1,1), Ricambio (0,N) & -- \\ \rigadiz
+Riferimento & Macchine interessate da una richiesta del committente & Richiesta del committente (0,N), Macchina (0,N) & -- \\ \rigadiz
+Notifica & Guasto per cui SYSTORE invia una richiesta & Richiesta per guasto (1,1), Guasto (1,1) & -- \\ \rigadiz
+Scadenza & Attività in scadenza che generano una richiesta automatica & Richiesta automatica (0,N), Attività del piano (0,N) & -- \\ \rigadiz
+Usura & Componenti vicini al fine vita che generano una richiesta automatica & Richiesta automatica (0,N), Componente (0,N) & -- \\ \rigadiz
+Pianificazione & Richiesta a cui si riferisce una programmazione & Programmazione (1,1), Richiesta di assistenza (0,N) & -- \\ \rigadiz
+Evasione & Interventi svolti nella data di una programmazione & Programmazione (0,N), Intervento (0,N) & -- \\ \rigadiz
+Installazione & Macchina su cui è montato un sensore & Sensore di macchina (1,1), Macchina (0,N) & -- \\ \rigadiz
+Lettura & Sensore che ha prodotto una misura & Misura (1,1), Sensore (0,N) & -- \\ \rigadiz
+Generazione & Macchina che ha comunicato un evento & Evento (1,1), Macchina (0,N) & -- \\ \rigadiz
+Calcolo & Macchina a cui si riferisce un valore reale & Valore reale (1,1), Macchina (0,N) & -- \\ \rigadiz
+Valutazione & Indicatore di un valore reale & Valore reale (1,1), Indicatore (0,N) & -- \\ \rigadiz
+Periodo & Turno di un valore reale & Valore reale (1,1), Turno (0,N) & -- \\ \rigadiz
+Rappresentazione & Macchina rappresentata da una replica virtuale & Replica virtuale (1,1), Macchina (0,N) & -- \\ \rigadiz
+Struttura & Repliche virtuali che formano una versione del gemello & Replica virtuale (1,N), Versione del gemello (1,N) & -- \\ \rigadiz
+Riproduzione & Turno riprodotto da uno scenario di riferimento & Scenario di riferimento (1,1), Turno (0,1) & -- \\ \rigadiz
+Base & Scenario di riferimento da cui nasce uno scenario ipotetico & Scenario ipotetico (1,1), Scenario di riferimento (0,N) & -- \\ \rigadiz
+Definizione & Scenario ipotetico a cui appartiene una condizione & Condizione (1,1), Scenario ipotetico (1,N) & -- \\ \rigadiz
+Coinvolgimento & Macchina coinvolta in una condizione & Condizione (0,1), Macchina (0,N) & -- \\ \rigadiz
+Realizzazione & Scenario di cui la simulazione è istanza (instance-of) & Simulazione (1,1), Scenario (0,N) & -- \\ \rigadiz
+Impiego & Versione del gemello usata da una simulazione & Simulazione (1,1), Versione del gemello (0,N) & -- \\ \rigadiz
+Previsione & Simulazione che ha prodotto un valore previsto & Valore previsto (1,1), Simulazione (1,N) & -- \\ \rigadiz
+Stima & Macchina a cui si riferisce un valore previsto & Valore previsto (1,1), Macchina (0,N) & -- \\ \rigadiz
+Proiezione & Indicatore di un valore previsto & Valore previsto (1,1), Indicatore (0,N) & -- \\ \rigadiz
+Conclusione & Tratto chiuso da un evento di fine tratto & Fine tratto (1,1), Tratto (0,1) & -- \\ \rigadiz
+Origine & Allarme da cui nasce un guasto & Guasto (1,1), Allarme (0,1) & -- \\
+\end{xltabular}
+}

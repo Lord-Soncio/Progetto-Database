@@ -1,0 +1,192 @@
+%---------------------------------------------------------
+% Schema E-R finale della vista analista prestazioni (figura a tutta pagina, ruotata).
+% Il testo dell'evoluzione e' in C_progettazione.tex.
+%---------------------------------------------------------
+\begin{figure}[p]
+\centering
+\definecolor{erEnt}{HTML}{E8E4F5}\definecolor{erEntBordo}{HTML}{6F5FA8}%
+\definecolor{erRel}{HTML}{E3EFDC}\definecolor{erRelBordo}{HTML}{6E9457}%
+\definecolor{erCard}{HTML}{8E2C48}%
+\rotatebox{90}{%
+\resizebox{0.95\textheight}{!}{%
+\begin{tikzpicture}[
+  ent/.style={draw=erEntBordo, fill=erEnt, semithick, rectangle, minimum width=2.3cm, minimum height=0.75cm, font=\small},
+  rel/.style={draw=erRelBordo, fill=erRel, semithick, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize},
+  dot/.style={circle, draw, inner sep=1.3pt, fill=white},
+  iddot/.style={circle, draw, inner sep=1.3pt, fill=black},
+  card/.style={font=\scriptsize, text=erCard, inner sep=1.5pt, auto, pos=0.8},
+  lab/.style={font=\scriptsize, inner sep=1pt},
+]
+% attributi con linee parallele agli assi, sopra (N), sotto (S), a destra (E) o a sinistra (W)
+% #1 nodo, #2 spostamento lungo il lato, #3 lunghezza, #4 etichetta, #5 stile del pallino
+\newcommand{\attrN}[5]{\draw ($(#1.north)+(#2,0)$) -- ++(0,#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrS}[5]{\draw ($(#1.south)+(#2,0)$) -- ++(0,-#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrE}[5]{\draw ($(#1.east)+(0,#2)$) -- ++(#3,0) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrW}[5]{\draw ($(#1.west)+(0,#2)$) -- ++(-#3,0) node[#5, label={[lab]left:#4}] {};}
+
+% ---------------- entita'
+\node[ent] (mac) at (13,8.5)   {Macchina};
+\node[ent] (eve) at (13,13.5)  {Evento};
+\node[ent] (cds) at (9.3,16.5) {Cambio di stato};
+\node[ent] (all) at (13,16.5)  {Allarme};
+\node[ent] (fmi) at (16.7,16.5){Fine tratto};
+\node[ent] (sen) at (4.5,11.5) {Sensore};
+\node[ent] (sam) at (2.2,8.5)  {Sensore ambientale};
+\node[ent] (sma) at (6.2,8.5)  {Sensore di macchina};
+\node[ent] (mis) at (4.5,15.5) {Misura};
+\node[ent] (vre) at (6.6,3.5)  {Valore reale};
+\node[ent] (ind) at (13,3.5)   {Indicatore};
+\node[ent] (tur) at (13,-0.5)  {Turno};
+\node[ent] (vpr) at (19.4,3.5) {Valore previsto};
+\node[ent] (rep) at (19.4,8.5) {Replica virtuale};
+\node[ent] (ver) at (25.4,8.5) {Versione del gemello};
+\node[ent] (sim) at (25.4,3.5) {Simulazione};
+\node[ent] (sce) at (27.9,11.0){Scenario};
+\node[ent, align=center] (sci) at (25.4,13.5){Scenario\\ipotetico};
+\node[ent, align=center] (sdr) at (30.0,13.5){Scenario di\\riferimento};
+\node[ent] (con) at (19.4,13.5){Condizione};
+
+% ---------------- relazioni
+\node[rel] (gen) at (13,11)     {Generazione};
+\node[rel] (ins) at (9.8,8.5)   {Installazione};
+\node[rel] (let) at (4.5,13.5)  {Lettura};
+\node[rel] (cal) at (9.8,6)     {Calcolo};
+\node[rel] (val) at (9.8,3.5)   {Valutazione};
+\node[rel] (per) at (9.8,-0.5)  {Periodo};
+\node[rel] (rap) at (16.2,8.5)  {Rappresentazione};
+\node[rel] (sti) at (16.2,6)    {Stima};
+\node[rel] (pro) at (16.2,3.5)  {Proiezione};
+\node[rel] (str) at (22.4,8.5)  {Struttura};
+\node[rel] (imp) at (25.4,6)    {Impiego};
+\node[rel] (pre) at (22.4,3.5)  {Previsione};
+\node[rel] (rip) at (17.6,-0.5) {Riproduzione};
+\node[rel] (rea) at (27.9,7.0)  {Realizzazione};
+\node[rel] (bas) at (27.7,15.0) {Base};
+\node[rel] (def) at (22.4,13.5) {Definizione};
+\node[rel] (coi) at (16.2,10.2) {Coinvolgimento};
+
+% ---------------- collegamenti
+% Ogni collegamento va dall'entita' al rombo; la cardinalita' sta vicino al rombo, alla
+% sinistra della direzione di lettura (opzione auto di TikZ). Solo segmenti orizzontali e verticali.
+\draw (eve) -- node[card] {(1,1)} (gen);
+\draw (mac) -- node[card] {(0,N)} (gen);
+\draw (sma) -- node[card] {(1,1)} (ins);
+\draw (mac) -- node[card] {(0,N)} (ins);
+\draw (mis) -- node[card] {(1,1)} (let);
+\draw (sen) -- node[card] {(0,N)} (let);
+\draw ($(vre.north)+(0.6,0)$) |- node[card, pos=0.9] {(1,1)} (cal);
+\draw ($(mac.south)+(-1.0,0)$) |- node[card, pos=0.9] {(0,N)} (cal);
+\draw (vre) -- node[card] {(1,1)} (val);
+\draw (ind) -- node[card] {(0,N)} (val);
+\draw (vre.south) |- node[card, pos=0.9] {(1,1)} (per);
+\draw (tur) -- node[card] {(0,N)} (per);
+\draw (rep) -- node[card] {(1,1)} (rap);
+\draw (mac) -- node[card] {(0,N)} (rap);
+\draw ($(vpr.north)+(-0.6,0)$) |- node[card, pos=0.9] {(1,1)} (sti);
+\draw ($(mac.south)+(1.0,0)$) |- node[card, pos=0.9] {(0,N)} (sti);
+\draw (vpr) -- node[card] {(1,1)} (pro);
+\draw (ind) -- node[card] {(0,N)} (pro);
+\draw (rep) -- node[card] {(1,N)} (str);
+\draw (ver) -- node[card] {(1,N)} (str);
+\draw (sim) -- node[card] {(1,1)} (imp);
+\draw (ver) -- node[card] {(0,N)} (imp);
+\draw (vpr) -- node[card] {(1,1)} (pre);
+\draw (sim) -- node[card] {(1,N)} (pre);
+\draw (sdr.east) -- ++(0.55,0) |- node[card, pos=0.97] {(1,1)} (rip);
+\draw (tur) -- node[card] {(0,1)} (rip);
+\draw (sim.east) -| node[card, pos=0.9] {(1,1)} (rea);
+\draw (sce) -- node[card] {(0,N)} (rea);
+\draw (con) -- node[card] {(1,1)} (def);
+\draw (sci) -- node[card] {(1,N)} (def);
+\draw (sci.north) |- node[card, pos=0.9] {(1,1)} (bas);
+\draw (sdr.north) |- node[card, pos=0.9] {(0,N)} (bas);
+\draw ($(con.south)+(-0.9,0)$) |- node[card, pos=0.9] {(0,1)} (coi);
+\draw ($(mac.north)+(0.6,0)$) |- node[card, pos=0.85] {(0,N)} (coi);
+
+% identificatori composti: linea squadrata (angoli smussati) che taglia i collegamenti (1,1)
+% e gli attributi che ne fanno parte, chiusa da un pallino pieno
+\begin{scope}[rounded corners=4pt]
+\draw ($(mis.north west)+(-0.35,0.05)$) -- ($(mis.south west)+(-0.35,-0.3)$)
+  -- ($(mis.south east)+(-0.6,-0.3)$) node[iddot] {};
+\draw ($(eve.north west)+(-0.35,0.05)$) -- ($(eve.south west)+(-0.35,-0.3)$)
+  -- ($(eve.south east)+(-0.6,-0.3)$) node[iddot] {};
+\draw ($(vre.north)+(0,0.3)$) -- ($(vre.north east)+(0.35,0.3)$)
+  -- ($(vre.south east)+(0.35,-0.3)$) -- ($(vre.south)+(-0.45,-0.3)$) node[iddot] {};
+\draw ($(vpr.south west)+(-0.35,-0.05)$) -- ($(vpr.north west)+(-0.35,0.3)$)
+  -- ($(vpr.north east)+(0.35,0.3)$) -- ($(vpr.south east)+(0.35,-0.05)$) node[iddot] {};
+\draw ($(rep.south west)+(0.6,-0.3)$) -- ($(rep.south west)+(-0.12,-0.3)$)
+  -- ($(rep.north west)+(-0.12,0.15)$) node[iddot] {};
+\draw ($(con.south)+(0.15,-0.3)$) -- ($(con.south east)+(0.3,-0.3)$)
+  -- ($(con.north east)+(0.3,0.15)$) node[iddot] {};
+\draw ($(sim.north)+(-0.35,0.3)$) -- ($(sim.north east)+(0.35,0.3)$)
+  -- ($(sim.east)+(0.35,-0.25)$) node[iddot] {};
+\draw ($(sma.south)+(0.55,-0.3)$) -- ($(sma.south east)+(0.2,-0.3)$)
+  -- ($(sma.north east)+(0.2,0.15)$) node[iddot] {};
+\draw ($(tur.south)+(-0.65,-0.3)$) -- ($(tur.south)+(0.25,-0.3)$) node[iddot] {};
+\end{scope}
+
+% ---------------- gerarchie
+\draw (cds.south) |- (13,15.3);
+\draw (fmi.south) |- (13,15.3);
+\draw[-latex] (all.south) -- (eve.north);
+\node[lab, right] at (13.1,14.7) {(t,e)};
+\draw (sam.north) |- (4.5,10.1);
+\draw (sma.north) |- (4.5,10.1);
+\draw[-latex] (4.5,10.1) -- (sen.south);
+\node[lab, right] at (4.6,10.6) {(t,e)};
+\draw (sci.south) |- (27.9,12.4);
+\draw (sdr.south) |- (27.9,12.4);
+\draw[-latex] (27.9,12.4) -- (sce.north);
+\node[lab, right] at (28.0,11.9) {(t,e)};
+
+% ---------------- attributi (linee parallele agli assi; a scaletta dove sono tanti)
+\attrS{mac}{0}{0.45}{Codice}{iddot}
+\attrW{eve}{0}{0.7}{Istante}{dot}
+\attrN{cds}{-0.5}{0.8}{Stato precedente}{dot}
+\attrN{cds}{-0.15}{0.45}{Stato nuovo}{dot}
+\attrN{all}{-0.5}{0.8}{Codice allarme}{dot}
+\attrN{all}{-0.15}{0.45}{Gravità}{dot}
+\attrN{fmi}{-0.3}{0.45}{Codice missione}{dot}
+\attrN{sen}{0.25}{1.2}{Intervallo di campionamento}{dot}
+\attrN{sen}{0.5}{0.9}{Unità di misura}{dot}
+\attrN{sen}{0.75}{0.6}{Grandezza}{dot}
+\attrN{sen}{1.0}{0.3}{Codice}{iddot}
+\attrS{sma}{0.9}{0.6}{Nome}{dot}
+\attrS{sam}{-0.7}{1.05}{Valore massimo}{dot}
+\attrS{sam}{-0.35}{0.75}{Valore minimo}{dot}
+\attrS{sam}{0}{0.45}{Zona}{dot}
+\attrW{mis}{0}{0.6}{Istante}{dot}
+\attrE{mis}{0}{0.6}{Valore}{dot}
+\attrW{vre}{0}{0.6}{Valore}{dot}
+\attrN{ind}{-0.9}{1.85}{Soglia}{dot}
+\attrN{ind}{-0.6}{1.5}{Unità di misura}{dot}
+\attrN{ind}{-0.3}{1.15}{Formula}{dot}
+\attrN{ind}{0}{0.8}{Nome}{dot}
+\attrN{ind}{0.3}{0.45}{Codice}{iddot}
+\attrS{ind}{0}{0.5}{Valore obiettivo (0,1)}{dot}
+\attrS{tur}{-0.35}{0.85}{Data}{dot}
+\attrS{tur}{0}{0.5}{Fascia oraria}{dot}
+\attrS{vpr}{0}{0.55}{Valore}{dot}
+\attrS{rep}{-0.8}{0.6}{Numero}{dot}
+\attrN{rep}{-0.6}{1.2}{Tempo di deposito}{dot}
+\attrN{rep}{-0.3}{0.9}{Tempo di presa}{dot}
+\attrN{rep}{0}{0.6}{Accelerazione}{dot}
+\attrN{rep}{0.3}{0.3}{Velocità}{dot}
+\attrN{ver}{-0.9}{1.5}{Livello di integrazione}{dot}
+\attrN{ver}{-0.6}{1.15}{Errore medio}{dot}
+\attrN{ver}{-0.3}{0.8}{Data di calibrazione}{dot}
+\attrN{ver}{0}{0.45}{Numero}{iddot}
+\attrN{sim}{0.6}{0.6}{Numero}{dot}
+\attrS{sim}{0.4}{0.8}{Data}{dot}
+\attrS{sim}{0.75}{0.45}{Durata}{dot}
+\attrS{sce}{0.35}{0.9}{Descrizione}{dot}
+\attrS{sce}{0.65}{0.6}{Nome}{dot}
+\attrS{sce}{0.95}{0.3}{Codice}{iddot}
+\attrS{con}{0.7}{0.6}{Numero}{dot}
+\attrN{con}{-0.9}{1.15}{Valore}{dot}
+\attrN{con}{-0.6}{0.8}{Descrizione}{dot}
+\attrN{con}{-0.3}{0.45}{Tipo}{dot}
+\end{tikzpicture}}}
+\caption{Schema E-R finale della vista analista prestazioni.}
+\label{fig:er-C}
+\end{figure}

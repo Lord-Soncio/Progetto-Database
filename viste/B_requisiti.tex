@@ -1,22 +1,19 @@
 %---------------------------------------------------------
-\subsection{Vista B -- Tecnico dell'assistenza (manutenzione e ricambi)}
+\subsection{Tecnico dell'assistenza (manutenzione e ricambi)}
 \label{sec:req-B}
 
 Un \concetto{tecnico} di System Logistics riceve dal committente richieste di assistenza o di
 manutenzione per il suo stabilimento. Accolta la richiesta, si collega da remoto all'installazione di
-SYSTORE presso il committente e controlla prima stato, avvisi e \concetto{macchine} installate. Ogni volta che
-agisce in loco presso le \concetto{macchine} del committente apre un intervento, dove inserisce ore lavorate,
-nominativi di chi ha svolto il lavoro ed eventualmente ricambi utilizzati. Al termine di ogni visita
-chiude l'intervento, anche nel caso in cui il lavoro non sia terminato e debba tornare successivamente
-a completarlo.
+SYSTORE presso il committente e controlla prima stato, avvisi e \concetto{macchine} installate. Al termine di
+ogni visita in loco presso le \concetto{macchine} del committente registra un intervento, con ore lavorate,
+nominativi di chi ha svolto il lavoro ed eventualmente ricambi utilizzati, anche nel caso in cui il lavoro non
+sia terminato e debba tornare successivamente a completarlo.
 Inoltre SYSTORE invia in automatico a System Logistics richieste per gli interventi preventivi in scadenza
-da programmare, oppure se alcuni \concetto{componenti} di facile usura sono vicini al fine vita utile.
-Anche l'analista di System Logistics che segue da remoto il rendimento dell'impianto invia richieste, per
-segnalare le \concetto{macchine} che rendono meno del previsto: il \concetto{tecnico} le controlla e registra un
-\concetto{guasto} solo se lo trova. Di ogni richiesta si registrano numero, istante di ricezione e descrizione;
-di quelle del committente anche il referente e, se indicate, le \concetto{macchine} interessate; di quelle
-dell'analista le \concetto{macchine} segnalate, almeno una; di quelle automatiche le attività in scadenza o i
-\concetto{componenti} che le hanno generate. Ogni volta che l'intervento richiesto viene programmato o
+da programmare, oppure se alcuni \concetto{componenti} di facile usura sono vicini al fine vita utile, e una
+richiesta per ogni \concetto{guasto} che registra. Di ogni richiesta si registrano numero, istante di ricezione e
+descrizione; di quelle del committente, se indicate, le \concetto{macchine} interessate; di
+quelle per la manutenzione le attività in scadenza o i \concetto{componenti} che le hanno generate; di quelle per
+un \concetto{guasto} il \concetto{guasto}. Ogni volta che l'intervento richiesto viene programmato o
 rinviato si registrano la data della decisione e la data prevista, e poi gli interventi con cui la richiesta
 viene evasa in quella data. Una richiesta può richiedere più visite, ciascuna programmata, e un intervento
 può evadere più richieste.
@@ -29,23 +26,26 @@ installazione, posizione nell'impianto all'interno dello stabile del committente
 nominali e contatori di utilizzo (ore di funzionamento e cicli). \evid{G}{Le \concetto{macchine} si
 dividono in traslo-elevatori, trasportatori e LGV}. Dei traslo-elevatori si registrano anche la corsa
 lungo l'asse X (orizzontale) e quella lungo l'asse Y (verticale), dei trasportatori larghezza e lunghezza,
-degli LGV l'area di lavoro e il numero di assi.
+degli LGV l'area di lavoro e il numero di stazioni.
 
 \paragraph{Componenti.}
 Per ogni \concetto{macchina} è definito il piano di manutenzione preventiva, ovvero un elenco di attività, ognuna con
 descrizione e periodicità (in ore di funzionamento o in giorni). \evid{PO}{Ogni \concetto{macchina} è composta da
 \concetto{componenti}} sostituibili (es.\ motore, gruppo forche, cinghie o cuscinetti). Ogni \concetto{componente} è
-individuato nella \concetto{macchina} da un codice di posizione e ha descrizione, data di montaggio, ore di funzionamento e,
-solo se prevista, una vita utile. Quando le ore si avvicinano alla vita utile il sistema ne propone la
+individuato nella \concetto{macchina} da un codice che ne indica il posto: due pezzi identici della stessa
+\concetto{macchina}, come due cuscinetti, hanno quindi codici diversi. Ha inoltre descrizione, data di montaggio, ore
+di funzionamento e, solo se prevista, una vita utile. Quando le ore si avvicinano alla vita utile il sistema ne propone la
 sostituzione.
 
 \paragraph{Guasti.}
-Quando una \concetto{macchina} si ferma per un errore, il controllore di bordo (PLC) invia un allarme di blocco che il sistema registra come
-\concetto{guasto}, con istante, codice di errore, descrizione e gravità. Un \concetto{guasto} resta aperto finché non è
-risolto, ma non è detto serva un \concetto{tecnico} per risolverlo.
+Quando una \concetto{macchina} ha un malfunzionamento, che può fermarla o solo ridurne le prestazioni, il controllore di
+bordo (PLC) invia un allarme che il sistema registra come \concetto{guasto}, con istante, codice di errore, descrizione e gravità. Un \concetto{guasto} nasce sempre da un allarme e
+resta aperto finché non è risolto, ma non è detto serva un \concetto{tecnico} per risolverlo: a volte basta riavviare
+la \concetto{macchina}.
 Ogni intervento riguarda una \concetto{macchina} o un gruppo di \concetto{macchine} ed ha numero, data, orari di inizio e
-fine, descrizione del lavoro, esito e \concetto{componenti} sostituiti. \evid{G}{Gli interventi si distinguono in preventivi e correttivi}: i primi svolgono le attività del piano giunte a scadenza, che si registrano, o sostituiscono i \concetto{componenti} vicini al fine vita, mentre i secondi risolvono uno o più \concetto{guasti}, oppure problemi segnalati dal committente senza un allarme, anche sostituendo \concetto{componenti} guasti, e registrano la causa individuata e la durata del fermo.
-Di ogni ricambio conservato nel deposito dello stabilimento si registrano codice, descrizione, quantità disponibile,
+fine, descrizione del lavoro, esito e \concetto{componenti} sostituiti. \evid{G}{Gli interventi si distinguono in preventivi e correttivi}: i primi svolgono le attività del piano giunte a scadenza, che si registrano, o sostituiscono i \concetto{componenti} vicini al fine vita, mentre i secondi risolvono uno o più \concetto{guasti}, oppure problemi senza un allarme, segnalati dal committente o trovati dal \concetto{tecnico}, anche sostituendo \concetto{componenti} guasti, e, a lavoro completato, registrano la causa individuata e la durata del fermo.
+Il committente tiene nel proprio stabilimento un deposito di ricambi, così i piccoli interventi e la manutenzione
+si fanno subito, senza spedire pezzi dalla sede di System Logistics. Di ogni ricambio del deposito si registrano codice, descrizione, quantità disponibile,
 scorta minima e \concetto{componenti} che può sostituire (uno stesso ricambio, con poche modifiche, può
 sostituire \concetto{componenti} diversi, e per ciascuno si annotano le modifiche da apportare). Per ogni intervento si registrano i ricambi prelevati e le quantità; sotto la
 scorta minima il \concetto{tecnico} chiede il riordino alla sede: di ogni riordino si registrano numero, data,
