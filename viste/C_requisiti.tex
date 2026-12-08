@@ -18,11 +18,15 @@ grandezza misurata (per esempio la corrente assorbita da un motore o una tempera
 e ogni quanto viene letto. \evid{G}{Un \concetto{sensore} può essere di macchina, se è montato su una
 \concetto{macchina}, oppure ambientale}: in questo caso controlla una zona dell'impianto e ha un
 intervallo di valori ammessi, come i termometri dell'area di stoccaggio, dove le bevande non devono
-scaldarsi troppo. Ogni lettura di un \concetto{sensore} produce una misura, con istante e valore.
+scaldarsi troppo. Un \concetto{sensore} di macchina ha anche il nome del punto di misura, come «motore di
+sollevamento», diverso per ogni \concetto{sensore} della stessa \concetto{macchina}. Ogni lettura di un
+\concetto{sensore} produce una misura, con istante e valore.
 
 \paragraph{Eventi.}
 Oltre alle misure, le \concetto{macchine} comunicano degli \concetto{eventi}: li invia il controllore di
-bordo (PLC) attraverso SYSTORE, ognuno con il proprio istante. \evid{G}{Gli \concetto{eventi} si dividono in cambi di stato, allarmi e fine missione}. Un
+bordo (PLC) attraverso SYSTORE, ognuno con il proprio istante. Più \concetto{eventi} della stessa \concetto{macchina}
+possono avere lo stesso istante, come un allarme e il cambio di stato che provoca, e un numero progressivo
+li distingue. \evid{G}{Gli \concetto{eventi} si dividono in cambi di stato, allarmi e fine missione}. Un
 cambio di stato registra lo stato lasciato e quello nuovo (in lavoro, in attesa, in errore, in
 manutenzione). Un allarme ha un codice e una gravità, che va dal semplice avviso fino al blocco della
 \concetto{macchina}. Un \concetto{evento} di fine missione indica la missione di cui la
@@ -49,7 +53,7 @@ progressivo, data di calibrazione ed errore medio delle previsioni rispetto ai v
 \concetto{macchine}}: una replica corrisponde a una \concetto{macchina} e ne contiene i parametri di
 funzionamento (velocità, accelerazioni, tempi di presa e deposito), che possono cambiare da una versione
 all'altra. Per ogni versione si indica anche il livello di integrazione con
-l'impianto~\cite{kritzinger2018}: modello digitale se i dati sono scambiati a mano, ombra digitale se
+l'impianto: modello digitale se i dati sono scambiati a mano, ombra digitale se
 arrivano in automatico dall'impianto alla simulazione, gemello vero e proprio se viaggiano in automatico
 nei due sensi.
 

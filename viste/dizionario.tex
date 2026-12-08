@@ -31,9 +31,8 @@ Ubicazione & Posto che può ospitare una UDC & Codice, Stato & Codice \\ \rigadi
 Cella & Ubicazione di un corridoio del magazzino & Lato, Colonna, Livello, Profondità, Altezza massima, Portata massima & Codice (Ubicazione); Corridoio, Lato, Colonna, Livello, Profondità \\ \rigadiz
 Baia & Punto di scambio con l'esterno del magazzino & -- & Codice (Ubicazione) \\ \rigadiz
 Baia di ingresso & Baia da cui le UDC entrano in magazzino & -- & Codice (Ubicazione) \\ \rigadiz
-Baia di uscita & Baia in cui arrivano le UDC in uscita & -- & Codice (Ubicazione) \\ \rigadiz
+Baia di uscita & Baia in cui arrivano le UDC in uscita e si caricano gli ordini & -- & Codice (Ubicazione) \\ \rigadiz
 Baia di picking & Baia in cui stanno i contenitori & -- & Codice (Ubicazione) \\ \rigadiz
-Baia di carico & Baia in cui si carica un ordine & -- & Codice (Ubicazione) \\ \rigadiz
 Corridoio & Parte del magazzino servita da un traslo-elevatore & Numero & Numero \\ \rigadiz
 Missione & Spostamento di una UDC tra due ubicazioni & Codice, Priorità, Stato, Istante di creazione, Istante di inizio (0,1), Istante di fine (0,1) & Codice \\ \rigadiz
 Missione di ingresso & Da una baia di ingresso a una cella & Esito del controllo (0,1) & Codice (Missione) \\ \rigadiz
@@ -65,10 +64,10 @@ Sensore & Punto di misura di una grandezza & Codice, Grandezza, Unità di misura
 Sensore di macchina & Sensore montato su una macchina & Nome & Codice (Sensore); Macchina, Nome \\ \rigadiz
 Sensore ambientale & Sensore che controlla una zona dell'impianto & Zona, Valore minimo, Valore massimo & Codice (Sensore) \\ \rigadiz
 Misura & Lettura di un sensore & Istante, Valore & Sensore, Istante \\ \rigadiz
-Evento & Fatto comunicato da una macchina & Numero, Istante & Macchina, Numero \\ \rigadiz
-Cambio di stato & Passaggio della macchina a un nuovo stato & Stato precedente, Stato nuovo & Macchina, Numero (Evento) \\ \rigadiz
-Allarme & Segnalazione di un problema dal PLC & Codice allarme, Gravità & Macchina, Numero (Evento) \\ \rigadiz
-Fine tratto & Conclusione del tratto eseguito dalla macchina & -- & Macchina, Numero (Evento) \\ \rigadiz
+Evento & Fatto comunicato da una macchina & Numero, Istante & Macchina, Istante, Numero \\ \rigadiz
+Cambio di stato & Passaggio della macchina a un nuovo stato & Stato precedente, Stato nuovo & Macchina, Istante, Numero (Evento) \\ \rigadiz
+Allarme & Segnalazione di un problema dal PLC & Codice allarme, Gravità & Macchina, Istante, Numero (Evento) \\ \rigadiz
+Fine tratto & Conclusione del tratto eseguito dalla macchina & -- & Macchina, Istante, Numero (Evento) \\ \rigadiz
 Indicatore & Indicatore di prestazione (KPI) & Codice, Nome, Formula, Unità di misura, Soglia, Valore obiettivo (0,1) & Codice \\ \rigadiz
 Turno & Periodo di lavoro dell'impianto & Data, Fascia oraria & Data, Fascia oraria \\ \rigadiz
 Valore reale & Valore di un indicatore per una macchina in un turno & Valore & Macchina, Indicatore, Turno \\ \rigadiz
@@ -111,7 +110,7 @@ Destinazione baia & Baia in cui arriva un trasferimento tra baie & Trasferimento
 Origine cella & Cella da cui parte un trasferimento tra celle & Trasferimento tra celle (1,1), Cella (0,N) & -- \\ \rigadiz
 Destinazione cella & Cella in cui arriva un trasferimento tra celle & Trasferimento tra celle (1,1), Cella (0,N) & -- \\ \rigadiz
 Completamento & Ordine evaso da una missione di uscita & Missione di uscita (1,1), Ordine (0,N) & -- \\ \rigadiz
-Caricamento & Baia di carico di un ordine & Ordine (1,1), Baia di carico (0,N) & -- \\ \rigadiz
+Caricamento & Baia di uscita in cui si carica un ordine & Ordine (1,1), Baia di uscita (0,N) & -- \\ \rigadiz
 Svolgimento & Missione di cui fa parte un tratto & Tratto (1,1), Missione (1,N) & -- \\ \rigadiz
 Esecuzione & Macchina che esegue un tratto & Tratto (1,1), Macchina (0,N) & -- \\ \rigadiz
 Composizione & Macchina di cui fa parte un componente (part-of) & Componente (1,1), Macchina (1,N) & -- \\ \rigadiz

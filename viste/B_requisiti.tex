@@ -30,7 +30,9 @@ degli LGV l'area di lavoro e il numero di stazioni.
 
 \paragraph{Componenti.}
 Per ogni \concetto{macchina} è definito il piano di manutenzione preventiva, ovvero un elenco di attività, ognuna con
-descrizione e periodicità (in ore di funzionamento o in giorni). \evid{PO}{Ogni \concetto{macchina} è composta da
+descrizione e periodicità (in ore di funzionamento o in giorni). Di ogni attività si registrano anche le ore
+della \concetto{macchina} all'ultima esecuzione, per sapere quando scadono quelle con periodicità in ore.
+\evid{PO}{Ogni \concetto{macchina} è composta da
 \concetto{componenti}} sostituibili (es.\ motore, gruppo forche, cinghie o cuscinetti). Ogni \concetto{componente} è
 individuato nella \concetto{macchina} da un codice che ne indica il posto: due pezzi identici della stessa
 \concetto{macchina}, come due cuscinetti, hanno quindi codici diversi. Ha inoltre descrizione, data di montaggio, ore

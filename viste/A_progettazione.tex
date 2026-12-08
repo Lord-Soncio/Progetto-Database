@@ -10,7 +10,7 @@ Dallo schema scheletro (figura~\ref{fig:sch-A}) allo schema E-R finale (figura~\
   \emph{Contenitore};
   \item \emph{Ubicazione} è specializzata in \emph{Cella} e \emph{Baia}. Le celle fanno parte di un
   \emph{Corridoio}, che con lato, colonna, livello e profondità forma un secondo identificatore della cella;
-  la baia è specializzata in baia di ingresso, di uscita, di picking e di carico, con una gerarchia
+  la baia è specializzata in baia di ingresso, di uscita e di picking, con una gerarchia
   sovrapposta perché una baia può avere più compiti;
   \item \emph{Collocazione} lega ora un pallet alla sua cella, al più uno per cella; la nuova relazione
   \emph{Presenza} lega un contenitore alla baia di picking, l'unico posto in cui i contenitori stanno;
@@ -24,6 +24,6 @@ Dallo schema scheletro (figura~\ref{fig:sch-A}) allo schema E-R finale (figura~\
   nascono con la missione, quindi anche i loro istanti sono facoltativi;
   \item \emph{Macchina} è specializzata in traslo-elevatore, trasportatore e veicolo laser comandato; la
   relazione \emph{Servizio} lega ogni corridoio al proprio traslo-elevatore;
-  \item la baia di carico dell'ordine diventa la relazione \emph{Caricamento} e il numero di elementi
+  \item la baia di uscita dell'ordine diventa la relazione \emph{Caricamento} e il numero di elementi
   richiesto per ogni articolo un attributo di \emph{Richiesta}.
 \end{enumerate}

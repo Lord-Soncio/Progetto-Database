@@ -28,7 +28,8 @@ dividono in celle e baie}. Il magazzino è diviso in corridoi, ognuno servito da
 \evid{PO}{ogni corridoio è composto da celle}: una cella è individuata nel corridoio da lato, colonna,
 livello e profondità, ha altezza e portata massime e ospita al più un'\concetto{unità di carico}. Le
 baie sono i punti di scambio con l'esterno del magazzino e hanno uno o più compiti
-rispetto al magazzino: ingresso, uscita, picking o carico.
+rispetto al magazzino: ingresso, uscita o picking. Nelle baie di uscita arrivano le \concetto{UDC}
+prelevate dalle celle e si caricano gli \concetto{ordini} sui camion.
 
 \paragraph{Missioni.}
 Ogni spostamento di un'unità da un'\concetto{ubicazione} di origine a una di destinazione è una
@@ -48,5 +49,5 @@ stato (in lavoro, in attesa, in errore, in manutenzione).
 
 \paragraph{Ordini.}
 Gli \concetto{ordini} di spedizione arrivano dal gestionale del committente verso SYSTORE, ciascuno con
-numero, cliente destinatario, data di spedizione prevista, baia di carico e stato, e con il numero di
+numero, cliente destinatario, data di spedizione prevista, baia di uscita e stato, e con il numero di
 elementi richiesto per ogni \concetto{articolo}.

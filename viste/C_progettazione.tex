@@ -5,13 +5,12 @@ Dallo schema scheletro (figura~\ref{fig:sch-C}) allo schema E-R finale (figura~\
 \begin{enumerate}
   \item \emph{Sensore} è specializzato in \emph{Sensore di macchina}, l'unico collegato a una macchina,
   e \emph{Sensore ambientale}, con zona e intervallo ammesso. Il sensore di
-  macchina riceve il \emph{Nome} del punto di misura, non presente nei requisiti e unico nella macchina:
+  macchina riceve il \emph{Nome} del punto di misura, unico nella macchina:
   macchina e nome formano un identificatore secondario e il sensore resta lo stesso quando il dispositivo
   viene sostituito;
   \item viene aggiunta l'entità \emph{Misura}, identificata dal sensore e dall'istante;
-  \item \emph{Evento} è identificato dalla macchina e da un \emph{Numero} progressivo, non presente nei
-  requisiti, perché una macchina può comunicare più eventi nello stesso istante, come un allarme e il
-  cambio di stato che provoca. È specializzato in \emph{Cambio di stato}, \emph{Allarme} e
+  \item \emph{Evento} è identificato dalla macchina, dall'istante e dal \emph{Numero} progressivo, che
+  distingue gli eventi comunicati nello stesso istante. È specializzato in \emph{Cambio di stato}, \emph{Allarme} e
   \emph{Fine tratto}: la fine missione dei requisiti diventa fine tratto, perché la macchina conclude solo
   un tratto della missione, non la missione intera, di cui per ora si registra il codice;
   \item viene aggiunta l'entità \emph{Turno}, identificata dalla data e da una fascia oraria prestabilita,
