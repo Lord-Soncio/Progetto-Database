@@ -36,22 +36,22 @@ Baia di picking & Baia in cui stanno i contenitori & -- & Codice (Ubicazione) \\
 Baia di carico & Baia in cui si carica un ordine & -- & Codice (Ubicazione) \\ \rigadiz
 Corridoio & Parte del magazzino servita da un traslo-elevatore & Numero & Numero \\ \rigadiz
 Missione & Spostamento di una UDC tra due ubicazioni & Codice, Priorità, Stato, Istante di creazione, Istante di inizio (0,1), Istante di fine (0,1) & Codice \\ \rigadiz
-Missione di ingresso & Da una baia di ingresso a una cella & Esito del controllo & Codice (Missione) \\ \rigadiz
-Missione di uscita & Da una cella a una baia di uscita, per un ordine & Esito del controllo & Codice (Missione) \\ \rigadiz
+Missione di ingresso & Da una baia di ingresso a una cella & Esito del controllo (0,1) & Codice (Missione) \\ \rigadiz
+Missione di uscita & Da una cella a una baia di uscita, per un ordine & Esito del controllo (0,1) & Codice (Missione) \\ \rigadiz
 Missione di trasferimento & Tra due celle o tra due baie & Motivo & Codice (Missione) \\ \rigadiz
 Trasferimento tra baie & Trasferimento da una baia a un'altra & -- & Codice (Missione) \\ \rigadiz
 Trasferimento tra celle & Trasferimento da una cella a un'altra & -- & Codice (Missione) \\ \rigadiz
-Tratto & Parte di una missione svolta da una macchina & Numero d'ordine, Istante di inizio, Istante di fine (0,1) & Missione, Numero d'ordine \\ \rigadiz
+Tratto & Parte di una missione svolta da una macchina & Numero d'ordine, Istante di inizio (0,1), Istante di fine (0,1) & Missione, Numero d'ordine \\ \rigadiz
 Ordine & Ordine di spedizione del committente & Numero, Cliente destinatario, Data di spedizione prevista, Stato & Numero \\ \rigadiz
 Macchina & Macchina dell'impianto, progettata su misura & Matricola, Descrizione, Stato, Anno di installazione, Posizione nell'impianto, Portata nominale, Velocità nominale, Ore di funzionamento, Cicli & Matricola \\ \rigadiz
 Traslo-elevatore & Macchina che serve un corridoio & Corsa asse X, Corsa asse Y & Matricola (Macchina) \\ \rigadiz
 Trasportatore & Trasportatore a rulli o a catene & Larghezza, Lunghezza & Matricola (Macchina) \\ \rigadiz
-LGV & Veicolo a guida laser & Area di lavoro, Numero di stazioni & Matricola (Macchina) \\ \rigadiz
+LGV & Veicolo laser comandato & Area di lavoro, Numero di stazioni & Matricola (Macchina) \\ \rigadiz
 Componente & Pezzo sostituibile montato in una macchina & Codice, Descrizione, Data di montaggio, Ore di funzionamento, Vita utile (0,1) & Macchina, Codice \\ \rigadiz
 Attività del piano & Voce del piano di manutenzione preventiva & Numero, Descrizione, Periodicità, Unità di misura, Ore all'ultima esecuzione & Macchina, Numero \\ \rigadiz
-Guasto & Problema di una macchina nato da un allarme, da risolvere & Istante, Descrizione, Gravità, Stato & Macchina, Istante \\ \rigadiz
+Guasto & Problema di una macchina nato da un allarme & Istante, Descrizione, Gravità, Stato & Macchina, Istante \\ \rigadiz
 Intervento & Lavoro dei tecnici sulle macchine in una visita & Numero, Data, Ora di inizio, Ora di fine, Descrizione del lavoro, Esito & Numero \\ \rigadiz
-Intervento preventivo & Intervento del piano di manutenzione & -- & Numero (Intervento) \\ \rigadiz
+Intervento preventivo & Intervento che svolge attività del piano o sostituisce componenti vicini al fine vita & -- & Numero (Intervento) \\ \rigadiz
 Intervento correttivo & Intervento che risolve guasti o problemi & Causa (0,1), Durata del fermo (0,1) & Numero (Intervento) \\ \rigadiz
 Tecnico & Tecnico dell'assistenza di System Logistics & Matricola, Nome, Cognome, Telefono, Specializzazione & Matricola \\ \rigadiz
 Ricambio & Pezzo del deposito dello stabilimento & Codice, Descrizione, Quantità disponibile, Scorta minima & Codice \\ \rigadiz
@@ -65,19 +65,19 @@ Sensore & Punto di misura di una grandezza & Codice, Grandezza, Unità di misura
 Sensore di macchina & Sensore montato su una macchina & Nome & Codice (Sensore); Macchina, Nome \\ \rigadiz
 Sensore ambientale & Sensore che controlla una zona dell'impianto & Zona, Valore minimo, Valore massimo & Codice (Sensore) \\ \rigadiz
 Misura & Lettura di un sensore & Istante, Valore & Sensore, Istante \\ \rigadiz
-Evento & Fatto comunicato da una macchina & Istante & Macchina, Istante \\ \rigadiz
-Cambio di stato & Passaggio della macchina a un nuovo stato & Stato precedente, Stato nuovo & Macchina, Istante (Evento) \\ \rigadiz
-Allarme & Segnalazione di un problema dal PLC & Codice allarme, Gravità & Macchina, Istante (Evento) \\ \rigadiz
-Fine tratto & Conclusione del tratto eseguito dalla macchina & -- & Macchina, Istante (Evento) \\ \rigadiz
+Evento & Fatto comunicato da una macchina & Numero, Istante & Macchina, Numero \\ \rigadiz
+Cambio di stato & Passaggio della macchina a un nuovo stato & Stato precedente, Stato nuovo & Macchina, Numero (Evento) \\ \rigadiz
+Allarme & Segnalazione di un problema dal PLC & Codice allarme, Gravità & Macchina, Numero (Evento) \\ \rigadiz
+Fine tratto & Conclusione del tratto eseguito dalla macchina & -- & Macchina, Numero (Evento) \\ \rigadiz
 Indicatore & Indicatore di prestazione (KPI) & Codice, Nome, Formula, Unità di misura, Soglia, Valore obiettivo (0,1) & Codice \\ \rigadiz
 Turno & Periodo di lavoro dell'impianto & Data, Fascia oraria & Data, Fascia oraria \\ \rigadiz
 Valore reale & Valore di un indicatore per una macchina in un turno & Valore & Macchina, Indicatore, Turno \\ \rigadiz
-Versione del gemello & Gemello digitale come risulta da una calibrazione & Numero, Data di calibrazione, Errore medio, Livello di integrazione & Numero \\ \rigadiz
+Versione del gemello & Gemello digitale come risulta da una calibrazione & Numero, Data di calibrazione, Errore medio (0,1), Livello di integrazione & Numero \\ \rigadiz
 Replica virtuale & Copia virtuale di una macchina, con i suoi parametri & Numero, Velocità, Accelerazione, Tempo di presa, Tempo di deposito & Macchina, Numero \\ \rigadiz
 Scenario & Condizioni in cui far lavorare il gemello & Codice, Nome, Descrizione & Codice \\ \rigadiz
 Scenario di riferimento & Condizioni reali di un turno & -- & Codice (Scenario) \\ \rigadiz
-Scenario ipotetico & Scenario di riferimento con condizioni modificate & -- & Codice (Scenario) \\ \rigadiz
-Condizione & Modifica ipotizzata rispetto allo scenario di riferimento & Numero, Tipo, Descrizione, Valore & Scenario ipotetico, Numero \\ \rigadiz
+Scenario ipotetico & Scenario che modifica le condizioni di uno scenario di riferimento & -- & Codice (Scenario) \\ \rigadiz
+Condizione & Modifica ipotizzata rispetto allo scenario di riferimento & Numero, Tipo, Descrizione, Valore (0,1) & Scenario ipotetico, Numero \\ \rigadiz
 Simulazione & Esecuzione di uno scenario su una versione del gemello & Numero, Data, Durata & Scenario, Versione del gemello, Numero \\ \rigadiz
 Valore previsto & Valore di un indicatore per una macchina previsto da una simulazione & Valore & Simulazione, Macchina, Indicatore \\
 \end{xltabular}

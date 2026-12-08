@@ -183,11 +183,11 @@
 \attrN{mis}{0.6}{1.2}{Istante di inizio (0,1)}{dot}
 \attrN{mis}{0.9}{0.9}{Istante di fine (0,1)}{dot}
 \attrN{mis}{1.2}{0.6}{Codice}{iddot}
-\attrE{mus}{0}{0.5}{Esito del controllo}{dot}
+\attrE{mus}{0}{0.5}{Esito del controllo (0,1)}{dot}
 \attrE{mtr}{0}{0.5}{Motivo}{dot}
-\attrE{min}{0}{0.5}{Esito del controllo}{dot}
+\attrE{min}{0}{0.5}{Esito del controllo (0,1)}{dot}
 \attrS{tra}{-0.8}{1.2}{Numero d'ordine}{dot}
-\attrS{tra}{-0.3}{0.9}{Istante di inizio}{dot}
+\attrS{tra}{-0.3}{0.9}{Istante di inizio (0,1)}{dot}
 \attrS{tra}{0.2}{0.6}{Istante di fine (0,1)}{dot}
 \attrW{ubi}{0}{0.45}{Codice}{iddot}
 \attrS{ubi}{0}{0.5}{Stato}{dot}
@@ -281,7 +281,7 @@
 \draw (com) -- node[card] {(0,N)} (usu);
 \draw (rqs.north) |- node[card, pos=0.9] {(0,N)} (sca);
 \draw ($(atm.north)+(-0.5,0)$) |- node[card, pos=0.97] {(0,N)} (sca);
-\draw ($(com.north)+(0.8,0)$) -- node[card] {(0,N)} (cpt);
+\draw ($(com.north)+(0.8,0)$) -- node[card, pos=0.25] {(0,N)} (cpt);
 \draw ($(ric.south)+(0.8,0)$) -- node[card] {(1,N)} (cpt);
 \draw ($(int.south)+(2.6,0)$) |- node[card, pos=0.8] {(0,N)} (sos);
 \draw ($(com.north)+(-0.5,0)$) |- node[card, pos=0.93] {(0,N)} (sos);
@@ -384,7 +384,8 @@
 \attrW{cds}{-0.15}{0.3}{Stato nuovo}{dot}
 \attrW{all}{0.15}{0.6}{Codice allarme}{dot}
 \attrW{all}{-0.15}{0.3}{Gravità}{dot}
-\attrN{eve}{0.5}{0.6}{Istante}{dot}
+\attrN{eve}{0.5}{0.6}{Numero}{dot}
+\attrN{eve}{-0.8}{1.0}{Istante}{dot}
 \begin{scope}[rounded corners=4pt]
 \draw ($(eve.north)+(0.2,0.3)$) -- ($(eve.north east)+(0.35,0.3)$)
   -- ($(eve.south east)+(0.35,-0.15)$) -- ($(eve.south)+(-0.4,-0.15)$) node[iddot] {};
@@ -439,7 +440,7 @@
 \draw (sdr.west) -- (48.9,5.6);
 \draw[-latex] (48.9,5.6) -- (sce.south);
 \node[lab, left] at (48.8,6.6) {(t,e)};
-\attrN{con}{-0.9}{1.15}{Valore}{dot}
+\attrN{con}{-0.9}{1.15}{Valore (0,1)}{dot}
 \attrN{con}{-0.6}{0.8}{Descrizione}{dot}
 \attrN{con}{-0.3}{0.45}{Tipo}{dot}
 \attrS{con}{0.7}{0.6}{Numero}{dot}
@@ -495,7 +496,7 @@
 \attrN{rep}{1.15}{0.6}{Accelerazione}{dot}
 \attrN{rep}{1.4}{0.3}{Velocità}{dot}
 \attrS{ver}{-1.2}{1.2}{Livello di integrazione}{dot}
-\attrS{ver}{-0.9}{0.9}{Errore medio}{dot}
+\attrS{ver}{-0.9}{0.9}{Errore medio (0,1)}{dot}
 \attrS{ver}{-0.6}{0.6}{Data di calibrazione}{dot}
 \attrS{ver}{-0.3}{0.3}{Numero}{iddot}
 \attrS{sim}{-0.3}{0.9}{Numero}{dot}

@@ -5,8 +5,8 @@
 %---------------------------------------------------------
 \subsection{Vincoli non esprimibili}
 \label{sec:vincoli}
-I vincoli seguenti non sono esprimibili nello schema E-R integrato e valgono anche negli schemi delle
-singole viste.
+I vincoli seguenti non sono esprimibili nello schema E-R integrato; quelli che riguardano una sola vista
+valgono anche nel suo schema.
 \begin{enumerate}[itemsep=0.3ex, topsep=0.5ex]
   \item Lo stato del lotto vale \emph{bloccato} o \emph{sbloccato}; quello dell'ubicazione \emph{libera},
   \emph{occupata} o \emph{bloccata}; quello della missione \emph{in coda}, \emph{in esecuzione},
@@ -16,12 +16,13 @@ singole viste.
   \item In un trasferimento tra baie, o tra celle, l'origine è diversa dalla destinazione.
   \item Una missione che sposta un contenitore è un trasferimento tra due baie di picking.
   \item Un pallet collocato in una cella non ne supera l'altezza massima né la portata massima.
-  \item Una missione in coda non ha l'istante di inizio; una completata ha l'istante di fine.
+  \item Una missione in coda non ha l'istante di inizio, né lo hanno i suoi tratti; una completata ha
+  l'istante di fine, lo hanno anche i suoi tratti e, se è di ingresso o di uscita, ha l'esito del controllo.
   \item I tratti di una missione sono numerati 1, 2, \dots\ senza salti; ognuno inizia non prima della fine
   del precedente e cade tra l'inizio e la fine della missione.
   \item Le missioni di uscita che completano un ordine portano UDC con lotti degli articoli richiesti
   dall'ordine.
-  \item Una UDC il cui lotto è bloccato non è selezionata da una missione di uscita.
+  \item Una UDC il cui lotto è bloccato non è selezionata da missioni di uscita in coda o in esecuzione.
   \item Lo stato del guasto vale \emph{aperto} o \emph{risolto}; l'esito dell'intervento \emph{completato} o
   \emph{da completare}; la specializzazione del tecnico \emph{meccanica}, \emph{elettrica} o
   \emph{software}; l'unità di misura della periodicità \emph{ore} o \emph{giorni}.
@@ -44,8 +45,8 @@ singole viste.
   richiesta per guasto sono correttivi e risolvono quel guasto; quelli che evadono una richiesta del
   committente riguardano almeno una delle macchine indicate, se ce ne sono.
   \item L'istante di ricezione di una richiesta per guasto non precede l'istante del suo guasto (Notifica);
-  la data della decisione di una programmazione non precede l'istante di ricezione della richiesta, e la
-  data degli interventi che la evadono non precede la data della decisione.
+  la data della decisione di una programmazione non precede l'istante di ricezione della richiesta, e gli
+  interventi che la evadono si svolgono nella data prevista.
   \item La fascia oraria del turno vale \emph{mattino} (6--14), \emph{pomeriggio} (14--22) o \emph{notte}
   (22--6); il turno di notte ha la data del giorno in cui inizia. Il livello di integrazione della versione
   vale \emph{modello digitale}, \emph{ombra digitale} o \emph{gemello digitale}.
@@ -62,7 +63,8 @@ singole viste.
   modificato}.
   \item La gravità di un allarme vale \emph{avviso}, \emph{anomalia} o \emph{blocco}; quella di un guasto è
   un intero da 1 a 10.
-  \item Lo stato della macchina coincide con lo stato nuovo del suo ultimo cambio di stato.
+  \item Lo stato della macchina coincide con lo stato nuovo del suo ultimo cambio di stato, e lo stato
+  precedente di ogni cambio di stato è lo stato nuovo del cambio precedente.
   \item Il fine tratto che conclude un tratto è comunicato dalla macchina che lo esegue; un tratto ha
   l'istante di fine solo se è concluso, e l'istante coincide con quello del fine tratto.
   \item Ogni guasto nasce da un allarme della stessa macchina (Origine) e non lo precede.

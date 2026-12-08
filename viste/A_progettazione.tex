@@ -16,11 +16,12 @@ Dallo schema scheletro (figura~\ref{fig:sch-A}) allo schema E-R finale (figura~\
   \emph{Presenza} lega un contenitore alla baia di picking, l'unico posto in cui i contenitori stanno;
   \item \emph{Missione} è specializzata in missione di ingresso, di uscita e di trasferimento, e
   quest'ultima in trasferimento tra baie e tra celle; \emph{Cammino} è sostituita da relazioni di origine e
-  destinazione per ogni sottotipo. Gli istanti di inizio e fine sono facoltativi, perché la missione esiste
-  già quando è in coda;
+  destinazione per ogni sottotipo. Gli istanti di inizio e fine e l'esito del controllo sono facoltativi, perché la
+  missione esiste già quando è in coda;
   \item \emph{Completamento} passa alla missione di uscita, l'unica che evade un ordine;
   \item \emph{Esecuzione} è reificata nell'entità \emph{Tratto}, identificata dalla missione e dal numero
-  d'ordine: così una missione può impiegare più macchine, anche la stessa più volte;
+  d'ordine: così una missione può impiegare più macchine, anche la stessa più volte. I tratti
+  nascono con la missione, quindi anche i loro istanti sono facoltativi;
   \item \emph{Macchina} è specializzata in traslo-elevatore, trasportatore e veicolo laser comandato; la
   relazione \emph{Servizio} lega ogni corridoio al proprio traslo-elevatore;
   \item la baia di carico dell'ordine diventa la relazione \emph{Caricamento} e il numero di elementi

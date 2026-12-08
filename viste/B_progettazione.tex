@@ -16,9 +16,10 @@ Dallo schema scheletro (figura~\ref{fig:sch-B}) allo schema E-R finale (figura~\
   ore lavorate e che riguarda una o più macchine; si registra a fine visita, quindi ora di fine ed esito sono sempre presenti;
   \item \emph{Intervento} è specializzato in \emph{Intervento preventivo}, collegato alle attività del piano
   che svolge, e \emph{Intervento correttivo}, a cui passa \emph{Risoluzione}: un guasto può richiedere più
-  visite, e causa e durata del fermo, che si registrano a lavoro completato, sono facoltative. Ogni intervento è collegato ai componenti che sostituisce; questi
-  collegamenti sono facoltativi, perché per esempio un correttivo può risolvere un problema senza allarme;
-  \item viene aggiunta l'entità \emph{Ricambio}, articolo del deposito distinto dal componente montato:
+  visite, e causa e durata del fermo, che si registrano a lavoro completato, sono facoltative. Ogni intervento è collegato ai componenti che sostituisce; tutti questi
+  collegamenti sono facoltativi, perché un correttivo può risolvere un problema senza allarme e un
+  preventivo può limitarsi a svolgere attività del piano oppure a sostituire componenti;
+  \item viene aggiunta l'entità \emph{Ricambio}, pezzo del deposito distinto dal componente montato:
   \emph{Compatibilità} indica i componenti che può sostituire, con le modifiche, e \emph{Utilizzo} passa
   all'intervento, con la quantità prelevata;
   \item viene aggiunta l'entità \emph{Riordino}, chiesto da un tecnico per un ricambio; non è una

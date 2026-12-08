@@ -85,7 +85,7 @@
 \draw ($(atm.south)+(0.5,0)$) |- node[card, pos=0.97] {(0,N)} (sca);
 \draw (com) -- node[card] {(0,N)} (cpt);
 \draw (ric) -- node[card] {(1,N)} (cpt);
-\draw ($(com.south)+(-0.9,0)$) |- node[card, pos=0.4] {(0,N)} (sos);
+\draw ($(com.south)+(-0.6,0)$) |- node[card, pos=0.4] {(0,N)} (sos);
 \draw ($(int.east)+(0,0.25)$) -| (16.8,8.5) -- node[card, pos=0.6] {(0,N)} (sos);
 \draw ($(atm.south)+(1.3,0)$) -- node[card, pos=0.9] {(0,N)} (atu);
 \draw (pre.south) |- (25.9,0.4) -- node[card, pos=0.95] {(0,N)} (atu);
@@ -125,7 +125,7 @@
 \draw ($(gua.north)+(0.3,0.3)$) -- ($(gua.north east)+(0.35,0.3)$)
   -- ($(gua.south east)+(0.35,-0.15)$) node[iddot] {};
 \draw ($(atm.north)+(-1.05,0.3)$) -- ($(atm.north west)+(-0.35,0.3)$)
-  -- ($(atm.south west)+(-0.35,-0.15)$) node[iddot] {};
+  -- ($(atm.south west)+(-0.35,0.1)$) node[iddot] {};
 \end{scope}
 \draw ($(com.north)+(-0.43,0.15)$) -- ($(com.north)+(-1.15,0.15)$) node[iddot] {};
 \draw ($(prg.north)+(0.37,0.15)$) -- ($(prg.north)+(-0.35,0.15)$) node[iddot] {};
@@ -192,7 +192,7 @@
 
 % ---------------- incroci inevitabili (lo schema non e' planare): Scadenza scavalca
 % Sostituzione e Compatibilita', Notifica scavalca Manutenzione; disegnati per ultimi, sopra le altre linee
-\foreach \hx/\hy in {21.1/9.8, 22.0/9.8, 9.6/15.0} {
+\foreach \hx/\hy in {21.4/9.8, 22.0/9.8, 9.6/15.0} {
   \fill[white] (\hx,\hy) circle (0.15);
   \draw (\hx,\hy-0.15) -- (\hx,\hy+0.15);
   \draw (\hx-0.15,\hy) arc (180:0:0.15);

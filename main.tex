@@ -110,7 +110,8 @@ vista; le frasi evidenziate indicano \evid{IO}{relazioni instance-of}, \evid{PO}
 \section{Progettazione e integrazione delle viste}
 \label{sec:progettazione}
 Per ogni vista sono elencati i passaggi dallo schema scheletro allo schema E-R finale; le gerarchie sono
-totali ed esclusive, salvo dove indicato. Seguono l'integrazione, i quattro schemi E-R, il dizionario dei
+totali ed esclusive, salvo dove indicato, e una relazione reificata lascia il suo nome a uno dei
+collegamenti della nuova entità. Seguono l'integrazione, i quattro schemi E-R, il dizionario dei
 dati e i vincoli dello schema integrato.
 
 \input{viste/A_progettazione}
@@ -126,7 +127,9 @@ dati e i vincoli dello schema integrato.
 \input{viste/vincoli}
 
 % Bibliografia: stampa solo le voci di ref.bib citate nel testo (serve bibtex per compilare).
-\addcontentsline{toc}{section}{\refname}
+% La voce dell'indice e' aggiunta subito dopo il titolo, cosi' ha la pagina e il collegamento giusti
+% anche quando la bibliografia passa alla pagina seguente.
+\renewcommand{\bibsection}{\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}
 \bibliographystyle{apalike}
 \bibliography{ref}
 

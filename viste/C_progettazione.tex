@@ -9,15 +9,18 @@ Dallo schema scheletro (figura~\ref{fig:sch-C}) allo schema E-R finale (figura~\
   macchina e nome formano un identificatore secondario e il sensore resta lo stesso quando il dispositivo
   viene sostituito;
   \item viene aggiunta l'entità \emph{Misura}, identificata dal sensore e dall'istante;
-  \item \emph{Evento}, identificato dalla macchina e dall'istante, è specializzato in \emph{Cambio di
-  stato}, \emph{Allarme} e \emph{Fine tratto}: la fine missione dei requisiti diventa fine tratto, perché
-  ogni macchina esegue solo un tratto della missione, di cui per ora si registra il codice;
+  \item \emph{Evento} è identificato dalla macchina e da un \emph{Numero} progressivo, non presente nei
+  requisiti, perché una macchina può comunicare più eventi nello stesso istante, come un allarme e il
+  cambio di stato che provoca. È specializzato in \emph{Cambio di stato}, \emph{Allarme} e
+  \emph{Fine tratto}: la fine missione dei requisiti diventa fine tratto, perché la macchina conclude solo
+  un tratto della missione, non la missione intera, di cui per ora si registra il codice;
   \item viene aggiunta l'entità \emph{Turno}, identificata dalla data e da una fascia oraria prestabilita,
   a cui si riferiscono valori reali e scenari di riferimento;
   \item \emph{Calcolo} è reificata nell'entità \emph{Valore reale}, identificata da macchina, indicatore e
   turno;
   \item il gemello digitale diventa l'entità \emph{Versione del gemello}: il gemello è uno solo e le sue
-  istanze sono le versioni, una per calibrazione;
+  istanze sono le versioni, una per calibrazione. L'errore medio è facoltativo, perché si calcola dopo,
+  dalle simulazioni eseguite sulla versione;
   \item \emph{Rappresentazione} è reificata nell'entità \emph{Replica virtuale}, che porta i parametri di
   funzionamento di una macchina ed è identificata dalla macchina e da un numero progressivo. Il part-of
   dei requisiti, per cui ogni versione è composta dalle repliche, non resta tale nello schema: una
@@ -29,7 +32,8 @@ Dallo schema scheletro (figura~\ref{fig:sch-C}) allo schema E-R finale (figura~\
   identificata da scenario, versione e numero;
   \item \emph{Scenario} è specializzato in \emph{Scenario di riferimento}, che riproduce un turno,
   e \emph{Scenario ipotetico}, che nasce da uno scenario di riferimento cambiandone le condizioni. Viene quindi aggiunta l'entità \emph{Condizione}, identificata
-  dallo scenario ipotetico e dal numero e collegata alla macchina interessata, se c'è;
+  dallo scenario ipotetico e dal numero e collegata alla macchina interessata, se c'è; il valore è
+  facoltativo, perché una condizione come il fermo di una macchina non ne ha;
   le condizioni appartengono allo scenario, che si può così simulare su versioni
   diverse;
   \item \emph{Previsione} è reificata nell'entità \emph{Valore previsto}, identificata da simulazione,
