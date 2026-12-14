@@ -21,3 +21,12 @@
 *.svg
 *.tif
 *.tiff
+
+# Python
+__pycache__/
+*.pyc
+
+# Anteprime di strumenti/genera_relazionale.py --anteprima
+strumenti/anteprima_*
+strumenti/relazionale_righe.tex
+strumenti/relazionale_compatta.tex

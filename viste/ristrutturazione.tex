@@ -1,0 +1,242 @@
+%---------------------------------------------------------
+% Ristrutturazione dello schema E-R (fase 4), scritta a mano. Le valutazioni complete di tutte le scelte
+% sono nei documenti di lavoro (Carico_applicativo/valutazione/ e scelte_implementate/), non nel PDF.
+% I numeri delle operazioni sono quelli della tabella delle operazioni (genera_carico.py li stampa):
+% 1 A01, 2 A04, 3 A05, 4 A07, 5 A09, 6 A11, 7 A13, 8 A14, 9 A15, 10 A19, 11 A20, 12 B02, 13 B03,
+% 14 B06, 15 B07, 16 B08, 17 B09, 18 B10, 19 C01, 20 C02, 21 C03, 22 C04, 23 C06, 24 C07, 25 C11.
+%---------------------------------------------------------
+\subsection{Ristrutturazione dello schema E-R}
+\label{sec:ristrutturazione}
+Le scelte si basano sulle operazioni della tabella~\ref{tab:operazioni}, indicate con il loro numero, e sui
+volumi della tabella~\ref{tab:volumi}. Il costo di un'operazione è il numero di accessi al giorno, con le
+scritture che contano il doppio delle letture. Lo schema ristrutturato è nella
+figura~\ref{fig:er-ristrutturato}.
+
+\subsubsection{Analisi delle ridondanze}
+Di ogni ridondanza riportiamo la scelta e il motivo; la valutazione completa dei costi è nelle
+sezioni~\ref{sec:val-cella} (stato della cella) e~\ref{sec:val-errore} (errore medio della versione del gemello).
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item \emph{Stato della macchina} (lo stato nuovo del suo ultimo cambio di stato): si tiene. Ogni cambio di
+        stato acquisito (Op.~20) aggiorna la macchina, ma senza il dato lo stato di tutte le macchine (Op.~8),
+        consultato più volte all'ora, cercherebbe l'ultimo cambio fra gli eventi di ogni macchina.
+  \item \emph{Stato precedente del cambio di stato} (lo stato nuovo del cambio precedente): si tiene. Si
+        prende dalla macchina, che l'Op.~20 legge comunque per aggiornarne lo stato: costa solo memoria.
+  \item \emph{Istante di fine del tratto} (l'istante del fine tratto che lo conclude): si tiene. Senza, per le
+        missioni in coda e in esecuzione di una macchina (Op.~7) si controllerebbe la Conclusione di tutti i suoi tratti.
+  \item \emph{Segnalazione} (la macchina di un guasto è quella del suo allarme): si tiene, perché fa parte
+        dell'identificatore del guasto; con pochi guasti l'anno costa pochissimo.
+  \item \emph{Quantità disponibile del ricambio} (prelievi e riordini arrivati): si tiene. Senza, servirebbero
+        la quantità iniziale di ogni ricambio e tutto lo storico dei prelievi e dei riordini.
+  \item \emph{Data di scadenza del lotto} (data di produzione e durata di conservazione dell'articolo): si
+        tiene. È stampata sul lotto e non cambia con la durata di conservazione; senza, i lotti in scadenza
+        (Op.~4) leggerebbero l'articolo di ogni lotto in giacenza.
+  \item \emph{Stato dell'ordine} (lo stato delle sue missioni di uscita): si tiene. Senza, gli ordini da
+        rilasciare (Op.~10) controllerebbero le missioni di tutti gli ordini.
+  \item \emph{Stato della missione} (istanti di inizio e di fine): si tiene. Sta nella stessa occorrenza degli
+        istanti, quindi non cambia gli accessi, e lo stato \emph{annullata} non si ricava.
+  \item \emph{Valore reale} degli indicatori (cambi di stato, tratti e misure del turno): si tiene. Calcolarlo
+        a fine turno (Op.~21) costa molto meno che ricalcolarlo dalle misure a ogni confronto (Op.~24) e
+        simulazione (Op.~22).
+  \item \emph{Consegna} (la baia di uscita dell'ordine della missione): si toglie. Nessuna operazione ne trae
+        vantaggio (l'Op.~11 parte dagli ordini della baia, che costa meno), mentre il rilascio di un ordine
+        (Op.~5) dovrebbe scriverla per ogni missione.
+\end{itemize}
+
+% Le due valutazioni sono numerate e vanno nell'indice (livello 4 solo qui: i paragrafi dei requisiti no)
+\setcounter{secnumdepth}{4}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{4}}
+\paragraph[Valutazione dei costi: stato della cella]{Valutazione dei costi: stato della cella.}
+\label{sec:val-cella}
+Lo stato di un'ubicazione vale libera o occupata. Per una cella si ricava dalla Collocazione (è occupata se
+ospita un pallet), quindi è ridondante; per le baie non si ricava e resta comunque. Lo toccano tre operazioni:
+l'inserimento della missione di ingresso di un pallet (Op.~1, $350.000 / 365 = 958{,}9$ al giorno), che lo legge
+per scegliere la cella; la conclusione di una missione (Op.~6, $800.000 / 365 = 2.191{,}8$ al giorno), che lo
+aggiorna; l'occupazione del magazzino per corridoio (Op.~9, 5 al giorno), che lo legge.
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item L'Op.~1 legge tutte le 5.000 celle e sceglie la migliore fra le libere adatte per altezza e portata: lo
+        stato non fa parte dell'identificatore, quindi le celle libere non si raggiungono direttamente. Senza il dato legge anche le 4.500 Collocazioni, per sapere
+        quali celle sono occupate. Lotto, baia di ingresso e macchine dei tratti sono codici noti.
+  \item Una missione che si conclude tocca in media $(350.000 + 350.000 + 2 \times 40.000) / 800.000 = 0{,}975$
+        celle: quella di arrivo (ingresso), quella di partenza (uscita) o tutte e due (trasferimento tra celle).
+        Con il dato l'Op.~6 le legge e ne riscrive lo stato.
+  \item Il contenuto di un'ubicazione (Op.~3) legge comunque la Collocazione: costa uguale nei due casi.
+\end{itemize}
+
+\medskip
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} rr Y@{}}
+\toprule
+Concetti & con il dato & senza & Perché \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Op.~1, inserimento della missione di ingresso} (958,9 al giorno)} \\
+Cella & 5.000 L & 5.000 L & tutte le celle: stato (con il dato), altezza e portata \\
+Collocazione & -- & 4.500 L & quali celle sono occupate \\
+Missione, Ricevimento, Stoccaggio & 3 $\times$ 1 S & 3 $\times$ 1 S & la missione, la sua baia e la cella scelta \\
+Tratto, Svolgimento, Esecuzione & 3 $\times$ 1,25 S & 3 $\times$ 1,25 S & i tratti della missione, con la loro macchina \\
+UDC, Contenuto, Selezione & 2,95 S & 2,95 S & il pallet, il suo lotto, il legame con la missione \\
+Al giorno & \textbf{4.813.123,3} & \textbf{9.128.191,8} & 5.019,4 e 9.519,4 per esecuzione \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Op.~6, conclusione di una missione} (2.191,8 al giorno)} \\
+Missione & 1 L + 1 S & 1 L + 1 S & i suoi dati; lo stato diventa completata, con l'istante di fine \\
+Selezione & 1 L & 1 L & la UDC spostata \\
+Stoccaggio, Estrazione, Origine e Destinazione cella & 0,975 L & 0,975 L & le celle della missione \\
+Cella & 0,975 L + 0,975 S & -- & lo stato diventa occupata o libera \\
+Collocazione & 0,975 S & 0,975 S & pallet collocato, tolto o spostato \\
+Origine e Destinazione baia, Presenza & 0,225 L + 0,075 S & 0,225 L + 0,075 S & trasferimento tra baie: il contenitore cambia baia \\
+Completamento, Ordine, Missione & 9,63 L + 0,044 S & 9,63 L + 0,044 S & uscita: l'ordine e lo stato delle sue 10 missioni; l'ordine diventa evaso alla sua ultima missione \\
+Al giorno & \textbf{43.698,6} & \textbf{37.287,7} & 19,94 e 17,01 per esecuzione \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Op.~9, occupazione del magazzino} (5 al giorno)} \\
+Cella, Appartenenza & 2 $\times$ 5.000 L & 2 $\times$ 5.000 L & tutte le celle e il loro corridoio \\
+Collocazione & -- & 4.500 L & quali celle sono occupate \\
+Al giorno & \textbf{50.000} & \textbf{72.500} & 10.000 e 14.500 per esecuzione \\
+\midrule
+\textbf{Totale al giorno} & \textbf{4.906.821,9} & \textbf{9.237.979,5} & \\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+Con il dato gli accessi sono 1,9 volte meno, per 5.000 celle $\times$ 1 byte $\approx$ 5 KB. Aggiornare lo stato
+costa 6.411 accessi al giorno alla conclusione delle missioni, ma evita di leggere le 4.500 Collocazioni a
+ogni missione di ingresso. \textbf{Teniamo quindi lo stato della cella.}
+
+\paragraph[Valutazione dei costi: errore medio della versione del gemello]%
+{Valutazione dei costi: errore medio della versione del gemello.}
+\label{sec:val-errore}
+È la media degli scarti fra i valori previsti dalle simulazioni degli scenari di riferimento eseguite sulla
+versione e i valori reali dei turni che riproducono, quindi si può ricavare da altri dati. Lo toccano due
+operazioni: la registrazione della simulazione di riferimento di un turno (Op.~22, che lo scrive) e il confronto
+fra l'errore medio della versione in uso e quello della precedente (Op.~25, che lo legge).
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item Ogni turno si simula sulle ultime due versioni: l'Op.~22 avviene $2 \times 1.064 / 365 = 5{,}83$ volte al
+        giorno, l'Op.~25 una volta a settimana. La simulazione la esegue il gemello: l'Op.~22 ne registra il
+        risultato, con scenario, versione, macchine e indicatori già noti (lo scenario si crea a parte).
+  \item Con il dato, l'Op.~22 aggiorna l'errore medio senza rifare la media:
+        $e_{\mathrm{nuovo}} = (e \cdot n + e_{\mathrm{simulazione}})/(n+1)$, dove $n$ è il numero delle
+        simulazioni di riferimento della versione. Il numero $n$ non è nello schema e il tipo (di riferimento o ipotetico)
+        è nello scenario: per contarlo si leggono tutte le simulazioni della versione, $3.000 / 6 = 500$.
+  \item Senza il dato, l'Op.~25 rifà la media delle due versioni. Le loro simulazioni di riferimento sono
+        $2 \times 2.128 / 6 = 709{,}3$, ognuna con 84 valori previsti (21 macchine $\times$ 4 indicatori):
+        $709{,}3 \times 84 = 59.584$ valori.
+\end{itemize}
+
+\medskip
+{\footnotesize
+\textbf{Op.~22, registrazione della simulazione di riferimento} (5,83 al giorno)\par\nopagebreak
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} rrr Y@{}}
+\toprule
+Concetti & con il dato & con anche $n$ & senza & Perché \\
+\midrule
+Simulazione, Realizzazione, Impiego & 3 $\times$ 1 S & 3 $\times$ 1 S & 3 $\times$ 1 S & la nuova simulazione e i suoi legami \\
+Valore previsto, Previsione, Stima, Proiezione & 4 $\times$ 84 S & 4 $\times$ 84 S & 4 $\times$ 84 S & i valori previsti e i loro legami \\
+Scenario, Riproduzione, Turno & 3 $\times$ 1 L & 3 $\times$ 1 L & -- & dallo scenario simulato al turno che riproduce \\
+Periodo, Valore reale & 2 $\times$ 84 L & 2 $\times$ 84 L & -- & i valori reali del turno: con i previsti danno l'errore della simulazione \\
+Versione del gemello & 1 L & 1 L & -- & l'errore medio attuale (e $n$, se salvato) \\
+Impiego, Simulazione, Realizzazione, Scenario & 4 $\times$ 500 L & -- & -- & per contare $n$: tutte le simulazioni della versione e il tipo del loro scenario \\
+Versione del gemello & 1 S & 1 S & -- & l'errore medio aggiornato (e $n + 1$) \\
+\midrule
+Per esecuzione (L + 2S) & 2.852 & 852 & 678 & \\
+\textbf{Al giorno} & \textbf{16.627,5} & \textbf{4.967,3} & \textbf{3.952,8} & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Op.~25, confronto fra la versione in uso e la precedente} (una a settimana, 0,143 al giorno)\par\nopagebreak
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm} rr Y@{}}
+\toprule
+Concetti & con il dato & senza & Perché \\
+\midrule
+Versione del gemello & 2 L & 2 L & le due versioni (con il dato, il loro errore medio) \\
+Impiego, Simulazione, Realizzazione, Scenario & -- & 4 $\times$ 1.000 L & tutte le simulazioni delle due versioni, per tenere quelle di riferimento \\
+Riproduzione, Turno & -- & 2 $\times$ 709,3 L & il turno di ogni simulazione di riferimento \\
+Previsione, Valore previsto & -- & 2 $\times$ 59.584 L & i valori previsti di ognuna \\
+Periodo, Valore reale & -- & 2 $\times$ 59.584 L & i valori reali dei turni corrispondenti \\
+\midrule
+Per esecuzione (L + 2S) & 2 & 243.756,7 & \\
+\textbf{Al giorno} & \textbf{0,3} & \textbf{34.822,4} & \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Confronto} (accessi al giorno)\par\nopagebreak
+\begin{tabularx}{\textwidth}{@{}Y rrrr@{}}
+\toprule
+Soluzione & Op.~22 & Op.~25 & Totale & Spazio \\
+\midrule
+Senza il dato & 3.952,8 & 34.822,4 & 38.775,2 & -- \\
+Con l'errore medio & 16.627,5 & 0,3 & 16.627,8 & 48 byte \\
+Con l'errore medio e $n$ & 4.967,3 & 0,3 & \textbf{4.967,6} & 72 byte \\
+\bottomrule
+\end{tabularx}}
+
+\smallskip
+Con il solo errore medio gli accessi sono 2,3 volte meno che senza il dato. Anche $n$ è un dato derivato:
+salvandolo nella versione, l'Op.~22 non deve più contarlo e lo aggiorna nella stessa scrittura dell'errore medio,
+senza accessi in più; così gli accessi sono 7,8 volte meno che senza il dato.
+\textbf{Teniamo quindi l'attributo \concetto{errore medio} della versione e aggiungiamo l'attributo derivato
+\concetto{simulazioni di riferimento} ($n$), il numero delle simulazioni di scenari di riferimento eseguite sulla
+versione.}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{3}}
+\setcounter{secnumdepth}{3}
+
+\subsubsection{Eliminazione delle gerarchie}
+Per ogni gerarchia si sono confrontati gli accessi delle tre soluzioni: accorpare le figlie nel padre,
+accorpare il padre nelle figlie, sostituire la gerarchia con relazioni. Quando due soluzioni costano quasi
+uguale decidono i valori nulli e gli identificatori. Quando le figlie si accorpano nel padre, le loro
+relazioni passano al padre con cardinalità minima 0 dalla sua parte.
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item \emph{UDC} (pallet, contenitore): figlie nel padre, con Tipo; le dimensioni diventano
+        facoltative. Separando le figlie, Selezione si dividerebbe in due e ogni missione avrebbe due chiavi
+        esterne, una sempre vuota.
+  \item \emph{Ubicazione} (cella, baia): padre nelle figlie. Ubicazione non ha relazioni proprie, quindi niente
+        si sdoppia; la scelta della cella (Op.~1) e l'occupazione del magazzino (Op.~9) non leggono le baie, e
+        la cella tiene il suo secondo identificatore senza valori nulli.
+  \item \emph{Baia} (ingresso, uscita, picking): figlie nel padre. La gerarchia è sovrapposta, quindi al posto
+        del Tipo ci sono tre attributi sì/no: Ingresso, Uscita e Picking. Le operazioni usano la baia solo come
+        codice.
+  \item \emph{Missione} (ingresso, uscita, trasferimento tra baie o tra celle): figlie nel padre, con Tipo a
+        quattro valori; il motivo diventa facoltativo e le sette relazioni di origine e destinazione rimaste
+        (Consegna è tolta) diventano quattro. Separando le figlie, Svolgimento si
+        dividerebbe in quattro e non identificherebbe il tratto.
+  \item \emph{Macchina} (traslo-elevatore, trasportatore, LGV): figlie nel padre, con Tipo; i sei attributi dei
+        tipi diventano facoltativi e Servizio lega il corridoio alla macchina. Separando le figlie, una dozzina
+        di relazioni si dividerebbe in tre, sette entità identificate dalla macchina perderebbero
+        l'identificatore e ogni allarme o fine tratto acquisito (Op.~20) leggerebbe la macchina per sapere dove scrivere.
+  \item \emph{Intervento} (preventivo, correttivo): figlie nel padre, con Tipo. Il correttivo ha solo due
+        attributi in più, già facoltativi, mentre separando le figlie cinque relazioni si dividerebbero in due.
+  \item \emph{Richiesta di assistenza} (del committente, automatica, per guasto): figlie nel padre, con Tipo.
+        I tipi non hanno attributi; separandoli, Pianificazione si dividerebbe in tre e non identificherebbe la
+        programmazione.
+  \item \emph{Sensore} (di macchina, ambientale): figlie nel padre, con Tipo; nome, zona, valore minimo e
+        massimo diventano facoltativi. Separando le figlie, ogni misura
+        acquisita (Op.~19), l'operazione più frequente, leggerebbe il sensore per sapere dove scrivere.
+  \item \emph{Evento} (cambio di stato, allarme, fine tratto): padre nelle figlie. Ognuna ha istante, numero e
+        una propria relazione con la macchina (Generazione stato, allarme e fine), che insieme la identificano.
+        Costa come un'entità sola, perché le operazioni leggono un tipo alla volta o tutti gli eventi di
+        una macchina in un intervallo (Op.~23); evita valori nulli su milioni di eventi e lega Origine
+        all'allarme e Conclusione al fine tratto.
+  \item \emph{Scenario} (di riferimento, ipotetico): figlie nel padre, con Tipo. Costa come il padre nelle
+        figlie, che però dividerebbe in due Realizzazione e toglierebbe alla simulazione il suo identificatore
+        (scenario, versione, numero). Base diventa una relazione ad
+        anello fra uno scenario \emph{derivato} e il suo scenario \emph{base}.
+\end{itemize}
+
+\subsubsection{Partizionamenti e accorpamenti}
+Macchina non si partiziona: lo stato, scritto a ogni cambio di stato (Op.~20), starebbe comunque in una parte
+sola, mentre lo stato di tutte le macchine (Op.~8) e il controllo da remoto (Op.~15) leggono descrizione e
+stato insieme e passerebbero dalle due parti. Nessuna entità si accorpa. Le \emph{Dimensioni} del pallet
+restano un attributo composto, che nella traduzione diventa lunghezza, larghezza e altezza. Le sei relazioni
+uno a uno restano nello schema e nella traduzione diventano una chiave esterna dalla parte con meno valori
+nulli: Servizio nel corridoio, Notifica e Origine nel guasto, Conclusione nel fine tratto e Collocazione
+nella cella, vuota solo per le celle libere: lo stato della cella coincide allora con questa colonna, piena
+o vuota, e non si traduce. Riproduzione va invece nello scenario, che si crea dopo il turno: la chiave si
+scrive con lo scenario ed è vuota solo per i 436 scenari ipotetici.
+
+\subsubsection{Scelta degli identificatori principali}
+Cella e sensore hanno due identificatori e si sceglie il codice: per la cella è un attributo invece di cinque
+(corridoio, lato, colonna, livello, profondità), e con le figlie accorpate i sensori ambientali non hanno
+macchina né nome. Gli identificatori non scelti restano chiavi alternative nella traduzione. Eventi, simulazione e valore reale tengono
+il loro identificatore composto, senza un codice nuovo: le operazioni li cercano per macchina e intervallo,
+per scenario e versione, per macchina e turno, e un codice aggiungerebbe una colonna lasciando comunque da
+controllare l'unicità degli altri attributi.

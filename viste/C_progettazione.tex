@@ -6,8 +6,7 @@ Dallo schema scheletro (figura~\ref{fig:sch-C}) allo schema E-R finale (figura~\
   \item \emph{Sensore} è specializzato in \emph{Sensore di macchina}, l'unico collegato a una macchina,
   e \emph{Sensore ambientale}, con zona e intervallo ammesso. Il sensore di
   macchina riceve il \emph{Nome} del punto di misura, unico nella macchina:
-  macchina e nome formano un identificatore secondario e il sensore resta lo stesso quando il dispositivo
-  viene sostituito;
+  macchina e nome formano un identificatore secondario;
   \item viene aggiunta l'entità \emph{Misura}, identificata dal sensore e dall'istante;
   \item \emph{Evento} è identificato dalla macchina, dall'istante e dal \emph{Numero} progressivo, che
   distingue gli eventi comunicati nello stesso istante. È specializzato in \emph{Cambio di stato}, \emph{Allarme} e

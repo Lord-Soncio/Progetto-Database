@@ -37,10 +37,13 @@
 \allsectionsfont{\color{black}} %sets colour for all headers
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
+\usepackage[italic]{mathastext} % cifre e lettere delle formule nel font del testo (Helvetica)
 \sectionfont{\fontfamily{RobotoSlab-TLF}\selectfont}
 \captionsetup{font=small}
 % Paragrafi dei requisiti piu' compatti (ridefinito dopo sectsty, che altrimenti impone 3.25ex)
 \makeatletter
+% Titoli 4.2.x e 4.3.x (le sole sottosottosezioni) con meno spazio prima e dopo
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-2.25ex \@plus -.5ex \@minus -.2ex}{0.8ex \@plus .2ex}{\normalfont\normalsize\bfseries\color{black}}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.0ex \@plus .3ex \@minus .2ex}{-0.6em}{\normalfont\normalsize\bfseries\color{black}}}
 \makeatother
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -99,6 +102,7 @@ vista; le frasi evidenziate indicano \evid{IO}{relazioni instance-of}, \evid{PO}
 \input{viste/C_requisiti}
 
 %=========================================================
+\clearpage % la sezione 2 parte con il glossario della prima vista
 \section{Analisi dei requisiti e schema scheletro}
 \label{sec:analisi}
 
@@ -125,6 +129,15 @@ dati e i vincoli dello schema integrato.
 \FloatBarrier
 \input{viste/dizionario}
 \input{viste/vincoli}
+
+%=========================================================
+\section{Progettazione logica}
+\label{sec:logica}
+
+\input{viste/carico}
+\input{viste/ristrutturazione}
+\input{viste/ristrutturato_er}
+\input{viste/relazionale}
 
 % Bibliografia: stampa solo le voci di ref.bib citate nel testo (serve bibtex per compilare).
 % La voce dell'indice e' aggiunta subito dopo il titolo, cosi' ha la pagina e il collegamento giusti

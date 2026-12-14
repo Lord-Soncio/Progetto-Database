@@ -1,0 +1,502 @@
+%---------------------------------------------------------
+% Schema E-R ristrutturato (figura disegnata a mano, a tutta pagina e ruotata).
+% Parte da una copia dello schema integrato (integrazione_er.tex) con le scelte della ristrutturazione:
+% gerarchie G01-G10, Consegna tolta (R10), simulazioni di riferimento nella versione (R12b), solo il
+% codice come identificatore di cella e sensore. Controllo: Schema_ristrutturato/estrai.py e prova.tex.
+%---------------------------------------------------------
+\begin{figure}[p]
+\centering
+\definecolor{erEnt}{HTML}{E8E4F5}\definecolor{erEntBordo}{HTML}{6F5FA8}%
+\definecolor{erRel}{HTML}{E3EFDC}\definecolor{erRelBordo}{HTML}{6E9457}%
+\definecolor{erCard}{HTML}{8E2C48}%
+\rotatebox{90}{%
+\resizebox{0.95\textheight}{!}{%
+\begin{tikzpicture}[
+  ent/.style={draw=erEntBordo, fill=erEnt, semithick, rectangle, minimum width=2.3cm, minimum height=0.75cm, font=\small},
+  rel/.style={draw=erRelBordo, fill=erRel, semithick, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize},
+  dot/.style={circle, draw, inner sep=1.3pt, fill=white},
+  iddot/.style={circle, draw, inner sep=1.3pt, fill=black},
+  card/.style={font=\scriptsize, text=erCard, inner sep=1.5pt, auto, pos=0.8},
+  lab/.style={font=\scriptsize, inner sep=1pt},
+  ruolo/.style={font=\scriptsize\itshape, inner sep=1.5pt},
+  comp/.style={draw, semithick, ellipse, fill=white, inner sep=1pt, font=\scriptsize},
+]
+% attributi con linee parallele agli assi, sopra (N), sotto (S), a destra (E) o a sinistra (W)
+% #1 nodo, #2 spostamento lungo il lato, #3 lunghezza, #4 etichetta, #5 stile del pallino
+\newcommand{\attrN}[5]{\draw ($(#1.north)+(#2,0)$) -- ++(0,#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrS}[5]{\draw ($(#1.south)+(#2,0)$) -- ++(0,-#3) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrE}[5]{\draw ($(#1.east)+(0,#2)$) -- ++(#3,0) node[#5, label={[lab]right:#4}] {};}
+\newcommand{\attrW}[5]{\draw ($(#1.west)+(0,#2)$) -- ++(-#3,0) node[#5, label={[lab]left:#4}] {};}
+% incrocio tra due linee: la linea orizzontale scavalca quella verticale con un piccolo arco
+\newcommand{\hop}[2]{\fill[white] (#1,#2) circle (0.15);
+  \draw ({#1},{#2-0.15}) -- ({#1},{#2+0.15});
+  \draw ({#1-0.15},{#2}) arc (180:0:0.15);}
+% Disegno mantenuto a mano, con la stessa disposizione dello schema integrato: Macchina e' la barra
+% orizzontale al centro; sopra la vista B, gli eventi, i sensori e gli scenari della vista C; sotto
+% la vista A, il fine tratto e le repliche della vista C. I nomi dei nodi hanno il prefisso della
+% vista (a-, b-, c-); Macchina e i collegamenti tra le viste non hanno prefisso.
+% ================================================================ vista A (sotto la barra)
+\begin{scope}[shift={(0,-18.9)}, name prefix=a-]
+% ---------------- entita'
+\node[ent] (lot) at (5.0,12.5)   {Lotto};
+\node[ent] (art) at (5.0,9.3)    {Articolo};
+\node[ent] (ord) at (5.0,4.0)    {Ordine};
+\node[ent] (udc) at (11.3,12.5)  {UDC};
+\node[ent, minimum width=2.8cm] (mis) at (18,12.5) {Missione};
+\node[ent] (tra) at (24.5,12.5)   {Tratto};
+\node[ent, minimum width=4.6cm] (bai) at (14,1.4)   {Baia};
+\node[ent, minimum width=5.4cm] (cel) at (22.2,1.4) {Cella};
+\node[ent] (cor) at (34.0,1.4)  {Corridoio};
+
+% ---------------- relazioni
+\node[rel] (pro) at (5.0,10.9)  {Produzione};
+\node[rel] (con) at (8.3,12.5)  {Contenuto};
+\node[rel] (ric) at (4.1,5.95)  {Richiesta};
+\node[rel] (sel) at (14.4,12.5) {Selezione};
+\node[rel] (pre) at (4.0,16.4)  {Presenza};
+\node[rel] (col) at (8.0,17.2)  {Collocazione};
+\node[rel] (cpl) at (10.2,8.6)  {Completamento};
+\node[rel] (car) at (5.0,1.4)   {Caricamento};
+\node[rel] (oba) at (12.6,6.6)  {Origine baia};
+\node[rel] (dba) at (15.4,4.4)  {Destinazione baia};
+\node[rel] (dce) at (20.8,4.4)  {Destinazione cella};
+\node[rel] (oce) at (23.4,6.6)  {Origine cella};
+\node[rel] (svo) at (21.2,12.5) {Svolgimento};
+\node[rel] (app) at (28.9,1.4)  {Appartenenza};
+
+% ---------------- collegamenti
+% Ogni collegamento va dall'entita' al rombo; la cardinalita' sta vicino al rombo, alla
+% sinistra della direzione di lettura (opzione auto di TikZ). Solo segmenti orizzontali e verticali.
+\draw ($(ord.north)+(-0.9,0)$) -- node[card] {(1,N)} (ric);
+\draw ($(art.south)+(-0.9,0)$) -- node[card, pos=0.9] {(0,N)} (ric);
+\draw (lot) -- node[card] {(1,1)} (pro);
+\draw (art) -- node[card] {(0,N)} (pro);
+\draw (udc) -- node[card] {(0,1)} (con);
+\draw (lot) -- node[card] {(0,N)} (con);
+\draw (mis) -- node[card] {(1,1)} (sel);
+\draw (udc) -- node[card] {(0,N)} (sel);
+\draw ($(udc.north)+(-1.1,0)$) |- node[card, pos=0.95] {(0,1)} (pre);
+\draw ($(bai.south)+(-1.8,0)$) |- (-0.6,-1.2) -- (-0.6,16.4) -- node[card, pos=0.9] {(0,N)} (pre);
+\draw ($(udc.north)+(-0.75,0)$) |- node[card, pos=0.93] {(0,1)} (col);
+\draw ($(cel.south)+(-2.2,0)$) -- (20.0,-3.0) -| (-1.2,17.2) -- node[card, pos=0.9] {(0,1)} (col);
+\draw ($(mis.south)+(-1.3,0)$) |- node[card, pos=0.95] {(0,1)} (cpl);
+\draw (ord.east) -| node[card, pos=0.9] {(0,N)} (cpl);
+\draw (ord.south) -- node[card] {(1,1)} (car);
+\draw (bai.west) -- node[card] {(0,N)} (car);
+% origine e destinazione delle missioni (G04): quattro relazioni facoltative per la missione
+\draw ($(mis.south)+(-0.75,0)$) |- node[card, pos=0.93] {(0,1)} (oba);
+\draw ($(bai.north)+(-1.4,0)$) -- node[card] {(0,N)} (oba);
+\draw ($(mis.south)+(-0.2,0)$) |- node[card, pos=0.85] {(0,1)} (dba);
+\draw ($(bai.north)+(1.4,0)$) -- node[card] {(0,N)} (dba);
+\draw ($(mis.south)+(0.35,0)$) |- node[card, pos=0.85] {(0,1)} (dce);
+\draw ($(cel.north)+(-1.4,0)$) -- node[card] {(0,N)} (dce);
+\draw ($(mis.south)+(0.9,0)$) |- node[card, pos=0.93] {(0,1)} (oce);
+\draw ($(cel.north)+(1.2,0)$) -- node[card] {(0,N)} (oce);
+\draw (tra) -- node[card, pos=0.9] {(1,1)} (svo);
+\draw (mis) -- node[card] {(1,N)} (svo);
+\draw (cel) -- node[card] {(1,1)} (app);
+\draw (cor) -- node[card] {(1,N)} (app);
+
+% identificatori composti: linea squadrata (angoli smussati) che taglia gli attributi e i
+% collegamenti (1,1) che ne fanno parte; il pallino pieno chiude la linea dal lato del collegamento
+\begin{scope}[rounded corners=4pt]
+\draw ($(lot.west)+(-0.25,0.2)$) -- ($(lot.south west)+(-0.25,-0.2)$)
+  -- ($(lot.south)+(0.2,-0.2)$) node[iddot] {};
+\draw ($(tra.south west)+(0.6,-0.3)$) -- ($(tra.south west)+(-0.35,-0.3)$)
+  -- ($(tra.north west)+(-0.35,0.15)$) node[iddot] {};
+\end{scope}
+
+% ---------------- attributi (linee parallele agli assi; a scaletta dove sono tanti)
+\attrW{lot}{-0.05}{0.5}{Numero}{dot}
+\attrN{lot}{-0.45}{1.15}{Data di produzione}{dot}
+\attrN{lot}{-0.05}{0.8}{Data di scadenza}{dot}
+\attrN{lot}{0.35}{0.45}{Stato}{dot}
+\attrS{art}{-0.5}{1.75}{Descrizione}{dot}
+\attrS{art}{-0.15}{1.45}{Formato di vendita}{dot}
+\attrS{art}{0.2}{1.15}{Elementi per pallet}{dot}
+\attrS{art}{0.55}{0.85}{Durata di conservazione}{dot}
+\attrS{art}{0.9}{0.55}{Codice}{iddot}
+\attrS{udc}{-0.8}{1.1}{Tipo}{dot}
+\attrS{udc}{-0.4}{0.8}{Peso}{dot}
+\attrS{udc}{0}{0.5}{Codice}{iddot}
+\draw ($(udc.north)+(0.9,0)$) -- ++(0,0.8) node[comp, anchor=south, align=center] (dim) {Dimensioni\\(0,1)};
+\attrN{dim}{-0.4}{0.9}{Lunghezza}{dot}
+\attrN{dim}{0}{0.6}{Larghezza}{dot}
+\attrN{dim}{0.4}{0.3}{Altezza}{dot}
+\attrN{ord}{-0.4}{1.0}{Cliente destinatario}{dot}
+\attrN{ord}{-0.05}{0.75}{Data di spedizione prevista}{dot}
+\attrN{ord}{0.3}{0.5}{Stato}{dot}
+\attrN{ord}{0.65}{0.25}{Numero}{iddot}
+\draw (ric.east) -- ++(0.5,0) node[dot, label={[lab]right:Numero di elementi}] {};
+\draw (con.south) -- ++(0,-0.6) node[dot, label={[lab]right:Numero di elementi}] {};
+\attrN{mis}{-1.2}{2.7}{Tipo}{dot}
+\attrN{mis}{-0.9}{2.4}{Esito del controllo (0,1)}{dot}
+\attrN{mis}{-0.6}{2.1}{Motivo (0,1)}{dot}
+\attrN{mis}{-0.3}{1.8}{Priorità}{dot}
+\attrN{mis}{0}{1.5}{Stato}{dot}
+\attrN{mis}{0.3}{1.2}{Istante di creazione}{dot}
+\attrN{mis}{0.6}{0.9}{Istante di inizio (0,1)}{dot}
+\attrN{mis}{0.9}{0.6}{Istante di fine (0,1)}{dot}
+\attrN{mis}{1.2}{0.3}{Codice}{iddot}
+\attrS{tra}{-0.8}{1.2}{Numero d'ordine}{dot}
+\attrS{tra}{-0.3}{0.9}{Istante di inizio (0,1)}{dot}
+\attrS{tra}{0.2}{0.6}{Istante di fine (0,1)}{dot}
+\attrS{bai}{-0.6}{1.5}{Picking}{dot}
+\attrS{bai}{-0.2}{1.2}{Uscita}{dot}
+\attrS{bai}{0.2}{0.9}{Ingresso}{dot}
+\attrS{bai}{0.6}{0.6}{Stato}{dot}
+\attrS{bai}{1.0}{0.3}{Codice}{iddot}
+\attrS{cel}{-1.4}{2.4}{Altezza massima}{dot}
+\attrS{cel}{-1.0}{2.1}{Portata massima}{dot}
+\attrS{cel}{-0.6}{1.8}{Lato}{dot}
+\attrS{cel}{-0.2}{1.5}{Colonna}{dot}
+\attrS{cel}{0.2}{1.2}{Livello}{dot}
+\attrS{cel}{0.6}{0.9}{Profondità}{dot}
+\attrS{cel}{1.0}{0.6}{Stato}{dot}
+\attrS{cel}{1.4}{0.3}{Codice}{iddot}
+\attrS{cor}{0.5}{0.5}{Numero}{iddot}
+\end{scope}
+
+% ================================================================ Macchina
+% barra comune alle tre viste: sopra la vista B e i sensori/scenari di C, sotto la vista A e le
+% repliche di C
+\node[ent, minimum width=47.8cm] (mac) at (28.6,0) {Macchina};
+% attributi di Macchina, a scaletta tra Piano (B) e i sensori (C)
+\attrN{mac}{0.6}{2.7}{Posizione nell'impianto}{dot}
+\attrN{mac}{0.95}{2.4}{Ore di funzionamento}{dot}
+\attrN{mac}{1.3}{2.1}{Anno di installazione}{dot}
+\attrN{mac}{1.65}{1.8}{Velocità nominale}{dot}
+\attrN{mac}{2}{1.5}{Portata nominale}{dot}
+\attrN{mac}{2.35}{1.2}{Descrizione}{dot}
+\attrN{mac}{2.7}{0.9}{Stato}{dot}
+\attrN{mac}{3.05}{0.6}{Cicli}{dot}
+\attrN{mac}{3.4}{0.3}{Matricola}{iddot}
+% attributi dei tre tipi di macchina (G05), sotto la barra
+\attrS{mac}{0.6}{2.1}{Numero di stazioni (0,1)}{dot}
+\attrS{mac}{0.9}{1.8}{Area di lavoro (0,1)}{dot}
+\attrS{mac}{1.2}{1.5}{Lunghezza (0,1)}{dot}
+\attrS{mac}{1.5}{1.2}{Larghezza (0,1)}{dot}
+\attrS{mac}{1.8}{0.9}{Corsa asse Y (0,1)}{dot}
+\attrS{mac}{2.1}{0.6}{Corsa asse X (0,1)}{dot}
+\attrS{mac}{2.4}{0.3}{Tipo}{dot}
+
+% ================================================================ vista B (sopra la barra)
+\begin{scope}[name prefix=b-]
+% ---------------- entita'
+\node[ent] (gua) at (3.1,7.0)  {Guasto};
+\node[ent, minimum width=6.2cm] (int) at (13.9,9.9) {Intervento};
+\node[ent] (prg) at (13.7,6.6)  {Programmazione};
+\node[ent, align=center, minimum width=3.4cm] (rqa) at (17.5,4.35) {Richiesta di\\assistenza};
+\node[ent] (com) at (23.5,6.2)  {Componente};
+\node[ent, minimum width=2.8cm] (ric) at (23.5,9.9) {Ricambio};
+\node[ent] (tec) at (11.9,13.3) {Tecnico};
+\node[ent] (rio) at (23.5,13.3) {Riordino};
+\node[ent, minimum width=3.4cm] (atm) at (29.4,6.5) {Attività del piano};
+% ---------------- relazioni
+\node[rel] (seg) at (9.2,5.4)    {Segnalazione};
+\node[rel] (ris) at (3.1,9.7)    {Risoluzione};
+\node[rel] (man) at (11.5,8.4)   {Manutenzione};
+\node[rel] (pia) at (28.2,2.0)   {Piano};
+\node[rel] (cmp) at (22.6,1.6)   {Composizione};
+\node[rel] (rfr) at (21.0,4.35)  {Riferimento};
+\node[rel] (ntf) at (19.0,1.2)   {Notifica};
+\node[rel] (usu) at (20.8,6.2)   {Usura};
+\node[rel] (sca) at (20.4,7.4)   {Scadenza};
+\node[rel] (cpt) at (24.3,8.3)   {Compatibilità};
+\node[rel] (sos) at (18.6,8.6)   {Sostituzione};
+\node[rel] (atu) at (30.7,8.2)   {Attuazione};
+\node[rel] (eva) at (13.7,8.35)  {Evasione};
+\node[rel] (pnf) at (13.6,4.35)  {Pianificazione};
+\node[rel] (uti) at (20.3,10.1)  {Utilizzo};
+\node[rel] (par) at (11.9,11.25) {Partecipazione};
+\node[rel] (emi) at (17.7,13.3)  {Emissione};
+\node[rel] (rfn) at (22.45,11.45) {Rifornimento};
+% ---------------- collegamenti
+\draw (gua.east) -| node[card, pos=0.9] {(1,1)} (seg);
+\draw (gua) -- node[card] {(0,N)} (ris);
+\draw ($(int.west)+(0,-0.2)$) -- node[card] {(0,N)} (ris);
+\draw ($(int.south)+(-2.4,0)$) -- node[card, pos=0.55] {(1,N)} (man);
+\draw ($(atm.south)+(-1.2,0)$) -- node[card] {(1,1)} (pia);
+\draw ($(com.south)+(-0.9,0)$) -- node[card] {(1,1)} (cmp);
+\draw (rqa) -- node[card] {(0,N)} (rfr);
+\draw ($(rqa.south)+(1.5,0)$) -- node[card] {(0,1)} (ntf);
+\draw ($(gua.north)+(0.6,0)$) |- (10.45,7.9) -- (10.45,1.2) -- node[card, pos=0.9] {(1,1)} (ntf);
+\draw ($(rqa.north)+(0.7,0)$) |- node[card, pos=0.9] {(0,N)} (usu);
+\draw (com) -- node[card] {(0,N)} (usu);
+\draw ($(rqa.north)+(-0.1,0)$) |- node[card, pos=0.9] {(0,N)} (sca);
+\draw ($(atm.north)+(-0.5,0)$) |- node[card, pos=0.97] {(0,N)} (sca);
+\draw ($(com.north)+(0.8,0)$) -- node[card, pos=0.25] {(0,N)} (cpt);
+\draw ($(ric.south)+(0.8,0)$) -- node[card] {(1,N)} (cpt);
+\draw ($(int.south)+(2.6,0)$) |- node[card, pos=0.8] {(0,N)} (sos);
+\draw ($(com.north)+(-0.5,0)$) |- node[card, pos=0.93] {(0,N)} (sos);
+\draw ($(atm.north)+(1.3,0)$) -- node[card] {(0,N)} (atu);
+\draw ($(int.west)+(0,0.2)$) -- (9.9,10.1) |- (30.7,15.6) -- node[card, pos=0.92] {(0,N)} (atu);
+\draw ($(int.south)+(-0.2,0)$) -- node[card] {(0,N)} (eva);
+\draw (prg.north) -- node[card] {(0,N)} (eva);
+\draw ($(prg.south)+(-0.1,0)$) -- node[card] {(1,1)} (pnf);
+\draw (rqa) -- node[card] {(0,N)} (pnf);
+\draw ($(int.east)+(0,0.2)$) -- node[card] {(0,N)} (uti);
+\draw ($(ric.west)+(0,0.2)$) -- node[card] {(0,N)} (uti);
+\draw (tec) -- node[card] {(0,N)} (par);
+\draw ($(int.north)+(-2.0,0)$) -- node[card] {(1,N)} (par);
+\draw (rio) -- node[card] {(1,1)} (emi);
+\draw (tec) -- node[card] {(0,N)} (emi);
+\draw ($(rio.south)+(-1.05,0)$) -- node[card] {(1,1)} (rfn);
+\draw ($(ric.north)+(-1.05,0)$) -- node[card] {(0,N)} (rfn);
+% ---------------- identificatori composti
+\begin{scope}[rounded corners=4pt]
+\draw ($(gua.south)+(0.55,-0.15)$) -- ($(gua.south east)+(0.35,-0.15)$)
+  -- ($(gua.north east)+(0.35,0.15)$) node[iddot] {};
+\draw ($(prg.north)+(0.75,0.15)$) -- ($(prg.north east)+(0.35,0.15)$)
+  -- ($(prg.south east)+(0.35,-0.3)$) -- ($(prg.south)+(-0.4,-0.3)$) node[iddot] {};
+\end{scope}
+\draw ($(com.south)+(-0.43,-0.15)$) -- ($(com.south)+(-1.15,-0.15)$) node[iddot] {};
+\draw ($(atm.south)+(-0.15,-0.15)$) -- ($(atm.south)+(-1.5,-0.15)$) node[iddot] {};
+% ---------------- attributi
+\attrS{gua}{-0.3}{1.2}{Descrizione}{dot}
+\attrS{gua}{0.05}{0.9}{Gravità}{dot}
+\attrS{gua}{0.4}{0.6}{Stato}{dot}
+\attrS{gua}{0.75}{0.3}{Istante}{dot}
+\attrN{int}{0.76}{2.25}{Tipo}{dot}
+\attrN{int}{1.04}{2.0}{Durata del fermo (0,1)}{dot}
+\attrN{int}{1.32}{1.75}{Causa (0,1)}{dot}
+\attrN{int}{1.6}{1.5}{Esito}{dot}
+\attrN{int}{1.88}{1.25}{Descrizione del lavoro}{dot}
+\attrN{int}{2.16}{1.0}{Ora di fine}{dot}
+\attrN{int}{2.44}{0.75}{Ora di inizio}{dot}
+\attrN{int}{2.72}{0.5}{Data}{dot}
+\attrN{int}{3.0}{0.25}{Numero}{iddot}
+\attrN{prg}{0.25}{0.9}{Data prevista}{dot}
+\attrN{prg}{0.6}{0.6}{Data della decisione}{dot}
+\attrN{prg}{0.95}{0.3}{Numero}{dot}
+\attrS{rqa}{-1.5}{1.2}{Istante di ricezione}{dot}
+\attrS{rqa}{-1.2}{0.9}{Descrizione}{dot}
+\attrS{rqa}{-0.9}{0.6}{Tipo}{dot}
+\attrS{rqa}{-0.6}{0.3}{Numero}{iddot}
+\attrS{com}{-0.55}{1.5}{Codice}{dot}
+\attrS{com}{-0.25}{1.2}{Ore di funzionamento}{dot}
+\attrS{com}{0.05}{0.9}{Data di montaggio}{dot}
+\attrS{com}{0.35}{0.6}{Vita utile (0,1)}{dot}
+\attrS{com}{0.65}{0.3}{Descrizione}{dot}
+\attrS{atm}{-0.3}{1.5}{Numero}{dot}
+\attrS{atm}{0.0}{1.2}{Ore all'ultima esecuzione}{dot}
+\attrS{atm}{0.3}{0.9}{Unità di misura}{dot}
+\attrS{atm}{0.6}{0.6}{Periodicità}{dot}
+\attrS{atm}{0.9}{0.3}{Descrizione}{dot}
+\attrN{ric}{0.45}{1.2}{Quantità disponibile}{dot}
+\attrN{ric}{0.7}{0.9}{Scorta minima}{dot}
+\attrN{ric}{0.95}{0.6}{Descrizione}{dot}
+\attrN{ric}{1.2}{0.3}{Codice}{iddot}
+\attrN{rio}{-0.5}{1.2}{Data di consegna (0,1)}{dot}
+\attrN{rio}{-0.15}{0.9}{Quantità richiesta}{dot}
+\attrN{rio}{0.2}{0.6}{Data}{dot}
+\attrN{rio}{0.55}{0.3}{Numero}{iddot}
+\attrN{tec}{-0.8}{1.5}{Specializzazione}{dot}
+\attrN{tec}{-0.45}{1.2}{Telefono}{dot}
+\attrN{tec}{-0.1}{0.9}{Cognome}{dot}
+\attrN{tec}{0.25}{0.6}{Nome}{dot}
+\attrN{tec}{0.6}{0.3}{Matricola}{iddot}
+\draw (par.east) -- ++(0.4,0) node[dot, label={[lab]right:Ore lavorate}] {};
+\draw (uti.south) -- ++(0,-0.4) node[dot, label={[lab]right:Quantità}] {};
+\draw (cpt.east) -- ++(0.4,0) node[dot, label={[lab]right:Modifiche}] {};
+\end{scope}
+
+% ================================================================ vista C
+\begin{scope}[name prefix=c-]
+% ---------------- eventi (G09: tre entita' al posto di Evento, ognuna con la sua relazione con la
+% macchina); allarme e cambio di stato all'estremo sinistro della barra, fine tratto sotto la barra
+\node[ent, minimum width=2.7cm] (all) at (2.2,3.6) {Allarme};
+\node[ent, minimum width=2.7cm] (cds) at (2.2,1.6) {Cambio di stato};
+\node[ent, minimum width=2.7cm] (fmi) at (25.2,-2.6) {Fine tratto};
+\node[rel] (gal) at (6.4,3.6)   {Generazione allarme};
+\node[rel] (gst) at (6.1,1.6)   {Generazione stato};
+\node[rel] (gfi) at (20.8,-2.6) {Generazione fine};
+\draw (all) -- node[card] {(1,1)} (gal);
+\draw (cds) -- node[card] {(1,1)} (gst);
+\draw (fmi) -- node[card] {(1,1)} (gfi);
+\attrW{all}{0.15}{0.6}{Codice allarme}{dot}
+\attrW{all}{-0.15}{0.3}{Gravità}{dot}
+\attrS{all}{-0.2}{0.75}{Istante}{dot}
+\attrS{all}{0.15}{0.45}{Numero}{dot}
+\attrW{cds}{0.15}{0.6}{Stato precedente}{dot}
+\attrW{cds}{-0.15}{0.3}{Stato nuovo}{dot}
+\attrS{cds}{-0.2}{0.75}{Istante}{dot}
+\attrS{cds}{0.15}{0.45}{Numero}{dot}
+\attrN{fmi}{0.3}{0.75}{Istante}{dot}
+\attrN{fmi}{0.65}{0.45}{Numero}{dot}
+% identificatori: istante, numero e la macchina che genera l'evento
+\begin{scope}[rounded corners=4pt]
+\draw ($(all.south)+(-0.35,-0.15)$) -- ($(all.south east)+(0.35,-0.15)$)
+  -- ($(all.east)+(0.35,0.2)$) node[iddot] {};
+\draw ($(cds.south)+(-0.35,-0.15)$) -- ($(cds.south east)+(0.35,-0.15)$)
+  -- ($(cds.east)+(0.35,0.2)$) node[iddot] {};
+\draw ($(fmi.north)+(0.85,0.15)$) -- ($(fmi.north west)+(-0.35,0.15)$)
+  -- ($(fmi.west)+(-0.35,-0.2)$) node[iddot] {};
+\end{scope}
+
+% ---------------- sensori (G08: un'entita' sola, sopra la barra a destra della vista B)
+\node[ent] (sen) at (36.0,6.0) {Sensore};
+\node[ent] (mis) at (36.0,10.0) {Misura};
+\node[rel] (ins) at (35.1,1.6) {Installazione};
+\node[rel] (let) at (36.0,8.6) {Lettura};
+\draw ($(sen.south)+(-0.9,0)$) -- node[card] {(0,1)} (ins);
+\draw (mis) -- node[card] {(1,1)} (let);
+\draw (sen) -- node[card] {(0,N)} (let);
+\attrS{sen}{-0.5}{1.5}{Valore massimo (0,1)}{dot}
+\attrS{sen}{-0.2}{1.2}{Valore minimo (0,1)}{dot}
+\attrS{sen}{0.1}{0.9}{Zona (0,1)}{dot}
+\attrS{sen}{0.4}{0.6}{Nome (0,1)}{dot}
+\attrS{sen}{0.7}{0.3}{Tipo}{dot}
+\attrN{sen}{0.25}{1.2}{Intervallo di campionamento}{dot}
+\attrN{sen}{0.5}{0.9}{Unità di misura}{dot}
+\attrN{sen}{0.75}{0.6}{Grandezza}{dot}
+\attrN{sen}{1.0}{0.3}{Codice}{iddot}
+\attrW{mis}{0}{0.6}{Istante}{dot}
+\attrE{mis}{0}{0.6}{Valore}{dot}
+\begin{scope}[rounded corners=4pt]
+\draw ($(mis.north west)+(-0.35,0.05)$) -- ($(mis.south west)+(-0.35,-0.3)$)
+  -- ($(mis.south east)+(-0.6,-0.3)$) node[iddot] {};
+\end{scope}
+
+% ---------------- condizioni e scenari (G10: un'entita' sola, sopra la barra a destra)
+\node[ent] (con) at (40.6,5.6) {Condizione};
+\node[ent, minimum width=3.4cm] (sce) at (47.6,5.6) {Scenario};
+\node[rel] (coi) at (40.4,3.4) {Coinvolgimento};
+\node[rel] (def) at (43.65,5.6) {Definizione};
+\node[rel] (bas) at (51.2,5.6) {Base};
+\node[rel] (rea) at (46.6,7.8) {Realizzazione};
+\draw ($(con.south)+(-0.2,0)$) -- node[card] {(0,1)} (coi);
+\draw (con) -- node[card] {(1,1)} (def);
+\draw (sce) -- node[card] {(0,N)} (def);
+% Base e' ad anello: lo scenario derivato (ipotetico) e lo scenario che gli fa da base
+\draw (sce) -- node[card] {(0,1)} node[ruolo, below, pos=0.35] {derivato} (bas);
+\draw ($(sce.north)+(1.2,0)$) |- (51.2,6.9) -- node[card] {(0,N)} (bas);
+\node[ruolo, right] at (48.8,6.45) {base};
+\draw ($(sce.north)+(-1.0,0)$) -- node[card] {(0,N)} (rea);
+\attrN{con}{-0.9}{1.15}{Valore (0,1)}{dot}
+\attrN{con}{-0.6}{0.8}{Descrizione}{dot}
+\attrN{con}{-0.3}{0.45}{Tipo}{dot}
+\attrS{con}{0.7}{0.6}{Numero}{dot}
+\begin{scope}[rounded corners=4pt]
+\draw ($(con.south)+(0.15,-0.3)$) -- ($(con.south east)+(0.2,-0.3)$)
+  -- ($(con.north east)+(0.2,0.15)$) node[iddot] {};
+\end{scope}
+\attrS{sce}{-1.6}{1.2}{Descrizione}{dot}
+\attrS{sce}{-1.3}{0.9}{Tipo}{dot}
+\attrS{sce}{-1.0}{0.6}{Nome}{dot}
+\attrS{sce}{-0.7}{0.3}{Codice}{iddot}
+
+% ---------------- repliche, versioni, simulazioni e valori (sotto la barra, a destra della vista A)
+\node[ent, minimum width=2.9cm] (rep) at (38.3,-3.0) {Replica virtuale};
+\node[ent, minimum width=3.2cm] (ver) at (38.3,-7.6) {Versione del gemello};
+\node[ent] (vpr) at (44.4,-3.0) {Valore previsto};
+\node[ent] (sim) at (44.4,-7.6) {Simulazione};
+\node[ent] (ind) at (50.2,-3.0) {Indicatore};
+\node[ent] (vre) at (50.2,-7.6) {Valore reale};
+\node[ent] (tur) at (50.2,-12.0) {Turno};
+\node[rel] (rap) at (37.2,-1.5) {Rappresentazione};
+\node[rel] (str) at (38.3,-5.3) {Struttura};
+\node[rel] (imp) at (41.45,-7.6) {Impiego};
+\node[rel] (sti) at (44.4,-1.5) {Stima};
+\node[rel] (pre) at (44.4,-5.3) {Previsione};
+\node[rel] (pro) at (47.5,-3.0) {Proiezione};
+\node[rel] (val) at (50.2,-5.3) {Valutazione};
+\node[rel] (cal) at (52.05,-4.3) {Calcolo};
+\node[rel] (per) at (50.2,-9.8) {Periodo};
+\node[rel] (rip) at (50.2,-13.9) {Riproduzione};
+\draw ($(rep.north)+(-1.1,0)$) -- node[card] {(1,1)} (rap);
+\draw (rep) -- node[card] {(1,N)} (str);
+\draw (ver) -- node[card] {(1,N)} (str);
+\draw (ver) -- node[card] {(0,N)} (imp);
+\draw (sim) -- node[card] {(1,1)} (imp);
+\draw (vpr) -- node[card] {(1,1)} (sti);
+\draw (vpr) -- node[card] {(1,1)} (pre);
+\draw (sim) -- node[card] {(1,N)} (pre);
+\draw (vpr) -- node[card] {(1,1)} (pro);
+\draw (ind) -- node[card] {(0,N)} (pro);
+\draw (vre) -- node[card] {(1,1)} (val);
+\draw (ind) -- node[card] {(0,N)} (val);
+\draw (vre.east) -| node[card, pos=0.9] {(1,1)} (cal);
+\draw (vre) -- node[card] {(1,1)} (per);
+\draw (tur) -- node[card] {(0,N)} (per);
+\draw (tur) -- node[card] {(0,1)} (rip);
+% Riproduzione e Realizzazione girano attorno all'estremo destro della barra
+\draw ($(sce.south)+(1.3,0)$) |- (53.15,2.0) |- (50.2,-15.2) -- node[card, pos=0.9] {(0,1)} (rip);
+\draw ($(sim.south)+(-0.75,0)$) |- (53.65,-15.8) |- node[card, pos=0.95] {(1,1)} (rea);
+% attributi
+\attrN{rep}{0.4}{1.5}{Numero}{dot}
+\attrN{rep}{0.65}{1.2}{Tempo di deposito}{dot}
+\attrN{rep}{0.9}{0.9}{Tempo di presa}{dot}
+\attrN{rep}{1.15}{0.6}{Accelerazione}{dot}
+\attrN{rep}{1.4}{0.3}{Velocità}{dot}
+\attrS{ver}{-1.5}{1.5}{Simulazioni di riferimento}{dot}
+\attrS{ver}{-1.2}{1.2}{Livello di integrazione}{dot}
+\attrS{ver}{-0.9}{0.9}{Errore medio (0,1)}{dot}
+\attrS{ver}{-0.6}{0.6}{Data di calibrazione}{dot}
+\attrS{ver}{-0.3}{0.3}{Numero}{iddot}
+\attrS{sim}{-0.3}{0.9}{Numero}{dot}
+\attrS{sim}{0.4}{0.6}{Data}{dot}
+\attrS{sim}{0.75}{0.3}{Durata}{dot}
+\attrW{vpr}{0}{0.5}{Valore}{dot}
+\attrW{vre}{0}{0.5}{Valore}{dot}
+\attrW{tur}{0.15}{0.5}{Data}{dot}
+\attrW{tur}{-0.15}{0.5}{Fascia oraria}{dot}
+\draw ($(ind.north)+(0.6,0)$) -- ++(0,1.8) node[dot, label={[lab]left:Valore obiettivo (0,1)}] {};
+\draw ($(ind.north)+(0.3,0)$) -- ++(0,1.5) node[dot, label={[lab]left:Soglia}] {};
+\draw ($(ind.north)+(0,0)$) -- ++(0,1.2) node[dot, label={[lab]left:Unità di misura}] {};
+\draw ($(ind.north)+(-0.3,0)$) -- ++(0,0.9) node[dot, label={[lab]left:Formula}] {};
+\draw ($(ind.north)+(-0.6,0)$) -- ++(0,0.6) node[dot, label={[lab]left:Nome}] {};
+\draw ($(ind.north)+(-0.9,0)$) -- ++(0,0.3) node[iddot, label={[lab]left:Codice}] {};
+% identificatori composti
+\draw ($(rep.north)+(0.55,0.15)$) -- ($(rep.north)+(-1.4,0.15)$) node[iddot] {};
+\draw ($(tur.west)+(-0.25,0.3)$) -- ($(tur.west)+(-0.25,-0.3)$) node[iddot] {};
+\begin{scope}[rounded corners=4pt]
+\draw ($(sim.west)+(-0.25,0.3)$) -- ($(sim.south west)+(-0.25,-0.3)$)
+  -- ($(sim.south)+(0.1,-0.3)$) node[iddot] {};
+\draw ($(vpr.north)+(-0.45,0.3)$) -- ($(vpr.north east)+(0.25,0.3)$)
+  -- ($(vpr.south east)+(0.25,-0.3)$) -- ($(vpr.south)+(-0.45,-0.3)$) node[iddot] {};
+\draw ($(vre.north)+(-0.45,0.3)$) -- ($(vre.north east)+(0.2,0.3)$)
+  -- ($(vre.south east)+(0.2,-0.3)$) -- ($(vre.south)+(-0.45,-0.3)$) node[iddot] {};
+\end{scope}
+\end{scope}
+
+% ================================================================ collegamenti con Macchina e tra le viste
+% Esecuzione (A): tratto e macchina
+\node[rel] (ese) at (27.3,-6.4) {Esecuzione};
+\draw (a-tra) -- node[card] {(1,1)} (ese);
+\draw (mac.south -| ese) -- node[card] {(0,N)} (ese);
+% Servizio (A): la macchina (un traslo-elevatore) che serve il corridoio
+\node[rel] (ser) at (34.6,-9.5) {Servizio};
+\draw (mac.south -| ser) -- node[card] {(0,1)} (ser);
+\draw (ser |- a-cor.north) -- node[card] {(1,1)} (ser);
+% Conclusione (A, C): l'evento di fine tratto chiude un tratto
+\node[rel] (ccl) at (25.2,-4.4) {Conclusione};
+\draw ($(a-tra.north)+(0.7,0)$) -- node[card] {(0,1)} (ccl);
+\draw (c-fmi) -- node[card] {(1,1)} (ccl);
+% Origine (B, C): il guasto nato da un allarme
+\node[rel] (ori) at (2.2,5.0) {Origine};
+\draw (c-all) -- node[card] {(0,1)} (ori);
+\draw ($(b-gua.south)+(-0.9,0)$) -- node[card] {(1,1)} (ori);
+% Generazione (C): una relazione per ogni tipo di evento
+\draw (mac.north -| c-gst) -- node[card] {(0,N)} (c-gst);
+\draw (8.6,0.375) |- node[card, pos=0.9] {(0,N)} (c-gal);
+\draw (mac.south -| c-gfi) -- node[card] {(0,N)} (c-gfi);
+% Macchina con le relazioni delle viste B e C
+\draw (mac.north -| b-seg) -- node[card] {(0,N)} (b-seg);
+\draw (mac.north -| b-man) -- node[card] {(0,N)} (b-man);
+\draw (mac.north -| b-rfr) -- node[card] {(0,N)} (b-rfr);
+\draw (mac.north -| b-cmp) -- node[card] {(1,N)} (b-cmp);
+\draw (mac.north -| b-pia) -- node[card] {(1,N)} (b-pia);
+\draw (mac.north -| c-ins) -- node[card] {(0,N)} (c-ins);
+\draw (mac.north -| c-coi) -- node[card] {(0,N)} (c-coi);
+\draw (mac.south -| c-rap) -- node[card] {(0,N)} (c-rap);
+\draw (mac.south -| c-sti) -- node[card] {(0,N)} (c-sti);
+\draw (mac.south -| c-cal) -- node[card] {(0,N)} (c-cal);
+% incroci inevitabili, disegnati per ultimi sopra tutte le linee: Scadenza scavalca Sostituzione e
+% Compatibilita', Notifica scavalca il collegamento tra Macchina e Manutenzione
+\hop{23.0}{7.4} \hop{24.3}{7.4} \hop{11.5}{1.2}
+\end{tikzpicture}}}
+\caption{Schema E-R ristrutturato. L'entità \emph{Macchina}, comune alle tre viste, è la barra orizzontale
+al centro.}
+\label{fig:er-ristrutturato}
+\end{figure}

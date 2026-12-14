@@ -1,0 +1,101 @@
+%---------------------------------------------------------
+% Generato da strumenti/genera_carico.py: non modificare a mano.
+% Volumi: mappa_volumi_12_12.xlsx; operazioni: operazioni_candidate_14_12.xlsx.
+%---------------------------------------------------------
+\subsection{Carico applicativo}
+\label{sec:carico}
+La tabella~\ref{tab:volumi} riporta i volumi di tutte le entità e le relazioni dello schema integrato, per un impianto di 25 macchine. Per i dati anagrafici e per lo stato attuale dell'impianto (le collocazioni dei pallet e le presenze dei contenitori) il volume è il numero di occorrenze presenti; per i dati storici, come missioni, eventi, misure e interventi, è il numero di occorrenze registrate in un anno. La tabella~\ref{tab:operazioni} elenca le operazioni scelte per le tre classi di utenti, con il tipo e la frequenza media: su queste si basano le scelte della ristrutturazione.
+
+\begin{table}[htbp]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l c r @{\hspace{1.2em}} l c r @{\hspace{1.2em}} l c r@{}}
+\toprule
+\textbf{Concetto} & \textbf{Tipo} & \textbf{Volume} & \textbf{Concetto} & \textbf{Tipo} & \textbf{Volume} & \textbf{Concetto} & \textbf{Tipo} & \textbf{Volume} \\
+\midrule
+Articolo & E & 400 & Sensore & E & 220 & Esecuzione & R & 1.000.000 \\
+Lotto & E & 10.000 & Sensore di macchina & E & 200 & Composizione & R & 1.000 \\
+UDC & E & 354.580 & Sensore ambientale & E & 20 & Piano & R & 50 \\
+Pallet & E & 354.500 & Misura & E & 7.000.000.000 & Segnalazione & R & 6 \\
+Contenitore & E & 80 & Evento & E & 3.010.000 & Manutenzione & R & 40 \\
+Ubicazione & E & 5.018 & Cambio di stato & E & 2.000.000 & Partecipazione & R & 50 \\
+Cella & E & 5.000 & Allarme & E & 10.000 & Risoluzione & R & 6 \\
+Baia & E & 18 & Fine tratto & E & 1.000.000 & Attuazione & R & 10 \\
+Baia di ingresso & E & 7 & Indicatore & E & 4 & Sostituzione & R & 16 \\
+Baia di uscita & E & 7 & Turno & E & 1.064 & Compatibilità & R & 40 \\
+Baia di picking & E & 4 & Valore reale & E & 89.376 & Utilizzo & R & 5 \\
+Corridoio & E & 5 & Versione del gemello & E & 6 & Emissione & R & 2 \\
+Missione & E & 800.000 & Replica virtuale & E & 75 & Rifornimento & R & 2 \\
+Missione di ingresso & E & 350.000 & Scenario & E & 1.500 & Riferimento & R & 2 \\
+Missione di uscita & E & 350.000 & Scenario di riferimento & E & 1.064 & Notifica & R & 6 \\
+Missione di trasferimento & E & 100.000 & Scenario ipotetico & E & 436 & Scadenza & R & 22 \\
+Trasferimento tra baie & E & 60.000 & Condizione & E & 1.000 & Usura & R & 3 \\
+Trasferimento tra celle & E & 40.000 & Simulazione & E & 3.000 & Pianificazione & R & 10 \\
+Tratto & E & 1.000.000 & Valore previsto & E & 252.000 & Evasione & R & 8 \\
+Ordine & E & 35.000 & Produzione & R & 10.000 & Installazione & R & 200 \\
+Macchina & E & 25 & Contenuto & R & 336.851 & Lettura & R & 7.000.000.000 \\
+Traslo-elevatore & E & 5 & Richiesta & R & 280.000 & Generazione & R & 3.010.000 \\
+Trasportatore & E & 16 & Selezione & R & 800.000 & Calcolo & R & 89.376 \\
+LGV & E & 4 & Collocazione & R & 4.500 & Valutazione & R & 89.376 \\
+Componente & E & 1.000 & Presenza & R & 80 & Periodo & R & 89.376 \\
+Attività del piano & E & 50 & Appartenenza & R & 5.000 & Rappresentazione & R & 75 \\
+Guasto & E & 6 & Servizio & R & 5 & Struttura & R & 150 \\
+Intervento & E & 31 & Ricevimento & R & 350.000 & Riproduzione & R & 1.064 \\
+Intervento preventivo & E & 25 & Stoccaggio & R & 350.000 & Base & R & 436 \\
+Intervento correttivo & E & 6 & Estrazione & R & 350.000 & Definizione & R & 1.000 \\
+Tecnico & E & 3 & Consegna & R & 350.000 & Coinvolgimento & R & 500 \\
+Ricambio & E & 40 & Origine baia & R & 60.000 & Realizzazione & R & 3.000 \\
+Riordino & E & 2 & Destinazione baia & R & 60.000 & Impiego & R & 3.000 \\
+Richiesta di assistenza & E & 34 & Origine cella & R & 40.000 & Previsione & R & 252.000 \\
+Richiesta del committente & E & 3 & Destinazione cella & R & 40.000 & Stima & R & 252.000 \\
+Richiesta automatica & E & 25 & Completamento & R & 350.000 & Proiezione & R & 252.000 \\
+Richiesta per guasto & E & 6 & Caricamento & R & 35.000 & Conclusione & R & 1.000.000 \\
+Programmazione & E & 10 & Svolgimento & R & 1.000.000 & Origine & R & 6 \\
+\bottomrule
+\end{tabular}}
+\caption{Tabella dei volumi (E entità, R relazione).}
+\label{tab:volumi}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}r Y c r@{}}
+\toprule
+\textbf{N.} & \textbf{Operazione} & \textbf{Tipo} & \textbf{Frequenza} \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Responsabile delle operazioni di magazzino}} \\
+1 & Inserire la missione di ingresso di un pallet arrivato dalla produzione & I & 959 al giorno \\  % A01
+2 & Visualizzare la giacenza di un articolo & I & 100 al giorno \\  % A04
+3 & Visualizzare il contenuto di un'ubicazione & I & 50 al giorno \\  % A05
+4 & Elencare i lotti in giacenza che scadono entro un numero di giorni dato & I & 1 al giorno \\  % A07
+5 & Rilasciare un ordine di spedizione & I & 96 al giorno \\  % A09
+6 & Registrare la conclusione di una missione & I & 2.192 al giorno \\  % A11
+7 & Visualizzare le missioni in coda e in esecuzione di una macchina & I & 50 al giorno \\  % A13
+8 & Visualizzare lo stato di tutte le macchine & I & 100 al giorno \\  % A14
+9 & Calcolare l'occupazione del magazzino & I & 5 al giorno \\  % A15
+10 & Elencare gli ordini da rilasciare & I & 96 al giorno \\  % A19
+11 & Visualizzare le UDC in arrivo a una baia di uscita & I & 96 al giorno \\  % A20
+\midrule
+\multicolumn{4}{@{}l}{\textit{Tecnico dell'assistenza}} \\
+12 & Generare le richieste automatiche di manutenzione & B & 1 al giorno \\  % B02
+13 & Registrare un guasto da un allarme & I & 6 all'anno \\  % B03
+14 & Visualizzare le richieste ancora da evadere & I & 1 al giorno \\  % B06
+15 & Controllare da remoto stato e avvisi dell'impianto & I & 10 all'anno \\  % B07
+16 & Registrare un intervento al termine di una visita & I & 2,6 al mese \\  % B08
+17 & Visualizzare lo storico di guasti e interventi di una macchina & I & 1 al giorno \\  % B09
+18 & Elencare i ricambi sotto la scorta minima & I & 1 al giorno \\  % B10
+\midrule
+\multicolumn{4}{@{}l}{\textit{Analista delle prestazioni e del gemello digitale}} \\
+19 & Acquisire una misura di un sensore & B & 19.178.082 al giorno \\  % C01
+20 & Acquisire un evento di una macchina & B & 8.247 al giorno \\  % C02
+21 & Calcolare i valori reali a fine turno & B & 2,9 al giorno \\  % C03
+22 & Registrare la simulazione dello scenario di riferimento del turno su una delle ultime due versioni & B & 5,8 al giorno \\  % C04
+23 & Visualizzare gli eventi di una macchina in un intervallo di tempo & I & 25 al giorno \\  % C06
+24 & Confrontare valori reali e previsti di una macchina & I & 20 al giorno \\  % C07
+25 & Confrontare l'errore medio della versione in uso con quello della precedente & I & 1 a settimana \\  % C11
+\bottomrule
+\end{tabularx}}
+\caption{Tabella delle operazioni (I interattiva, B batch).}
+\label{tab:operazioni}
+\end{table}

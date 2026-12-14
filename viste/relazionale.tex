@@ -1,0 +1,194 @@
+%---------------------------------------------------------
+% Generato da strumenti/genera_relazionale.py (forma: righe): non modificare a mano.
+%---------------------------------------------------------
+\subsection{Traduzione nel modello relazionale}
+\label{sec:relazionale}
+\providecommand{\tabrel}[2]{\par\noindent\hangindent=1.6em\hangafter=1\textbf{#1}(#2)\par}
+\providecommand{\fkrel}[1]{\par\nopagebreak\noindent\hangindent=3.2em\hangafter=1\hspace*{1.6em}\textbf{FK}: #1\par}
+Lo schema della figura~\ref{fig:er-ristrutturato} si traduce nelle tabelle seguenti: chiave primaria sottolineata, asterisco sugli attributi che ammettono valori nulli e, sotto ogni tabella, le chiavi esterne (FK) con la chiave a cui puntano.
+\subsubsection{Tabelle e chiavi esterne}
+{\small\setlength{\parskip}{0pt}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\tabrel{ARTICOLO}{\underline{Codice}, Descrizione, FormatoVendita, ElementiPerPallet, DurataConservazione}
+\vspace{0pt}
+\tabrel{LOTTO}{\underline{Articolo}, \underline{Numero}, DataProduzione, DataScadenza, Stato}
+\fkrel{Articolo \textbf{REFERENCES} ARTICOLO (Codice)}
+\vspace{0pt}
+\tabrel{UDC}{\underline{Codice}, Tipo, Peso, Lunghezza*, Larghezza*, Altezza*, Articolo*, Lotto*, NumeroElementi*, BaiaPicking*}
+\fkrel{(Articolo, Lotto) \textbf{REFERENCES} LOTTO (Articolo, Numero)}
+\fkrel{BaiaPicking \textbf{REFERENCES} BAIA (Codice)}
+\vspace{0pt}
+\tabrel{CORRIDOIO}{\underline{Numero}, TrasloElevatore}
+\fkrel{TrasloElevatore \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{CELLA}{\underline{Codice}, Corridoio, Lato, Colonna, Livello, Profondità, AltezzaMassima, PortataMassima, Pallet*}
+\fkrel{Corridoio \textbf{REFERENCES} CORRIDOIO (Numero)}
+\fkrel{Pallet \textbf{REFERENCES} UDC (Codice)}
+\vspace{0pt}
+\tabrel{BAIA}{\underline{Codice}, Stato, Ingresso, Uscita, Picking}
+\vspace{0pt}
+\tabrel{ORDINE}{\underline{Numero}, ClienteDestinatario, DataSpedizionePrevista, Stato, BaiaUscita}
+\fkrel{BaiaUscita \textbf{REFERENCES} BAIA (Codice)}
+\vspace{0pt}
+\tabrel{RICHIESTA}{\underline{Ordine}, \underline{Articolo}, NumeroElementi}
+\fkrel{Ordine \textbf{REFERENCES} ORDINE (Numero)}
+\fkrel{Articolo \textbf{REFERENCES} ARTICOLO (Codice)}
+\vspace{0pt}
+\tabrel{MISSIONE}{\underline{Codice}, Tipo, Priorità, Stato, IstanteCreazione, IstanteInizio*, IstanteFine*, EsitoControllo*, Motivo*, UDC, CellaOrigine*, BaiaOrigine*, CellaDestinazione*, BaiaDestinazione*, Ordine*}
+\fkrel{UDC \textbf{REFERENCES} UDC (Codice)}
+\fkrel{CellaOrigine \textbf{REFERENCES} CELLA (Codice)}
+\fkrel{BaiaOrigine \textbf{REFERENCES} BAIA (Codice)}
+\fkrel{CellaDestinazione \textbf{REFERENCES} CELLA (Codice)}
+\fkrel{BaiaDestinazione \textbf{REFERENCES} BAIA (Codice)}
+\fkrel{Ordine \textbf{REFERENCES} ORDINE (Numero)}
+\vspace{0pt}
+\tabrel{TRATTO}{\underline{Missione}, \underline{NumeroOrdine}, Macchina, IstanteInizio*, IstanteFine*}
+\fkrel{Missione \textbf{REFERENCES} MISSIONE (Codice)}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{MACCHINA}{\underline{Matricola}, Tipo, Descrizione, Stato, AnnoInstallazione, PosizioneImpianto, PortataNominale, VelocitàNominale, OreFunzionamento, Cicli, CorsaAsseX*, CorsaAsseY*, Larghezza*, Lunghezza*, AreaLavoro*, NumeroStazioni*}
+\vspace{0pt}
+\tabrel{COMPONENTE}{\underline{Macchina}, \underline{Codice}, Descrizione, DataMontaggio, OreFunzionamento, VitaUtile*}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{ATTIVITÀPIANO}{\underline{Macchina}, \underline{Numero}, Descrizione, Periodicità, UnitàMisura, OreUltimaEsecuzione}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{RICHIESTAASSISTENZA}{\underline{Numero}, Tipo, IstanteRicezione, Descrizione}
+\vspace{0pt}
+\tabrel{GUASTO}{\underline{Macchina}, \underline{Istante}, Descrizione, Gravità, Stato, IstanteAllarme, NumeroAllarme, Richiesta}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\fkrel{(Macchina, IstanteAllarme, NumeroAllarme) \textbf{REFERENCES} ALLARME (Macchina, Istante, Numero)}
+\fkrel{Richiesta \textbf{REFERENCES} RICHIESTAASSISTENZA (Numero)}
+\vspace{0pt}
+\tabrel{PROGRAMMAZIONE}{\underline{Richiesta}, \underline{Numero}, DataDecisione, DataPrevista}
+\fkrel{Richiesta \textbf{REFERENCES} RICHIESTAASSISTENZA (Numero)}
+\vspace{0pt}
+\tabrel{INTERVENTO}{\underline{Numero}, Tipo, Data, OraInizio, OraFine, DescrizioneLavoro, Esito, Causa*, DurataFermo*}
+\vspace{0pt}
+\tabrel{TECNICO}{\underline{Matricola}, Nome, Cognome, Telefono, Specializzazione}
+\vspace{0pt}
+\tabrel{RICAMBIO}{\underline{Codice}, Descrizione, QuantitàDisponibile, ScortaMinima}
+\vspace{0pt}
+\tabrel{RIORDINO}{\underline{Numero}, Data, QuantitàRichiesta, DataConsegna*, Tecnico, Ricambio}
+\fkrel{Tecnico \textbf{REFERENCES} TECNICO (Matricola)}
+\fkrel{Ricambio \textbf{REFERENCES} RICAMBIO (Codice)}
+\vspace{0pt}
+\tabrel{MANUTENZIONE}{\underline{Intervento}, \underline{Macchina}}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{PARTECIPAZIONE}{\underline{Intervento}, \underline{Tecnico}, OreLavorate}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{Tecnico \textbf{REFERENCES} TECNICO (Matricola)}
+\vspace{0pt}
+\tabrel{RISOLUZIONE}{\underline{Intervento}, \underline{Macchina}, \underline{IstanteGuasto}}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{(Macchina, IstanteGuasto) \textbf{REFERENCES} GUASTO (Macchina, Istante)}
+\vspace{0pt}
+\tabrel{ATTUAZIONE}{\underline{Intervento}, \underline{Macchina}, \underline{Attività}}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{(Macchina, Attività) \textbf{REFERENCES} ATTIVITÀPIANO (Macchina, Numero)}
+\vspace{0pt}
+\tabrel{SOSTITUZIONE}{\underline{Intervento}, \underline{Macchina}, \underline{Componente}}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{(Macchina, Componente) \textbf{REFERENCES} COMPONENTE (Macchina, Codice)}
+\vspace{0pt}
+\tabrel{UTILIZZO}{\underline{Intervento}, \underline{Ricambio}, Quantità}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\fkrel{Ricambio \textbf{REFERENCES} RICAMBIO (Codice)}
+\vspace{0pt}
+\tabrel{COMPATIBILITÀ}{\underline{Ricambio}, \underline{Macchina}, \underline{Componente}, Modifiche}
+\fkrel{Ricambio \textbf{REFERENCES} RICAMBIO (Codice)}
+\fkrel{(Macchina, Componente) \textbf{REFERENCES} COMPONENTE (Macchina, Codice)}
+\vspace{0pt}
+\tabrel{RIFERIMENTO}{\underline{Richiesta}, \underline{Macchina}}
+\fkrel{Richiesta \textbf{REFERENCES} RICHIESTAASSISTENZA (Numero)}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{SCADENZA}{\underline{Richiesta}, \underline{Macchina}, \underline{Attività}}
+\fkrel{Richiesta \textbf{REFERENCES} RICHIESTAASSISTENZA (Numero)}
+\fkrel{(Macchina, Attività) \textbf{REFERENCES} ATTIVITÀPIANO (Macchina, Numero)}
+\vspace{0pt}
+\tabrel{USURA}{\underline{Richiesta}, \underline{Macchina}, \underline{Componente}}
+\fkrel{Richiesta \textbf{REFERENCES} RICHIESTAASSISTENZA (Numero)}
+\fkrel{(Macchina, Componente) \textbf{REFERENCES} COMPONENTE (Macchina, Codice)}
+\vspace{0pt}
+\tabrel{EVASIONE}{\underline{Richiesta}, \underline{Programmazione}, \underline{Intervento}}
+\fkrel{(Richiesta, Programmazione) \textbf{REFERENCES} PROGRAMMAZIONE (Richiesta, Numero)}
+\fkrel{Intervento \textbf{REFERENCES} INTERVENTO (Numero)}
+\vspace{0pt}
+\tabrel{SENSORE}{\underline{Codice}, Tipo, Grandezza, UnitàMisura, IntervalloCampionamento, Nome*, Macchina*, Zona*, ValoreMinimo*, ValoreMassimo*}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{MISURA}{\underline{Sensore}, \underline{Istante}, Valore}
+\fkrel{Sensore \textbf{REFERENCES} SENSORE (Codice)}
+\vspace{0pt}
+\tabrel{CAMBIODISTATO}{\underline{Macchina}, \underline{Istante}, \underline{Numero}, StatoPrecedente, StatoNuovo}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{ALLARME}{\underline{Macchina}, \underline{Istante}, \underline{Numero}, CodiceAllarme, Gravità}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{FINETRATTO}{\underline{Macchina}, \underline{Istante}, \underline{Numero}, Missione, Tratto}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\fkrel{(Missione, Tratto) \textbf{REFERENCES} TRATTO (Missione, NumeroOrdine)}
+\vspace{0pt}
+\tabrel{INDICATORE}{\underline{Codice}, Nome, Formula, UnitàMisura, Soglia, ValoreObiettivo*}
+\vspace{0pt}
+\tabrel{TURNO}{\underline{Data}, \underline{FasciaOraria}}
+\vspace{0pt}
+\tabrel{VALOREREALE}{\underline{Macchina}, \underline{Indicatore}, \underline{DataTurno}, \underline{FasciaTurno}, Valore}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\fkrel{Indicatore \textbf{REFERENCES} INDICATORE (Codice)}
+\fkrel{(DataTurno, FasciaTurno) \textbf{REFERENCES} TURNO (Data, FasciaOraria)}
+\vspace{0pt}
+\tabrel{VERSIONEGEMELLO}{\underline{Numero}, DataCalibrazione, ErroreMedio*, SimulazioniRiferimento, LivelloIntegrazione}
+\vspace{0pt}
+\tabrel{REPLICAVIRTUALE}{\underline{Macchina}, \underline{Numero}, Velocità, Accelerazione, TempoPresa, TempoDeposito}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{STRUTTURA}{\underline{Macchina}, \underline{Replica}, \underline{Versione}}
+\fkrel{(Macchina, Replica) \textbf{REFERENCES} REPLICAVIRTUALE (Macchina, Numero)}
+\fkrel{Versione \textbf{REFERENCES} VERSIONEGEMELLO (Numero)}
+\vspace{0pt}
+\tabrel{SCENARIO}{\underline{Codice}, Tipo, Nome, Descrizione, DataTurno*, FasciaTurno*, ScenarioBase*}
+\fkrel{(DataTurno, FasciaTurno) \textbf{REFERENCES} TURNO (Data, FasciaOraria)}
+\fkrel{ScenarioBase \textbf{REFERENCES} SCENARIO (Codice)}
+\vspace{0pt}
+\tabrel{CONDIZIONE}{\underline{Scenario}, \underline{Numero}, Tipo, Descrizione, Valore*, Macchina*}
+\fkrel{Scenario \textbf{REFERENCES} SCENARIO (Codice)}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\vspace{0pt}
+\tabrel{SIMULAZIONE}{\underline{Scenario}, \underline{Versione}, \underline{Numero}, Data, Durata}
+\fkrel{Scenario \textbf{REFERENCES} SCENARIO (Codice)}
+\fkrel{Versione \textbf{REFERENCES} VERSIONEGEMELLO (Numero)}
+\vspace{0pt}
+\tabrel{VALOREPREVISTO}{\underline{Scenario}, \underline{Versione}, \underline{Simulazione}, \underline{Macchina}, \underline{Indicatore}, Valore}
+\fkrel{(Scenario, Versione, Simulazione) \textbf{REFERENCES} SIMULAZIONE (Scenario, Versione, Numero)}
+\fkrel{Macchina \textbf{REFERENCES} MACCHINA (Matricola)}
+\fkrel{Indicatore \textbf{REFERENCES} INDICATORE (Codice)}
+\vspace{0pt}
+}
+\subsubsection{Vincoli di chiave}
+{\sloppy Oltre alle chiavi primarie, sono chiavi anche: \mbox{CELLA} (\mbox{Corridoio}, \mbox{Lato}, \mbox{Colonna}, \mbox{Livello}, \mbox{Profondità}); \mbox{CELLA} (\mbox{Pallet}); \mbox{CORRIDOIO} (\mbox{TrasloElevatore}); \mbox{GUASTO} (\mbox{Macchina}, \mbox{IstanteAllarme}, \mbox{NumeroAllarme}); \mbox{GUASTO} (\mbox{Richiesta}); \mbox{SENSORE} (\mbox{Macchina}, \mbox{Nome}); \mbox{FINETRATTO} (\mbox{Missione}, \mbox{Tratto}); \mbox{SCENARIO} (\mbox{DataTurno}, \mbox{FasciaTurno}). Quelle con colonne facoltative (\mbox{CELLA} (\mbox{Pallet}), \mbox{SENSORE} (\mbox{Macchina}, \mbox{Nome}), \mbox{SCENARIO} (\mbox{DataTurno}, \mbox{FasciaTurno})) valgono per le righe in cui le colonne sono piene.\par}
+\subsubsection{Vincoli di dominio}
+Gli altri attributi hanno i domini consueti: codici, nomi, descrizioni e gli altri testi sono stringhe; numeri, anni, quantità, cicli, priorità e contatori sono interi non negativi; date e istanti sono date e date con ora, l'ora di inizio e quella di fine dell'intervento sono orari; ore, durate, tempi e grandezze fisiche (pesi, dimensioni, corse, portate, velocità, accelerazioni) sono numeri decimali non negativi; soglie, errori e valori sono numeri decimali. Gli attributi con un elenco di valori sono i seguenti.
+\par\smallskip
+{\small\hyphenpenalty=10000\exhyphenpenalty=10000
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{\hspace{1.2em}}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Attributi} & \textbf{Valori} & \textbf{Attributi} & \textbf{Valori} \\
+\midrule
+UDC.\allowbreak Tipo & \emph{pallet}, \emph{contenitore} & ALLARME.\allowbreak Gravità & \emph{avviso}, \emph{anomalia}, \emph{blocco} \\
+BAIA.\allowbreak Ingresso, Uscita, Picking & \emph{sì}, \emph{no} & RICHIESTAASSISTENZA.\allowbreak Tipo & \emph{del committente}, \emph{automatica}, \emph{per guasto} \\
+LOTTO.\allowbreak Stato & \emph{bloccato}, \emph{sbloccato} & INTERVENTO.\allowbreak Tipo & \emph{preventivo}, \emph{correttivo} \\
+BAIA.\allowbreak Stato & \emph{libera}, \emph{occupata} & INTERVENTO.\allowbreak Esito & \emph{completato}, \emph{da completare} \\
+MISSIONE.\allowbreak Tipo & \emph{ingresso}, \emph{uscita}, \emph{trasferimento tra baie}, \emph{trasferimento tra celle} & TECNICO.\allowbreak Specializzazione & \emph{meccanica}, \emph{elettrica}, \emph{software} \\
+MISSIONE.\allowbreak Stato & \emph{in coda}, \emph{in esecuzione}, \emph{completata}, \emph{annullata} & ATTIVITÀPIANO.\allowbreak UnitàMisura & \emph{ore}, \emph{giorni} \\
+ORDINE.\allowbreak Stato & \emph{ricevuto}, \emph{rilasciato}, \emph{in preparazione}, \emph{evaso} & SENSORE.\allowbreak Tipo & \emph{di macchina}, \emph{ambientale} \\
+MACCHINA.\allowbreak Tipo & \emph{traslo-elevatore}, \emph{trasportatore}, \emph{LGV} & TURNO.\allowbreak FasciaOraria (e FasciaTurno) & \emph{mattino}, \emph{pomeriggio}, \emph{notte} \\
+MACCHINA.\allowbreak Stato; CAMBIODISTATO.\allowbreak StatoPrecedente, StatoNuovo & \emph{in lavoro}, \emph{in attesa}, \emph{in errore}, \emph{in manutenzione} & VERSIONEGEMELLO.\allowbreak LivelloIntegrazione & \emph{modello digitale}, \emph{ombra digitale}, \emph{gemello digitale} \\
+GUASTO.\allowbreak Stato & \emph{aperto}, \emph{risolto} & SCENARIO.\allowbreak Tipo & \emph{di riferimento}, \emph{ipotetico} \\
+GUASTO.\allowbreak Gravità & intero da 1 a 10 & CONDIZIONE.\allowbreak Tipo & \emph{fermo}, \emph{parametro modificato}, \emph{profilo degli ordini}, \emph{turno aggiuntivo} \\
+\bottomrule
+\end{tabularx}}

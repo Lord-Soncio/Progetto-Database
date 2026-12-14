@@ -4,7 +4,8 @@
 Il responsabile delle operazioni di magazzino gestisce i flussi fisici della merce, ed è un dipendente
 del committente che lavora con il Warehouse Management System (WMS) del software
 SYSTORE. Registra l'arrivo delle \concetto{unità di carico} dalla produzione,
-consulta le giacenze di ogni \concetto{articolo} e \concetto{ubicazione}, blocca e sblocca i lotti, rilascia gli \concetto{ordini} di spedizione e
+consulta le giacenze di ogni \concetto{articolo} e \concetto{ubicazione}, i lotti prossimi alla scadenza e
+l'occupazione del magazzino per corridoio, blocca e sblocca i lotti, rilascia gli \concetto{ordini} di spedizione e
 controlla le \concetto{missioni} in corso su ogni \concetto{macchina}.
 
 \paragraph{Articoli e lotti.}
@@ -23,7 +24,7 @@ registrano il lotto e il numero di elementi.
 
 \paragraph{Ubicazioni.}
 Un'\concetto{ubicazione} è una posizione che può ospitare un'\concetto{unità di carico}, con un
-codice univoco e uno stato (libera, occupata o bloccata). \evid{G}{Le \concetto{ubicazioni} si
+codice univoco e uno stato (libera o occupata). \evid{G}{Le \concetto{ubicazioni} si
 dividono in celle e baie}. Il magazzino è diviso in corridoi, ognuno servito da un traslo-elevatore, e
 \evid{PO}{ogni corridoio è composto da celle}: una cella è individuata nel corridoio da lato, colonna,
 livello e profondità, ha altezza e portata massime e ospita al più un'\concetto{unità di carico}. Le
